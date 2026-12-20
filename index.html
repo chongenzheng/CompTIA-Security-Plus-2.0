@@ -1,0 +1,1150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security+ 手机复习笔记 V3.2</title><style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--card:#fff;--text:#182338;--muted:#52647b;--line:#dce3ed;--accent:#1759a5} @media(prefers-color-scheme:dark){:root{--bg:#10151e;--card:#1c2533;--text:#e6edf8;--muted:#a9b8cb;--line:#354153;--accent:#8bbcff}} *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere} main{max-width:760px;margin:auto;padding:16px 14px 80px} h1{font-size:27px;margin:4px 0} .sub{color:var(--muted);font-size:13px;margin:0 0 16px} header{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)} input,select{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:3px 0} h2{font-size:21px;margin:28px 0 12px;color:var(--accent)} h3{font-size:16px;margin:20px 0 8px;color:var(--muted)} article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:8px 0} strong{display:block;color:var(--accent);font-size:17px;margin-bottom:4px} section{scroll-margin-top:130px} details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px} summary{font-weight:600;cursor:pointer} nav a{display:block;padding:7px 0;color:var(--accent);text-decoration:none} #count{font-size:12px;color:var(--muted)} [hidden]{display:none!important} .top{position:fixed;bottom:16px;right:16px;background:var(--card);color:var(--accent);border:1px solid var(--line);border-radius:20px;padding:8px 14px;text-decoration:none;font-size:14px}
+#empty strong{font-size:18px}#clearSearch{margin-top:12px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--accent);font:inherit;cursor:pointer} article{scroll-margin-top:145px} @media(max-width:420px){main{padding:12px 12px 70px} article{padding:12px} h2{font-size:20px}} 
+.control-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px;align-items:center}
+.control-row select{min-width:0;font-size:14px;padding:10px 7px;text-overflow:ellipsis}
+.summary{font-size:12px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere;padding:0 2px}
+#progress{margin-top:12px} #progress summary{font-size:14px}
+.rate-breakdown{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.rate-breakdown span{font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px}
+.save-actions{display:flex;gap:8px} .save-actions button,.reset-rating{font:inherit;font-size:13px;color:var(--accent);border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px;cursor:pointer}
+.storage-note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.rating-panel{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.rating-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:7px}
+.rating-label strong{font-size:13px;color:var(--text);display:inline;margin:0}
+.reset-rating{padding:3px 7px;min-height:30px}
+.rating-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.rating-button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:47px;font:inherit;font-size:12px;line-height:1.2;white-space:nowrap;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:4px 1px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rating-button span{font-size:15px;font-weight:700;margin-bottom:2px}
+.rating-button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.rating-button[data-level="1"][aria-pressed=true],.rating-button[data-level="2"][aria-pressed=true]{color:#ad3b30;border-color:#ad3b30;box-shadow:inset 0 0 0 1px #ad3b30;background:#fff0ec}
+.rating-button[data-level="4"][aria-pressed=true],.rating-button[data-level="5"][aria-pressed=true]{color:#16754b;border-color:#16754b;box-shadow:inset 0 0 0 1px #16754b;background:#e8f8ee}
+.rating-button:focus-visible,.reset-rating:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note-context{font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:5px}
+.mastery-group>h2{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mastery-group>h2 .group-count{font-size:12px;color:var(--muted);font-weight:400}
+.sort-hint{font-size:12px;color:var(--muted);margin:18px 0 2px}
+#resultsStart,section,article{scroll-margin-top:185px}
+@media(max-width:420px){.rating-options{gap:4px}.rating-button{font-size:11px}.control-row select{font-size:13px}article{padding:12px}header{padding:5px 0}}
+@media(prefers-color-scheme:dark){.rating-button[data-level="1"][aria-pressed=true],.rating-button[data-level="2"][aria-pressed=true]{color:#ffb7aa;background:#442b29;border-color:#ffb7aa;box-shadow:inset 0 0 0 1px #ffb7aa}.rating-button[data-level="4"][aria-pressed=true],.rating-button[data-level="5"][aria-pressed=true]{color:#9bdfb0;background:#234233;border-color:#9bdfb0;box-shadow:inset 0 0 0 1px #9bdfb0}}
+
+/* Per-card editing, preserving original notes and mastery IDs. */
+.note-body,.supplement-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.note-editor-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:9px;min-height:30px}
+.note-edit-button,.note-edit-actions button{font:inherit;font-size:13px;font-weight:600;line-height:1.3;padding:8px 11px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--accent);cursor:pointer}
+.note-edit-button:focus-visible,.note-edit-actions button:focus-visible,.note-editor textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note-edited-label{color:var(--muted);font-size:12px;margin-right:auto}
+.supplement{border-left:3px solid var(--accent);background:var(--bg);border-radius:6px;padding:9px 11px;margin-top:10px}
+.supplement-label{color:var(--accent);font-size:12px;font-weight:700;margin-bottom:3px}
+.supplement-text{font-size:15px}
+.note-editor{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;margin-top:10px}
+.note-editor label{display:block;font-size:14px;font-weight:650;color:var(--text);margin:4px 0}
+.note-editor textarea{display:block;width:100%;min-height:105px;resize:vertical;max-height:55vh;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:16px;line-height:1.55;margin:4px 0 12px}
+.note-editor .supplement-input{min-height:110px}
+.note-editor-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.note-edit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+.note-edit-actions .save-edit{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.note-edit-status{font-size:12px;color:var(--muted);margin-top:5px}
+.save-actions{margin-top:9px;flex-wrap:wrap}
+@media(max-width:420px){.note-editor{padding:10px}.note-edit-actions button{min-height:42px;flex:1;white-space:nowrap}.note-edit-button{min-height:40px}}
+
+.summary-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.add-note-btn{flex-shrink:0;white-space:nowrap;min-height:40px;border:1px solid var(--accent);border-radius:9px;color:var(--card);background:var(--accent);font:inherit;font-size:13px;font-weight:650;padding:8px 9px;cursor:pointer}
+.add-note-panel{margin:12px 0;padding:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;scroll-margin-top:185px}
+.add-note-panel h2{font-size:18px;margin:0 0 12px}
+.add-note-panel label{display:block;font-size:14px;font-weight:650;margin:9px 0 3px}
+.add-note-panel textarea,.note-editor input{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);padding:10px;font:inherit;font-size:16px;line-height:1.55;margin:4px 0 12px}
+.add-note-panel textarea{resize:vertical;min-height:125px}
+.add-feedback{font-size:13px;border:1px solid var(--line);background:var(--card);padding:9px 12px;border-radius:9px;margin-top:9px;color:var(--accent)}
+.custom-note-label{display:inline-block;color:var(--accent);font-size:12px;font-weight:650;margin-bottom:5px}
+.note-edit-actions .delete-custom{color:#ad3b30;background:var(--card);border-color:var(--line)}
+@media(prefers-color-scheme:dark){.note-edit-actions .delete-custom{color:#ffb7aa}}
+@media(max-width:420px){.summary-actions{gap:4px}.summary-actions .summary{font-size:11px}.add-note-btn{font-size:12px;padding:8px 6px}}
+
+/* Integrated study audio player */
+.audio-toggle,.audio-card-button,.audio-actions button,.audio-transport button,.audio-close{
+ font:inherit;font-size:13px;font-weight:650;cursor:pointer;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:7px 10px;color:var(--accent);background:var(--bg)
+}
+.search-audio-row{display:flex;align-items:center;gap:8px}.search-audio-row input{flex:1;min-width:0;width:auto}
+.audio-toggle{flex-shrink:0;white-space:nowrap;min-height:46px}
+.audio-card-button{min-height:36px;white-space:nowrap}
+.audio-card-button:focus-visible,.audio-toggle:focus-visible,#studyAudio button:focus-visible,#studyAudio select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#studyAudio button:disabled,.audio-card-button:disabled{opacity:.5;cursor:not-allowed}
+#studyAudio{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);z-index:10;padding:12px 14px max(12px,env(safe-area-inset-bottom));background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0002;max-height:60vh;overflow:auto}
+.audio-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.audio-head h2{font-size:16px;margin:0}.audio-close{min-height:32px;padding:4px 10px}
+.audio-queue{font-size:12px;color:var(--muted);margin:3px 0}
+#audioTitle{font-size:15px;color:var(--text);margin:4px 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#audioProgress{width:100%;height:7px;accent-color:var(--accent);display:block;margin:8px 0}
+#audioStatus{font-size:12px;color:var(--muted);min-height:18px;margin:3px 0}
+.audio-actions,.audio-transport{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.audio-actions button,.audio-transport button{flex:1 1 auto}
+.audio-actions .audio-primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.audio-settings{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:5px}
+.audio-settings select{width:auto;padding:3px 6px;font-size:13px;margin:0}
+#audioVoiceStatus{flex:1;line-height:1.4;margin-top:6px}.audio-mode-row label{flex:0 0 54px}.audio-mode-row select{flex:1;min-width:0;max-width:100%}
+.audio-current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+body.audio-open main{padding-bottom:min(525px,65vh)}
+body.audio-open .top{visibility:hidden}
+@media(max-width:420px){.audio-toggle{font-size:12px;padding:8px 6px}.audio-card-button{min-height:40px}.summary-actions{gap:4px}#studyAudio{padding:10px 10px max(10px,env(safe-area-inset-bottom))}.audio-actions button,.audio-transport button{font-size:12px;padding:7px 5px}body.audio-open main{padding-bottom:65vh}}
+[hidden]{display:none!important}.login-panel{max-width:420px;margin:8vh auto;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text)}.login-panel h1{margin:0 0 8px}.login-panel form{display:grid;gap:9px;margin:22px 0 12px}.login-panel input{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:8px;font-size:16px}.login-panel button{margin-top:10px;background:#1759a5;color:white;padding:12px;border:0;border-radius:9px;font-size:16px;font-weight:600;cursor:pointer}.login-panel button:disabled{opacity:.5}.login-panel #loginMessage{color:var(--muted);font-size:14px;overflow-wrap:anywhere}.account-bar,.cloud-sync{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;margin:5px 0 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px}.account-bar span,.cloud-sync span{flex:1;overflow-wrap:anywhere}.cloud-sync [data-state="ok"]{color:#25834e}.cloud-sync [data-state="error"]{color:#dc6c39}.account-bar button,.cloud-sync button{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font-size:13px}
+</style></head><body><div id="loginPanel" class="login-panel"><h1>Security+ 复习笔记</h1><p class="sub">跨设备同步 · 个人学习账号</p>
+<form id="loginForm"><label for="loginEmail">邮箱</label><input id="loginEmail" type="email" autocomplete="username" required>
+<label for="loginPassword">密码</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+<button id="loginSubmit" type="submit" disabled>登录</button></form>
+<p id="loginMessage" role="status" aria-live="polite">正在加载登录组件…</p>
+<noscript>请启用 JavaScript 后重新打开网页。</noscript></div><main id="top" hidden><div class="account-bar"><span id="accountEmail"></span><button id="logout" type="button">退出</button></div>
+<div class="cloud-sync"><span id="cloudStatus" role="status" aria-live="polite">等待同步…</span><button type="button" id="syncNow">立即同步</button></div><h1>Security+ 复习笔记</h1><p class="sub" id="noteTotal">SY0-701 · 云端版 · 25 章 · 481 条知识点</p><header><div class="search-audio-row"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="搜索术语或知识点…" aria-label="搜索笔记"><button type="button" id="audioToggle" class="audio-toggle" aria-expanded="false" aria-controls="studyAudio" hidden>▶ 语音复习</button></div><div class="control-row"><select id="jump" aria-label="筛选章节"><option value="">全部章节</option><option value="s1">01 | VM、移动设备与恶意软件</option><option value="s2">02 | 网络攻击</option><option value="s3">03 | 网络设备与端口安全</option><option value="s4">04 | 基础设施与安全监控</option><option value="s5">05 | 攻击指标、缓解措施与云</option><option value="s6">06 | 云架构与虚拟化</option><option value="s7">07 | 威胁行为者与攻击途径</option><option value="s8">08 | 社会工程与应用漏洞</option><option value="s9">09 | 安全控制、AAA 与差距分析</option><option value="s10">10 | Zero Trust 与诱骗技术</option><option value="s11">11 | 防火墙、VPN 与安全协议</option><option value="s12">12 | 数据分类与数据保护</option><option value="s13">13 | 高可用、灾难恢复与备份</option><option value="s14">14 | 安全基线、系统加固与端点防护</option><option value="s15">15 | 移动设备与无线安全</option><option value="s16">16 | 应用安全与漏洞管理</option><option value="s17">17 | 安全监控与安全工具</option><option value="s18">18 | 变更管理与事件隔离</option><option value="s19">19 | 密码学、证书与密钥保护</option><option value="s20">20 | 物理安全</option><option value="s21">21 | IAM、身份验证与访问控制</option><option value="s22">22 | 自动化、事件响应与数字取证</option><option value="s23">23 | 安全政策与治理</option><option value="s24">24 | 风险评估与管理</option><option value="s25">25 | 第三方管理、合规与审计</option></select><select id="order" aria-label="排序方式"><option value="mastery">熟练度：不熟 → 熟</option><option value="chapter">原章节顺序</option></select></div>
+<div class="control-row"><select id="levelFilter" aria-label="筛选熟练度"><option value="all">全部熟练度</option><option value="review">待复习（1–3级）</option><option value="0">未评级</option><option value="1">1 · 不熟</option><option value="2">2 · 不太熟</option><option value="3">3 · 一般</option><option value="4">4 · 熟悉</option><option value="5">5 · 已掌握</option><option value="edited">已编辑或补充</option><option value="custom">我的知识点</option></select><div class="summary-actions"><div class="summary" id="count" aria-live="polite">481 条知识点</div><button type="button" id="addNote" class="add-note-btn" aria-expanded="false" aria-controls="addPanel" hidden>＋ 新增知识点</button></div></div>
+</header><div id="addPanel" class="add-note-panel" role="group" aria-label="新增知识点" hidden>
+<h2>新增知识点</h2><label for="newChapter">所属章节</label><select id="newChapter" required></select>
+<label for="newTitle">知识点名称 / 术语</label><input id="newTitle" maxlength="180" type="text" placeholder="例如：API Gateway（API 网关）" required>
+<label for="newBody">笔记内容</label><textarea id="newBody" maxlength="20000" rows="5" placeholder="填写定义、考点、例子或自己的理解…" required></textarea>
+<div class="note-edit-actions"><button class="save-edit" id="saveNewNote" type="button">保存新知识点</button><button type="button" id="cancelNew">取消</button></div>
+<p class="note-edit-status" id="newError" role="alert" hidden></p><p class="storage-note" id="newStorageWarning" hidden>本机缓存不可用。请等待云端同步成功，或在离开前导出备份。</p></div><div id="addFeedback" class="add-feedback" role="status" hidden></div><noscript><p>当前预览不支持 JavaScript。可滚动阅读全部笔记或使用浏览器的页面查找功能；如需使用本页搜索，请在支持 JavaScript 的浏览器中打开。</p></noscript><details id="progress"><summary><span id="progressTitle">学习进度：已评级 0 / 481</span></summary><div id="rateBreakdown" class="rate-breakdown"></div><p class="storage-note" id="editCount">已编辑或补充 0 条</p><p class="storage-note" id="customCount">我的知识点 0 条</p><div class="save-actions"><button type="button" id="exportRatings">导出备份</button><button type="button" id="importRatings">导入备份</button><input id="ratingFile" accept=".json,application/json" type="file" hidden></div><p id="storageStatus" class="storage-note" role="status">同一账号自动同步学习进度。</p></details><div id="empty" role="status" hidden style="margin:16px 0;padding:20px 15px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px"><strong>未找到相关笔记</strong><div id="emptyTerm"></div><div id="emptyHint" style="color:var(--muted);font-size:14px">请尝试其他关键词或筛选条件。</div><button type="button" id="clearSearch">清除搜索和筛选</button></div><details id="directory"><summary>全部章节目录（25）</summary><nav><a href="#s1">01 | VM、移动设备与恶意软件</a><a href="#s2">02 | 网络攻击</a><a href="#s3">03 | 网络设备与端口安全</a><a href="#s4">04 | 基础设施与安全监控</a><a href="#s5">05 | 攻击指标、缓解措施与云</a><a href="#s6">06 | 云架构与虚拟化</a><a href="#s7">07 | 威胁行为者与攻击途径</a><a href="#s8">08 | 社会工程与应用漏洞</a><a href="#s9">09 | 安全控制、AAA 与差距分析</a><a href="#s10">10 | Zero Trust 与诱骗技术</a><a href="#s11">11 | 防火墙、VPN 与安全协议</a><a href="#s12">12 | 数据分类与数据保护</a><a href="#s13">13 | 高可用、灾难恢复与备份</a><a href="#s14">14 | 安全基线、系统加固与端点防护</a><a href="#s15">15 | 移动设备与无线安全</a><a href="#s16">16 | 应用安全与漏洞管理</a><a href="#s17">17 | 安全监控与安全工具</a><a href="#s18">18 | 变更管理与事件隔离</a><a href="#s19">19 | 密码学、证书与密钥保护</a><a href="#s20">20 | 物理安全</a><a href="#s21">21 | IAM、身份验证与访问控制</a><a href="#s22">22 | 自动化、事件响应与数字取证</a><a href="#s23">23 | 安全政策与治理</a><a href="#s24">24 | 风险评估与管理</a><a href="#s25">25 | 第三方管理、合规与审计</a></nav></details><div id="resultsStart" tabindex="-1"></div><div id="masteryResults" hidden aria-label="按熟练度排序的知识点"></div><section id="s1"><h2>01 | VM、移动设备与恶意软件</h2><h3>VM Vulnerability</h3><article data-note-id="s1-6361fbe66068a97d"><strong>VM escape</strong><div>攻击者突破 VM 的隔离边界，访问宿主机、hypervisor 或其他 VM 的资源；与 VM management/control 有关。</div></article><article data-note-id="s1-66eac0acca677c0c"><strong>Resource reuse</strong><div>共享或重复分配的资源若未清理残留数据，一个 VM 写入的数据可能被另一个 VM 读取；重点是 resource reuse 导致的数据残留与跨租户泄露风险。</div></article><h3>Mobile Device Vulnerabilities</h3><article data-note-id="s1-6e9287e7d7d9bf7c"><strong>Jailbreaking (iOS) / Rooting (Android)</strong><div>突破移动 OS 默认的限制，获得更高访问权限；不一定需要替换 OS。Jailbreaking 对应 iOS，rooting 对应 Android。</div></article><article data-note-id="s1-5be5f7c9dfaa75d0"><strong>Sideloading</strong><div>绕过官方渠道或正规渠道，直接在设备上安装 App。</div></article><article data-note-id="s1-8ae7d5453ddecf2e"><strong>Zero-day attack</strong><div>攻击者利用尚未被发现的漏洞，并且无可用补丁来缓解。</div></article><h3>Malware（恶意软件）</h3><article data-note-id="s1-e3a2db908e66eb57"><strong>Virus（病毒）</strong><div>通常依附于宿主程序或文件，在其运行或被打开时激活并传播（need interaction to activate 是笔记记忆点）。与 Worm 区分：worm 通常可自行传播，不依附宿主程序。</div></article><article data-note-id="s1-05f89f4a194df64f"><strong>Drive-by attack</strong><div>无需任何操作，可能仅因访问某网页，触发自动下载。</div></article><article data-note-id="s1-93393e1e5e1b5890"><strong>Boot sector viruses</strong><div>存在于启动扇区（sector），OS 启动时自动运行。</div></article><article data-note-id="s1-c0632559a98293b5"><strong>Script viruses</strong><div>存在于 script，例如 OS、browser。</div></article><article data-note-id="s1-3c66778be32c2310"><strong>Macro viruses</strong><div>常见于 Microsoft Office。Macro 是将多个操作或命令组合起来的自动脚本，恶意宏可借此执行代码。</div></article><article data-note-id="s1-38e518e6c7287391"><strong>Fileless viruses</strong><div>主要在 memory 中执行，通常不将恶意程序文件写入磁盘，较难被传统 antivirus 检测；可通过利用 App 漏洞进入系统。</div></article><article data-note-id="s1-cb1c3d2360fbf924"><strong>Worm</strong><div>防火墙、IDS/IPS 能防止，但要了解其本身，并具备特征码和处理流程。
+Worm（蠕虫）能够自我复制并传播，通常不需要用户触发；区别于依附宿主文件、通常需要执行才能传播的 virus。</div></article><article data-note-id="s1-28c8cfce61da0e2f"><strong>Spyware</strong><div>监视系统上的一切。</div></article><article data-note-id="s1-78250d7e4d78bd61"><strong>Keylogger</strong><div>监视输入的所有内容。</div></article><article data-note-id="s1-00868a49c8408a93"><strong>Bloatware</strong><div>制造商（manufacturer）预装的不必要且可能存在安全隐患的 Apps。</div></article><article data-note-id="s1-813ba83d832caeb2"><strong>Logic bomb</strong><div>Logic bomb（逻辑炸弹）：潜伏于程序或系统中的恶意逻辑，当特定时间、事件或条件满足时触发。可能没有明显的已知特征码，较难识别；可通过代码审查、文件和系统行为监控发现。</div></article></section><section id="s2"><h2>02 | 网络攻击</h2><article data-note-id="s2-a574fbb55644783f"><strong>Rootkit</strong><div>通常隐藏在内核，成为 OS 的一部分，antivirus 很难发现。UEFI 中的 Secure Boot 用于对抗它。
+Secure Boot 主要验证启动链，帮助阻止未经授权的启动组件或 bootkit；并不能防御所有运行时 rootkit。</div></article><article data-note-id="s2-5e7eeccf90ca9a7c"><strong>DoS</strong><div>可以是现实中的手段（停电断电等），也可以是网络手段（注入、病毒等），导致系统瘫痪、服务中止。</div></article><article data-note-id="s2-2e26a8a65c1dc71d"><strong>DDoS</strong><div>图示为攻击者 PC → 僵尸网络 → Internet → Web server；涉及伪造 Web 请求及 DNS server，通常小输入、大输出。</div></article><h3>DNS Attack</h3><article data-note-id="s2-49ec60e9cdf7faf7"><strong>DNS spoofing / poisoning</strong><div>redirect traffic，修改 DNS 服务器配置。</div></article><article data-note-id="s2-fd0142195da3db3c"><strong>URL hijacking</strong><div>利用具有误导性的网址或重定向等方式，将用户引导到非预期网站。</div></article><article data-note-id="s2-89a74807b9ce9946"><strong>Typosquatting</strong><div>利用用户输入网址时的拼写错误实施攻击。</div></article><article data-note-id="s2-b577a8605056382a"><strong>Brandjacking（原笔记拼写近似 bankjacking）</strong><div>冒用合法品牌名称、Logo 等，利用用户对其的信任。</div></article><h3>Wireless Attack</h3><article data-note-id="s2-bfac66ae82f564da"><strong>Wireless deauthentication attack（无线解除认证攻击）</strong><div>一种 DoS attack；使原本正常连接到无线网络的用户断开。主要针对 802.11 management frames。Protected Management Frames (PMF) 可缓解；不局限于 802.11ac。</div></article><article data-note-id="s2-c82eb1dde65b749d"><strong>Radio frequency (RF) jamming（射频干扰）</strong><div>一种 DoS attack；制造射频干扰，影响使用相关频率进行通信的设备。表现为无线连接不稳定或中断。
+也要区分非恶意 RF interference（无线电干扰），如微波炉等设备造成的干扰；频段受干扰并不自动证明发生攻击。</div></article><h3>On-path Attack (Man-in-the-middle)</h3><article data-note-id="s2-d2ca1e229f5a0837"><strong>On-path attack (Man-in-the-middle)</strong><div>Attacker between two devices and watches all traffic. 双方可能根本不知道。
+攻击者处于通信路径中，可能观察或篡改双方的通信；双方未必察觉。</div></article><article data-note-id="s2-6056fc791d442af2"><strong>ARP poisoning</strong><div>在本地 IP 子网，利用 ARP 协议本身未加密、无认证的特点，更改 ARP cache 中的内容。</div></article><article data-note-id="s2-ba52b7e3b79093b9"><strong>On-path browser attack (Man-in-the-browser)</strong><div>运行在同一设备上。
+攻击发生在用户浏览器/终端内部，可能拦截浏览器中的数据或操作；与在两台设备之间拦截网络通信的 on-path attack 区分。</div></article></section><section id="s3"><h2>03 | 网络设备与端口安全</h2><article data-note-id="s3-450fca10a50467c2"><strong>Jump server</strong><div>位于网络内部，可以从外部访问的设备，集中管理。
+Jump server / jump box 作为受控管理入口，管理员通常先连接该服务器，再访问内部受保护设备，而非将每台设备直接暴露给外部。</div></article><article data-note-id="s3-e63881ac1fc27627"><strong>Proxies（代理服务器）</strong><div>介入两个设备之间的通信，代表其中一个用户发出请求；常见于内外部网络交互之间。用于 caching information、access control、URL filtering、content scanning。</div></article><article data-note-id="s3-8edb36471f405e34"><strong>Explicit proxy（显式代理）</strong><div>需明确指定代理的 IP address 和 name。</div></article><article data-note-id="s3-375c23c3bba77627"><strong>Transparent proxy（隐式代理）</strong><div>客户端通常无需手动配置代理；网络设备或网关将流量引导至 proxy。</div></article><article data-note-id="s3-0b6f5d15241d3c6c"><strong>NAT (Network Address Translation)</strong><div>网络地址转换，通常在面向 Internet 的 router 上转换内部和外部 IP 地址。</div></article><article data-note-id="s3-e878c66a8af5cac9"><strong>Forward proxy</strong><div>从内到外的流量；代表内部用户访问 Internet。</div></article><article data-note-id="s3-9eb32e088604aa9c"><strong>Reverse proxy</strong><div>从外到内的流量；代表后端服务器接收客户端请求，隐藏后端并可提供负载均衡等功能。</div></article><article data-note-id="s3-be24baf9ecc94ee5"><strong>Open proxy</strong><div>第三方、uncontrolled，任何人可用，存在严重安全隐患。</div></article><h3>Load Balancer</h3><article data-note-id="s3-50027bda79086220"><strong>Load balancer</strong><div>将来自客户端的负载分配到多个服务器，负责维护和管理后端负载；可增减后端设备，服务器可独立且使用不同 OS。提供扩展性与 fault tolerance（容错）。
+后端服务器通常不需要彼此了解；load balancer 可通过健康检查，仅将流量转发给正常运行的服务器。</div></article><article data-note-id="s3-1747e926a2f56809"><strong>Active/active load balancing</strong><div>所有连接到 load balancer 的 servers 都处于活动状态，并被使用。功能包括 configurable load、TCP offload、SSL offload、caching、prioritization。</div></article><article data-note-id="s3-88861912ae908aa4"><strong>Active/passive load balancing</strong><div>部分 server 处于 active，部分没有在用但 ready to use；active server fail 时，passive server will become active。</div></article><article data-note-id="s3-162cc64ca1e4ffe9"><strong>Sensor</strong><div>collect the data。</div></article><article data-note-id="s3-9d0081a4f3d631b3"><strong>Collector</strong><div>centralized database，存储来自 sensors 的数据，例如 SIEM。</div></article><h3>Port Security</h3><article data-note-id="s3-cac868f547449837"><strong>EAP (Extensible Authentication Protocol)</strong><div>身份验证框架，适用于不同类型的网络或连接，可与 802.1X 结合使用；关注如何验证（how to authenticate）。</div></article><article data-note-id="s3-0d302e688827651f"><strong>IEEE 802.1X (NAC)</strong><div>Port-based Network Access Control（基于端口的网络访问控制），管理用户和设备接入网络的身份验证过程，决定是否有权接入网络；有线和无线都适用，可结合 EAP。</div></article><article data-note-id="s3-8b6042bda13f8604"><strong>Supplicant</strong><div>the client。</div></article><article data-note-id="s3-4b4dedb78ef452fb"><strong>Authenticator</strong><div>the device that provides access。</div></article><article data-note-id="s3-3aaf0f3837bf17ca"><strong>Authentication server</strong><div>validates the client credentials。</div></article><article data-note-id="s3-d3e1d4e4d7d7e39e"><strong>IEEE (Institute of Electrical and Electronics Engineers)</strong><div>电气电子工程师协会，制定电子工程、计算机、通信和网络领域的技术标准。802.3 = Ethernet；802.11 = Wireless LAN；802.1X = port-based NAC。</div></article><article data-note-id="s3-d657017a010dfd9e"><strong>Managed switch（可管理交换机）</strong><div>管理员可配置 QoS (Quality of Service)，将不同类型的流量设置为不同优先级。</div></article></section><section id="s4"><h2>04 | 基础设施与安全监控</h2><article data-note-id="s4-a9eca14e005c2be3"><strong>IoT (Internet of Things)</strong><div>通过网络连接物理设备的一类基础设施；IoT 设备通常有特定用途（purpose）。漏洞可通过 firmware update 修复；应及时更新并隔离设备。</div></article><article data-note-id="s4-1aaac0acf6ad1afc"><strong>SCADA (Supervisory Control and Data Acquisition System)</strong><div>监控与数据采集系统。</div></article><article data-note-id="s4-49c19bd352dfc1c1"><strong>ICS (Industrial Control Systems)</strong><div>工业控制系统，将工业设备连接并控制起来；SCADA 是常见的 ICS 类型。应尽可能放在独立、分段隔离的网络中。</div></article><article data-note-id="s4-80baaa0d9c919172"><strong>RTOS (Real-Time Operating System)</strong><div>在规定时间内响应事件、处理数据和完成任务的 OS；时间要求严格，对安全敏感，资源/内存可能有限，通常不适合传统 antivirus。加固时优先隔离系统、最小化服务，按需使用 firewall 或 host-based 安全措施。</div></article><article data-note-id="s4-768d74e6a62b04cd"><strong>Embedded system（嵌入式系统）</strong><div>硬件和软件构成有特定目的的独立专用设备；通常 limited OS access，可能难以更新，应采用网络分段与 firewall。</div></article><article data-note-id="s4-32059a8788953c2e"><strong>Resilience</strong><div>恢复运行的能力。
+能够承受中断并恢复运行，恢复耗时可用 MTTR 等指标衡量。</div></article><article data-note-id="s4-af999a1d5ed3c53b"><strong>MTTR (Mean Time to Repair)</strong><div>平均修复时间：故障发生后修复并恢复运行所需的平均时间。原笔记的停产组件替换只是可能影响修复时间的因素。
+BIA 考点：MTTR = total repair time / number of repairs（平均每次修复耗时）；与 MTBF（两次故障之间的平均运行时间）区分。</div></article><article data-note-id="s4-629cb2706c87c04e"><strong>Infrastructure considerations</strong><div>resilience、cost、availability、responsiveness、scalability、elasticity、ease of deployment、risk transference (cyber insurance)、ease of recovery (image)、patch availability、power、compute。
+Scalability：随业务规模增加扩展容量；elasticity（弹性）：按需求动态增加或减少资源。</div></article><article data-note-id="s4-afcb91e559f090c1"><strong>Inability to patch</strong><div>例如 embedded system。</div></article><article data-note-id="s4-4fe046bd378e2867"><strong>Security zone</strong><div>根据网络用途或访问类型从逻辑上隔离，例如 internal、external。</div></article><article data-note-id="s4-5479401fc08bffe1"><strong>Connectivity</strong><div>protect the physical drops (cabling)、encryption (VPNs 等)。</div></article><h3>IDS / IPS 与 Failure Modes</h3><article data-note-id="s4-a1c8ae2f27239685"><strong>IPS (Intrusion Prevention System)</strong><div>实时监控流量并阻止恶意活动，主动式防护；network-based IPS 常集成于 NGFW，使用预先配置的 malicious signatures 等规则。</div></article><article data-note-id="s4-585435acbc1d0f94"><strong>IDS (Intrusion Detection System)</strong><div>Alarm or alert；检测、告警，通常不阻止流量，被动式网络监控可 examine a copy of traffic。
+IDS 和 IPS 的功能可集成到 NGFW；也可单独部署。IDS 偏检测与告警，IPS 偏实时阻断。</div></article><article data-note-id="s4-82492ba73c74d134"><strong>Failure modes</strong><div>系统发生故障时，系统如何运行以及如何处理访问请求。</div></article><article data-note-id="s4-8557105977a6cf37"><strong>Fail-open</strong><div>when a system fails, data continues to flow。
+优先 availability（可用性），但故障时安全过滤或访问控制可能失效。</div></article><article data-note-id="s4-cb718b776f448647"><strong>Fail-close</strong><div>when a system fails, data does not flow。
+又称 fail-closed；优先安全，故障时拒绝或阻断流量，可能影响可用性。</div></article><article data-note-id="s4-f4820e32bcb930fe"><strong>Active monitoring</strong><div>block data in real time。</div></article><article data-note-id="s4-d868396c16a62989"><strong>Passive monitoring</strong><div>cannot block data in real time。</div></article></section><section id="s5"><h2>05 | 攻击指标、缓解措施与云</h2><article data-note-id="s5-4dd4ab318ec5dd49"><strong>Replay attack</strong><div>Attacker reuses previously captured information（重放之前捕获的合法信息），从而冒充身份或重复有效请求。防重放通常依赖 nonce、timestamp、sequence number 或 challenge-response；加密与加盐本身不一定能阻止重放。</div></article><article data-note-id="s5-efc293805fb2ee1a"><strong>Pass the hash</strong><div>Pass the hash（哈希传递）：使用窃取的密码 hash 作为身份验证凭证进行冒充，无需获知原始明文密码；与重放历史网络消息的 replay attack 相关但并不完全相同。</div></article><article data-note-id="s5-0f5b9cac910ac0ca"><strong>Birthday attack</strong><div>hash collision（哈希碰撞）。</div></article><h3>Indicators of Compromise (IoC)</h3><article data-note-id="s5-4f34735410c1b916"><strong>Out-of-cycle logging</strong><div>occurs at an unexpected time。</div></article><article data-note-id="s5-2169decad496f86e"><strong>Resource consumption</strong><div>资源消耗。
+例如 CPU、memory、磁盘或网络资源在非预期情况下大量消耗，属于可能的 IoC，需要结合其他证据确认。</div></article><article data-note-id="s5-349c8c1e2c3d7742"><strong>Resource inaccessibility</strong><div>the server is down、network disruption 等。</div></article><article data-note-id="s5-d988231b1ecf553c"><strong>ACL (Access Control List)</strong><div>访问控制列表，用于允许或拒绝网络、OS 或其他资源的访问；allow list / deny list。在 firewall 中通常按顺序匹配规则。</div></article><article data-note-id="s5-4e14ff3ae167214a"><strong>Impossible travel（不可能旅行）</strong><div>短时间内从两个相距遥远的地理位置登录同一账户，实际旅行时间不可能满足；属于可疑登录/行为异常的信号，也可能由 VPN 等产生误报。</div></article><h3>Mitigation Technique（缓解技术）</h3><article data-note-id="s5-d5e9c99a2f6228f2"><strong>Mitigation technique（缓解技术）</strong><div>降低安全事件或潜在安全事件影响的过程：patching、encryption、monitoring、least privilege、configuration enforcement、decommissioning（设备退役）。
+Configuration enforcement：确保系统实际配置符合规定的安全基线，可结合 posture assessment 检查设备安全状态。</div></article><article data-note-id="s5-309a640eb45620f8"><strong>Hardening（加固）</strong><div>在 baseline 基础上提供额外安全保障。包括 system/endpoint hardening、encryption、EDR、host-based firewall、关闭不必要的 ports/services、更改默认密码、移除不必要软件。适用于 cloud、server 和其他 endpoints。</div></article><h3>Cloud</h3><article data-note-id="s5-b977b950c1ae31e5"><strong>Cloud</strong><div>不同 provider 有不同的责任矩阵（matrix of responsibility），可以讨论并列在合同中；不同 provider 有不同技术。</div></article><article data-note-id="s5-6c67dc13f83949fe"><strong>Hybrid</strong><div>Hybrid cloud：结合 private cloud / on-premises 与 public cloud；不同环境技术、配置和管理方式可能不同，需保护跨环境数据传输（并非必须通过 public Internet）。</div></article><article data-note-id="s5-ef5c435c1eef1e2c"><strong>Third-party vendors</strong><div>risk management policy、incident response、constant monitoring of third-party activity。</div></article><article data-note-id="s5-52e2bb732dad56e0"><strong>IaC (Infrastructure as Code)</strong><div>Infrastructure as Code（基础设施即代码）：使用代码自动配置、部署或修改基础设施。与 IoC (Indicators of Compromise) 不同。</div></article></section><section id="s6"><h2>06 | 云架构与虚拟化</h2><article data-note-id="s6-1b01677275e75764"><strong>Serverless architectures</strong><div>FaaS；remove OS from the equation；application separates into functions，only run the function that you need，save time and money。
+FaaS = Function as a Service（函数即服务）：按需触发所需函数，底层服务器与 OS 由平台管理，而不是服务器或 OS 实际消失。</div></article><article data-note-id="s6-c753956b22a93584"><strong>Microservices</strong><div>将 App 的每个服务拆分出来，作为单独的实例运行；利用 API gateway 通信，高可扩展性和 resilience，针对每个 microservice 提供安全流程。</div></article><article data-note-id="s6-7afb35afa35a98c7"><strong>图示</strong><div>Client → API gateway → Microservice 1 / 2 / 3 → 各自的 DB。</div></article><article data-note-id="s6-36b68459b3ce200f"><strong>Physical isolation</strong><div>Physical isolation（物理隔离），例如 air gap（气隙）：通过物理方式隔离网络，避免直接连接；在大量用户或设备环境中成本和管理难度较高。</div></article><article data-note-id="s6-1a9a38f814143168"><strong>VLAN (Virtual Local Area Network)</strong><div>常见网络分段（segmentation）方式，在同一物理网络上进行逻辑隔离（separated logically）。不同 VLAN 之间不能直接二层通信，需要 Layer 3 设备进行路由。</div></article><h3>SDN (Software-Defined Networking)</h3><article data-note-id="s6-65b894d1228e615f"><strong>SDN (Software-Defined Networking) 软件定义网络</strong><div>Split the functions into separate logical units。
+将网络功能划分为不同逻辑层，将 control plane 与 data plane 分离。</div></article><article data-note-id="s6-840fb7c93315c16e"><strong>Infrastructure layer / Data plane</strong><div>network traffic。</div></article><article data-note-id="s6-2cc46cb03df31e4e"><strong>Control layer / Control plane</strong><div>protocols；manages the action of data plane。</div></article><article data-note-id="s6-42645f81205e84a1"><strong>Application layer / Management plane</strong><div>SSH、SNMP、API；configure and manage the device。</div></article><article data-note-id="s6-5d6a4541833ad325"><strong>SDN controller（集中控制）</strong><div>传统网络设备各自拥有 control plane 和 data plane；SDN controller 集中管理，分发给每个 data plane，分开 control plane 和 data plane。</div></article><h3>On-premises &amp; Virtualization</h3><article data-note-id="s6-d3117ee7d0ea3685"><strong>On-premises security</strong><div>full control，expensive and difficult。</div></article><article data-note-id="s6-c54a6ec8eae23875"><strong>Hypervisor</strong><div>管理同一物理系统上多个 VM 及其资源，提供虚拟化环境；不同 VM 可运行 Linux / Windows 等 OS。Type 1 直接运行在硬件上，Type 2 运行于宿主 OS 上。</div></article><article data-note-id="s6-d9fc3d952711064d"><strong>Containerization（容器化）</strong><div>让多个 App 在同一台硬件上同时运行的方法。</div></article><article data-note-id="s6-0c7823e8c759af7d"><strong>Container</strong><div>运行在容器软件上的 App，包含应用及依赖（libraries、runtime 等），通常共享 host OS kernel，不需要为每个 App 配置完整的 guest OS。</div></article><article data-note-id="s6-b10c91fdb794ce07"><strong>Containerization 架构</strong><div>Containerization = 多个 containers 的集合 + host OS + Docker（管理系统上运行的 containers）。
+Docker 是常见的容器管理工具之一；容器通常比运行完整 guest OS 的 VM 更轻量。</div></article><article data-note-id="s6-7afb35afa35a98c7-2"><strong>图示</strong><div>Containers → Docker → Host OS → Infrastructure；VMs → Hypervisor → Infrastructure。</div></article></section><section id="s7"><h2>07 | 威胁行为者与攻击途径</h2><h3>Threat Actors</h3><article data-note-id="s7-0c425c354731901e"><strong>Nation states</strong><div>政府支持的外部威胁行为者，资源丰富；常与 Advanced Persistent Threat (APT) 有关，长期持续、有目标的攻击活动。</div></article><article data-note-id="s7-d1d56d1bb965f840"><strong>Hacktivist</strong><div>外部威胁行为者，动机可能是信仰、政治理念、报复或破坏；技能水平不一定相同。</div></article><article data-note-id="s7-16920a1559b7c5a7"><strong>Unskilled</strong><div>depend on how the script works，low skill level。</div></article><article data-note-id="s7-a76471abe1809cb4"><strong>Organized crime</strong><div>motivated by money，much resources。</div></article><article data-note-id="s7-cbca516065f23313"><strong>Espionage（间谍活动）</strong><div>通过秘密收集或窃取敏感信息，获取商业、政治等优势。</div></article><article data-note-id="s7-0b4f816804869bd4"><strong>Shadow IT（internal）</strong><div>内部行为者；未经过 IT 部门批准或在 IT 部门不知情情况下使用技术或服务。资源可能有限，不一定具有恶意。</div></article><h3>Threat Vectors</h3><article data-note-id="s7-cd35aef3c60d6950"><strong>Message-based vectors</strong><div>email (phishing)、SMS。</div></article><article data-note-id="s7-4970271004cea071"><strong>Image-based vectors</strong><div>Image-based vectors：通过图片文件或图片中的信息形成攻击途径，例如利用应用处理图片时的漏洞，或通过误导性图片、二维码引导用户访问不可信内容。</div></article><article data-note-id="s7-76978701cce972a9"><strong>File-based vectors</strong><div>malicious code can hide in files。</div></article><article data-note-id="s7-19f634eba28441e9"><strong>Voice call vectors</strong><div>vishing、phone call。</div></article><article data-note-id="s7-83d34c6c1a994f39"><strong>Removable device vectors</strong><div>USB connection。</div></article><article data-note-id="s7-21ed387e0ac8e1ea"><strong>Vulnerable software vectors</strong><div>known or unknown vulnerabilities。</div></article><article data-note-id="s7-fe5bd46e85f3ac6e"><strong>Unsupported system vectors</strong><div>no longer supported，no patching anymore。</div></article><article data-note-id="s7-320f9d307135782b"><strong>Unsecure network vectors</strong><div>non-encrypted、non-secure version。</div></article><article data-note-id="s7-630b11df38f49783"><strong>Open service ports</strong><div>large attack surface。</div></article><article data-note-id="s7-63b938dbbf64965a"><strong>Default credentials</strong><div>默认凭证：设备或系统的默认用户名、密码若未更改，攻击者可能用其获得访问甚至管理权限；权限程度取决于该账户。</div></article><article data-note-id="s7-f8ae1a40a52a57bd"><strong>Supply chain vectors</strong><div>第三方供应商可以连接、写入或访问系统，攻击者可利用该途径。</div></article><article data-note-id="s7-fd3d1a84bc2a3ca8"><strong>Impersonation（冒充）</strong><div>pretend to be someone you may trust，常见于 phishing。</div></article><article data-note-id="s7-6a9525af845474a2"><strong>Identity fraud（身份欺诈）</strong><div>use your information to do something，例如 open bank account、apply for loan；原笔记称为 impersonation 的结果。</div></article><article data-note-id="s7-5413f1aa1e013767"><strong>Pretexting（借口欺骗）</strong><div>构造虚假情境或身份使受害者信任，从而获取信息或达到其他目的。</div></article></section><section id="s8"><h2>08 | 社会工程与应用漏洞</h2><article data-note-id="s8-0f8eca941be4194c"><strong>Watering hole attack</strong><div>research which third-party website you are going to visit；影响访问该网站的人，需要利用漏洞；有目标地选择攻击群体。Single defense is not enough，defense in depth。</div></article><article data-note-id="s8-ae8ea057c7e20a78"><strong>BEC (Business Email Compromise) 商业电子邮件入侵</strong><div>冒充企业内部员工或可信商业伙伴，诱骗员工转账、修改付款信息或泄露敏感数据。</div></article><article data-note-id="s8-ad97b35502f9f039"><strong>Misinformation / Disinformation</strong><div>incorrect information，create confusion；常见方式 social media。
+区别：Misinformation 是错误信息（不一定有意传播）；Disinformation 则是故意编造或传播以误导他人。</div></article><article data-note-id="s8-b013afdf14886adf"><strong>Brand impersonation</strong><div>pretend to be a well-known brand。</div></article><article data-note-id="s8-c8979ff8dbb06141"><strong>Memory injection</strong><div>针对 memory，在 memory 中进行；几乎所有进程都需要 memory。</div></article><article data-note-id="s8-958dabaa223e8b88"><strong>DLL injection (Dynamic Link Library)</strong><div>恶意代码通过 DLL 注入进程中运行；可能隐藏在合法进程内，较难发现，某些技术可在内存中执行（不一定完全无文件）。</div></article><article data-note-id="s8-c60a1cfd2551f776"><strong>Buffer overflow</strong><div>overwriting into memory areas；bound checking for defense。</div></article><article data-note-id="s8-8c63ca5d47b56893"><strong>Race condition</strong><div>two events happen at nearly the same time，App 没有考虑到这种情况。</div></article><article data-note-id="s8-b5d0846320cc4ab3"><strong>TOCTOU (Time-of-check to Time-of-use)</strong><div>利用检查和使用之间的时间差。
+属于 race condition 的一种：检查完成后、资源实际使用前的状态发生变化。</div></article><h3>Web application attacks</h3><article data-note-id="s8-b4d1f4a69e160f65"><strong>XSS (Cross-Site Scripting，跨站脚本)</strong><div>恶意脚本（通常 JavaScript）在可信网站的用户浏览器上下文中执行，可能导致敏感信息泄露或未经授权的操作。</div></article><article data-note-id="s8-c420d9276f67729f"><strong>Reflected XSS</strong><div>非持久型 (non-persistent)；恶意脚本包含在 URL 或 HTTP request 中，被服务器反射回响应，由浏览器执行。一次请求、一次反射。</div></article><article data-note-id="s8-7e01728efa2d4e73"><strong>Stored XSS</strong><div>持久型 (persistent)；恶意脚本保存到 DB、file 或其他存储中，用户访问相关内容时被执行，无需逐个发送恶意链接。</div></article><article data-note-id="s8-0b11f8c6a8718641"><strong>CSRF (Cross-Site Request Forgery) 跨站请求伪造</strong><div>利用已登录用户的浏览器，向目标网站发送未经用户授权的请求。</div></article><article data-note-id="s8-ba9ac61122af4751"><strong>SSRF (Server-Side Request Forgery) 服务器端请求伪造</strong><div>诱使 server 向攻击者指定的目标发送请求。与 CSRF 的关键区别是请求发起方为服务器，而不是用户浏览器。</div></article><article data-note-id="s8-211d3d02ad07f8c1"><strong>Session hijacking（会话劫持）</strong><div>控制或窃取合法用户会话，冒充用户。</div></article><article data-note-id="s8-3e8aff67ef5ff7e2"><strong>Password spraying（密码喷洒）</strong><div>使用一个或少量常见密码尝试多个不同账户，对比 brute force 通常对单一账户尝试大量密码。</div></article><article data-note-id="s8-990eeb478ae4a21b"><strong>EOL (End of Life)</strong><div>还能用，但不卖了，仍可能提供支持。
+EOL 的具体含义依厂商生命周期政策而定，可能不再销售或进入停止支持阶段。</div></article><article data-note-id="s8-f0fbae77bffd331c"><strong>EOSL (End of Service Life)</strong><div>也能用，但支持也没了。
+EOSL 记忆点：End of Service Life / End of Support，停止服务支持及通常停止安全补丁；不同厂商命名可能不同。</div></article></section><section id="s9"><h2>09 | 安全控制、AAA 与差距分析</h2><h3>Security Control</h3><article data-note-id="s9-9bc3cbd5e2712dfe"><strong>Technical control</strong><div>通过技术 allow or disallow access，例如 firewall。</div></article><article data-note-id="s9-292762cd12e9e96d"><strong>Managerial control</strong><div>管理如何保护、定制标准和控制措施，例如 policy。</div></article><article data-note-id="s9-46fa796756382678"><strong>Operational control</strong><div>利用人来设置或限制，例如保安室。</div></article><article data-note-id="s9-06c58a3dbb74ee18"><strong>Physical control</strong><div>限制某人对建筑物、房间等物理设施访问的物理装置，例如门锁。</div></article><h3>Control Type</h3><article data-note-id="s9-c2dd8abdfbca2032"><strong>Preventive（预防）</strong><div>限制某人访问特定资源，可以是 online 或 offline。</div></article><article data-note-id="s9-04cc2821ac57030a"><strong>Deterrent（威慑）</strong><div>预先警告、提醒。</div></article><article data-note-id="s9-f02b9634f68167f9"><strong>Detective（侦探）</strong><div>无法阻止访问，但发出警报和记录。</div></article><article data-note-id="s9-47fd3e1ba42e3c46"><strong>Corrective（纠正）</strong><div>事件发生或收到警报后采取纠正性措施，减少影响并恢复运行。</div></article><article data-note-id="s9-27aaca060da1fe29"><strong>Compensating（补偿）</strong><div>当原有或主要安全措施无法使用、不起作用时，以其他安全措施弥补。</div></article><article data-note-id="s9-c2c2c620da01fc46"><strong>Directive（指令）</strong><div>指示人们做更安全的事情，规定应遵循的行为规则。</div></article><h3>AAA Framework</h3><article data-note-id="s9-91f606b32dfc475e"><strong>Identification</strong><div>who you claim to be，例如 username。</div></article><article data-note-id="s9-66880d2d8216260d"><strong>Authentication</strong><div>prove you are who you say you are，例如 password &amp; MFA。</div></article><article data-note-id="s9-ca5839e38a15433e"><strong>Authorization</strong><div>based on identification &amp; authentication，what access do you have。</div></article><article data-note-id="s9-ab48fcf706cb01d3"><strong>Accounting</strong><div>审计与活动记录（resources used），例如 login time、发送和接收的数据、logout time。AAA = Authentication、Authorization、Accounting。</div></article><h3>Gap Analysis（差距分析）</h3><article data-note-id="s9-cc9ea7f7c64e772c"><strong>Baseline</strong><div>行业准则等，也可以由组织自己设定。</div></article><article data-note-id="s9-62ebcead09eee333"><strong>The comparison</strong><div>evaluate existing systems。</div></article><article data-note-id="s9-b5fcad6a562c3073"><strong>Identify weaknesses</strong><div>along with the most effective processes。</div></article><article data-note-id="s9-183efa1041d0b462"><strong>A detailed analysis</strong><div>详细分析。</div></article><article data-note-id="s9-9d5bad0002d2d360"><strong>The final comparison</strong><div>detailed baseline objectives。</div></article><article data-note-id="s9-4c317cf87326d87e"><strong>Final gap analysis report</strong><div>从最严重的问题开始 improve。</div></article></section><section id="s10"><h2>10 | Zero Trust 与诱骗技术</h2><article data-note-id="s10-517b876f4ae55307"><strong>Zero trust network/system</strong><div>不基于网络位置或先前信任自动授权；每次资源访问都应基于身份、设备状态和策略动态验证与授权。</div></article><article data-note-id="s10-0bc74bd0f5071afd"><strong>Split the network into functional planes</strong><div></div></article><article data-note-id="s10-7b58dec15e897392"><strong>Data plane（实操）</strong><div>about data，transaction、protection 等。</div></article><article data-note-id="s10-08389b3985464ec7"><strong>Control plane（控制）</strong><div>管理 data plane 中的数据流，define policy、rules，determine how packets should be forwarded。</div></article><h3>Controlling Trust</h3><article data-note-id="s10-fd98570f70c55f1f"><strong>Adaptive identity</strong><div>自适应身份。
+根据用户、设备、位置、行为等上下文动态评估身份与信任，不仅凭一次登录。</div></article><article data-note-id="s10-04b0da053344def5"><strong>Threat scope reduction</strong><div>减少可能的 entry points。</div></article><article data-note-id="s10-ba02b209c201b657"><strong>Policy-driven access control</strong><div>将自适应身份与预定义的规则集相结合。</div></article><article data-note-id="s10-06c1abd2148e14c3"><strong>Security zones</strong><div>安全区域。
+按网络用途或访问需求划分逻辑区域，缩小可访问范围与潜在攻击影响。</div></article><article data-note-id="s10-0a8281cdb69d492a"><strong>Policy enforcement point (PEP)</strong><div>策略执行点：不自行决定 allow/deny，收集访问请求信息交给 PDP，按 PDP 指令建立、监控或终止用户到资源的访问。位于 data plane。</div></article><article data-note-id="s10-c33f5fc3ecf94e04"><strong>Policy decision point (PDP)</strong><div>策略决策点：评估身份、上下文和策略，决定是否允许访问，由 PE 与 PA 组成，位于 control plane。</div></article><article data-note-id="s10-afbb41780ecc88c3"><strong>PE (Policy Engine)</strong><div>策略引擎：根据策略决定是否允许访问（grant/deny/revoke）。</div></article><article data-note-id="s10-8d12bd80e2e00485"><strong>PA (Policy Administrator)</strong><div>策略管理员：根据 PE 的决定向 PEP 发出指令，建立或终止通信路径。</div></article><article data-note-id="s10-f1f32de73f613c35"><strong>Zero Trust 关系图</strong><div>Control plane：PDP = PE（决策）→ PA（下达指令）→ PEP。Data plane：User → PEP（执行访问控制）→ Resources。</div></article><h3>Deception</h3><article data-note-id="s10-04512f7a9c5be712"><strong>Honeytoken</strong><div>可被跟踪的诱饵数据，例如虚假凭证、API key；被访问或使用时触发告警。</div></article><article data-note-id="s10-cc67a18fb8aecc36"><strong>Honeynet（蜜网）</strong><div>多个蜜罐组合在一起。</div></article><article data-note-id="s10-525f329cd7694683"><strong>Honeyfile</strong><div>设置诱饵文件，例如伪造的敏感文件，检测未经授权的访问。</div></article><article data-note-id="s10-b84c6df9ef431a1a"><strong>Honeypot</strong><div>设置诱饵系统或服务，诱导并监测攻击行为。</div></article></section><section id="s11"><h2>11 | 防火墙、VPN 与安全协议</h2><h3>Firewall 与网络防护</h3><article data-note-id="s11-9094c685ce1c2a33"><strong>Firewall（防火墙）</strong><div>过滤、监控、控制进出网络的流量（network-based protection）。</div></article><article data-note-id="s11-4352b3bf49a4c7bb"><strong>Network-based firewall</strong><div>通过专用设备控制网络流量；传统防火墙通常依据 OSI Layer 3 / 4 的 IP、TCP/UDP、端口规则过滤。</div></article><article data-note-id="s11-35af33326363ce23"><strong>Layer 3 devices</strong><div>例如 router，位于网络边缘，可控制内外网络之间的流量。</div></article><article data-note-id="s11-70c0beabc6ef7fe4"><strong>UTM (Unified Threat Management)</strong><div>统一威胁管理 / Web security gateway；将 firewall、IPS、filter、VPN 等多种安全服务整合在一个设备或平台中。并非只能在 Layer 4 工作。</div></article><article data-note-id="s11-37091ab551ff8f2c"><strong>NGFW (Next-Generation Firewall)</strong><div>下一代防火墙；Application layer / Layer 7，依据正在使用的 App 及内容作决策，而非仅依据 port；可支持流量解密检查、IPS，阻止不必要或恶意流量。
+关键词：application-aware inspection（识别应用并分析流量）；与传统基于 IP、port 的过滤决策不同。对加密流量的内容检查取决于是否能合法解密及相应配置。</div></article><article data-note-id="s11-3b20f02682aca086"><strong>WAF (Web Application Firewall)</strong><div>分析 Web App 的 HTTP/S 输入，根据输入内容允许或阻止流量，针对 Web 应用层威胁。</div></article><article data-note-id="s11-2467fac10bae7f29"><strong>Firewall rules</strong><div>通常从上而下查找规则匹配；ACL = allow / deny list。</div></article><article data-note-id="s11-e7d190d9b59cfae8"><strong>Implicit deny（隐式拒绝）</strong><div>遍历整个 rule base 都没有找到匹配项时，默认拒绝（deny automatically）。</div></article><article data-note-id="s11-61504e61681bbeff"><strong>Screened subnet (DMZ) 屏蔽子网</strong><div>位于 Internet 与 internal network 之间的隔离网络区域；为公开服务与内部网络提供额外安全层。</div></article><article data-note-id="s11-5b5be72a017e61e3"><strong>IPS rules</strong><div>预先配置 malicious signatures 等检测规则；IPS 通常可集成在 NGFW 中。</div></article><h3>VPN 与广域网</h3><article data-note-id="s11-8391d72295ff8598"><strong>VPN (Virtual Private Network)</strong><div>使用 VPN concentrator/gateway 连接设备并加密、解密通信；建立 encrypted tunnel。可使用 IPsec 等技术提供安全保障。</div></article><article data-note-id="s11-222a6116c1393079"><strong>SSL/TLS VPN（Remote access）</strong><div>通常使用 TCP port 443，常用于 laptop、desktop 等客户端远程接入；现代实现使用 TLS。</div></article><article data-note-id="s11-0da8f27d02e00844"><strong>Site-to-site IPsec VPN</strong><div>组织在远程地点/网络之间建立加密隧道，保护 IP 流量。
+IPsec site-to-site 通常采用 tunnel mode 连接两个网络；transport mode 与 tunnel mode 均属于 IPsec 工作模式，不要将 site-to-site 等同于 transport mode。</div></article><article data-note-id="s11-4e30920640531ba1"><strong>SD-WAN (Software-Defined Wide Area Network)</strong><div>根据网络状态、应用需求和预设策略动态选择最佳网络传输路径。</div></article><article data-note-id="s11-ab81dabc2148ba7e"><strong>SASE (Secure Access Service Edge)</strong><div>将网络连接服务与云交付安全服务结合的架构：SD-WAN + cloud-delivered security；用户无论何地都可依据统一安全策略访问资源。
+记忆：在 SD-WAN 的连接能力上整合云交付安全服务，以保护跨地点通信和访问；常被用来替代或补充传统远程 VPN，但不只是 VPN。</div></article><h3>Web filtering</h3><article data-note-id="s11-fc6a15d5b7da9ea1"><strong>Content filtering</strong><div>控制哪些内容可以通过或被访问。</div></article><article data-note-id="s11-1d704b48dacc0a72"><strong>URL scanning / filtering</strong><div>按 Uniform Resource Locator (URL) 允许或限制访问；控制浏览器可访问内容，常集成于 NGFW 等。</div></article><article data-note-id="s11-3d0742d8354c38d1"><strong>Agent-based web filtering</strong><div>在用户设备安装 client software，由 central console 管理 URL 访问策略。</div></article><article data-note-id="s11-b4cdbba6e82d507a"><strong>Block rules</strong><div>根据 specific URL 或规则阻止访问。</div></article><article data-note-id="s11-48c3bdeda466eca3"><strong>Reputation（信誉）</strong><div>根据网站或域名的风险与信誉决定 allow/deny。
+Reputation-based filtering：利用网站、域名等对象的信誉数据辅助判断是否可信，不仅依赖预先列出的特定 URL。</div></article><article data-note-id="s11-e613f6c2119e3116"><strong>DNS filtering</strong><div>检查和控制 DNS queries，阻止解析或访问危险域名；可结合实时 threat intelligence 更新。</div></article><h3>Secure protocols &amp; email security</h3><article data-note-id="s11-00437bf29561120c"><strong>Protocol selection</strong><div>远程访问 Telnet → SSH；Web HTTP → HTTPS；邮件 IMAP → IMAPS；文件传输 FTP → SFTP。</div></article><article data-note-id="s11-fa9cdbfe1a384b9d"><strong>Port selection</strong><div>端口号本身不保证安全；关键是所用协议及配置。常见：22 SSH，80 HTTP，443 HTTPS，53 DNS。</div></article><article data-note-id="s11-6f7235c286a5ca90"><strong>Email security</strong><div>电子邮件原生安全保障有限，需额外配置保护。
+三者联用：SPF 验证授权发信来源；DKIM 验证域签名及邮件完整性；DMARC 基于 SPF/DKIM 的身份对齐结果定义处理策略并生成报告。</div></article><article data-note-id="s11-d3ca28441842b892"><strong>Mail gateway</strong><div>管理、检查邮件，判断是否可信、是否来自合法服务器，过滤可疑内容。</div></article><article data-note-id="s11-af6adc750046d022"><strong>SPF (Sender Policy Framework)</strong><div>定义哪些邮件服务器被授权代表某域发送邮件；授权信息存放在 DNS 记录中，供收件方验证。</div></article><article data-note-id="s11-6d50d7b8fa80d8c7"><strong>DKIM (DomainKeys Identified Mail)</strong><div>发送方邮件服务器为出站邮件的选定头部与正文生成 digital signature；接收方通过 DNS 中的公钥验证签名，确认签名域及邮件内容完整性。</div></article><article data-note-id="s11-db7f01c0744742bb"><strong>DMARC (Domain-based Message Authentication, Reporting and Conformance)</strong><div>定义未通过域身份对齐验证邮件的处理策略（none / quarantine / reject）；结合 SPF、DKIM，可生成报告并指定报告接收位置，了解邮件验证情况。</div></article></section><section id="s12"><h2>12 | 数据分类与数据保护</h2><h3>Data types</h3><article data-note-id="s12-b780ca0b41677b65"><strong>Proprietary data（专有数据）</strong><div>仅供特定组织使用的数据。</div></article><article data-note-id="s12-582dab126b356e90"><strong>PII (Personally Identifiable Information)</strong><div>能够直接或间接识别、追溯到个人的信息。</div></article><article data-note-id="s12-c51fea93123877a0"><strong>PHI (Protected Health Information)</strong><div>特定个人的可识别健康信息，包括与健康状况、医疗服务或医疗付款相关的信息。</div></article><h3>Data classifications</h3><article data-note-id="s12-fc0fb090dcb9bb3a"><strong>Sensitive（敏感数据）</strong><div>需要保护的数据，例如 intellectual property（知识产权）、PII、PHI。</div></article><article data-note-id="s12-677b0d70eef6ac20"><strong>Confidential（机密）</strong><div>高度敏感，需要获得批准才能查看。</div></article><article data-note-id="s12-2d2b43c029cbdc0c"><strong>Public / Unclassified（公开 / 未分类）</strong><div>通常公开数据没有查看限制，所有人可查看；未分类不必然等于公开，视组织政策。</div></article><article data-note-id="s12-9842bbef0eb5632c"><strong>Private / Classified / Restricted</strong><div>限制访问，可能需要 NDA（保密协议）。笔记示例保密等级：Restricted &gt; Confidential &gt; Private &gt; Public；实际分类由组织政策决定。</div></article><article data-note-id="s12-c07607c0b611e045"><strong>Critical（关键数据）</strong><div>对业务运行至关重要，要求高可用性（always available）。</div></article><article data-note-id="s12-195492660c6c9cf8"><strong>Data sovereignty（数据主权）</strong><div>数据受到相关国家或地区的法律、法规及行业要求约束。</div></article><h3>Protecting data</h3><article data-note-id="s12-a3620f1744dec43b"><strong>Geographic restriction（地理限制）</strong><div>根据 IP subnet 或移动设备的 geolocation 判断位置，限制访问。</div></article><article data-note-id="s12-5da518bb3924e0d5"><strong>Geofencing（地理围栏）</strong><div>当用户进入或离开特定地理区域时自动允许或限制访问。
+例如仅允许位于批准办公区域内的设备访问资源，可类比按地理位置控制访问的 firewall。</div></article><article data-note-id="s12-3b76ba06722ccd40"><strong>Obfuscation（混淆）</strong><div>将原本易读的信息变得难以理解，但保留用途；不等同于加密。</div></article><article data-note-id="s12-9470aaa675bae894"><strong>Masking（掩码）</strong><div>隐藏、替换或修改部分原始敏感数据，让未授权用户无法看到真实数据。</div></article><article data-note-id="s12-f4cf6b98da5ca635"><strong>Tokenization（令牌化）</strong><div>用不包含原始敏感信息的替代值 token 替换敏感数据，例如移动支付。Token 不一定是一次性；与 encryption 不同。
+笔记例子：Apple Pay 等移动支付使用替代支付凭证，避免直接暴露原始卡号；token 并不必然等同于一次性密文。</div></article><article data-note-id="s12-9c616a433e1cb267"><strong>Segmentation（分段）</strong><div>分隔数据并存储在不同位置，降低集中暴露风险。</div></article><article data-note-id="s12-b8dd65d213280157"><strong>Permission restriction（权限限制）</strong><div>控制账户或用户对数据及资源的访问权限。</div></article><h3>Data disposal（数据处置）</h3><article data-note-id="s12-69272bdbbcb0f526"><strong>Destruction（销毁）</strong><div>通过物理方式破坏存储介质，使其无法继续使用，并防止数据恢复。
+关键词：物理破坏、介质不可再使用。</div></article><article data-note-id="s12-2603d23d338247c1"><strong>Sanitization（数据净化）</strong><div>通过安全处理存储介质，使原始数据无法在规定的安全要求下被恢复。
+与 Destruction 对比时，重点是非破坏性处理，介质通常可继续使用。
+注意：广义的 Media Sanitization（NIST SP 800-88）包括 Clear、Purge 和 Destroy 三种方法，销毁也属于数据净化。</div></article></section><section id="s13"><h2>13 | 高可用、灾难恢复与备份</h2><h3>Resiliency &amp; capacity</h3><article data-note-id="s13-e81a7d422cb4ab12"><strong>HA (High Availability) 高可用</strong><div>目标是持续在线、持续可用（always on, always available）。Redundancy 本身不等于 HA；更高 availability 通常意味着更高成本。</div></article><article data-note-id="s13-05ad2e170a722dc3"><strong>Server clustering（服务器集群）</strong><div>将多个 servers 配置成一个协同工作的集群，提升 capacity 与 availability；通常采用兼容或统一的 OS。</div></article><article data-note-id="s13-41ccf4c452c2610d"><strong>Site resiliency（站点韧性）</strong><div>准备可用的恢复站点、数据同步及高效转移能力；通常采用 geographic dispersion（地理分散）。
+Geographic dispersion（地理分散）：将生产与恢复站点分布在不同地理区域，降低同一地区灾害导致同时失效的风险。</div></article><article data-note-id="s13-56e84c8a0accdbe8"><strong>Hot site（热站点）</strong><div>具备所需硬件、系统与同步或近期数据，可快速恢复运行。</div></article><article data-note-id="s13-b2bdfda695ebea43"><strong>Cold site（冷站点）</strong><div>通常只有备用场所及基础设施，缺少已部署系统和硬件；恢复慢。</div></article><article data-note-id="s13-99cc33a287c70e10"><strong>Warm site（温站点）</strong><div>具备部分设备及配置，但恢复时仍需部署其他硬件或数据。
+恢复速度通常介于 hot site 与 cold site 之间。</div></article><article data-note-id="s13-ed7393b7e6faa257"><strong>Platform diversity</strong><div>使用多种不同平台，降低单一系统漏洞造成的共同风险。</div></article><article data-note-id="s13-b0ffe9f06b5456aa"><strong>Multi-cloud systems</strong><div>使用多个云服务商分散风险。</div></article><article data-note-id="s13-ed27d1e822f1add6"><strong>COOP (Continuity of Operations Planning)</strong><div>业务持续运作规划，为中断准备替代方案（alternative）。</div></article><article data-note-id="s13-1340179c0c9f4427"><strong>Capacity planning</strong><div>容量规划需考虑 people、technology、infrastructure。</div></article><h3>Recovery testing</h3><article data-note-id="s13-55941107e4ca862f"><strong>Recovery testing（恢复测试）</strong><div>定期进行，确保参与者熟悉恢复流程，验证程序是否有效。</div></article><article data-note-id="s13-eec3f74da1978e31"><strong>Tabletop exercises（桌面演练）</strong><div>召集关键人员讨论情景、检查计划和后勤保障；不是实际恢复（not an actual recovery），成本较低。</div></article><article data-note-id="s13-e387fafa523bef49"><strong>Failover test（故障转移测试）</strong><div>检查冗余配置是否能在故障时切换至备用系统或设备。
+重点检验故障发生时，能否按照设计自动或手动切换到备用设备并恢复服务。</div></article><article data-note-id="s13-ac3433ded014b87e"><strong>Simulation（安全模拟）</strong><div>模拟情景进行测试，例如经授权的 phishing simulation，评估安全培训成果。</div></article><article data-note-id="s13-ffbc324dd9d0f896"><strong>Parallel processing / parallel test</strong><div>并行处理是将任务分配到多个 CPU/计算机以提升性能；灾难恢复 parallel test 是让备用系统与生产系统并行运行，检验恢复能力而不停止生产。</div></article><h3>Backups</h3><article data-note-id="s13-5652b833804f7559"><strong>Full Backup（完整备份）</strong><div>关键词：所有数据。
+特点：备份速度通常最慢，占用存储空间通常最大；恢复过程最简单，只需要最近一次完整备份。</div></article><article data-note-id="s13-6c16a9f7882d6ece"><strong>Incremental Backup（增量备份）</strong><div>关键词：自上一次备份（无论是完整备份还是增量备份）以来发生变化的数据。
+特点：
+• 备份速度通常最快。
+• 占用存储空间通常最小。
+• 恢复速度较慢，需要最近一次完整备份及之后所有必要的增量备份（按顺序恢复）。
+• 如果中间某一次必要的增量备份损坏，可能导致后续数据无法完整恢复。</div></article><article data-note-id="s13-d59055b98270a99d"><strong>Differential Backup（差异备份）</strong><div>关键词：自上一次完整备份以来发生变化的数据。
+特点：随着距离上次完整备份的时间越来越长，每次差异备份的数据量也可能越来越大。恢复时只需要两个备份：最近一次完整备份 + 最近一次差异备份。</div></article><article data-note-id="s13-093009cbf704935b"><strong>On-site backup（现场备份）</strong><div>可在本地快速获取和恢复数据，较便捷；同一地点的灾害可能同时影响原数据及备份。</div></article><article data-note-id="s13-249c353d09d2b0a0"><strong>Off-site backup（异地备份）</strong><div>数据转移到其他地点，常经网络传输，可远程恢复。</div></article><article data-note-id="s13-46303ce1e11c4972"><strong>Backup frequency（备份频率）</strong><div>依据数据大小、价值、变更频率与恢复目标制定。</div></article><article data-note-id="s13-4aa7dfea869d6a3c"><strong>Snapshot（快照）</strong><div>常见于 cloud 和 VM，记录系统某一时点的状态，可快速恢复；常以增量方式记录变化的数据块，并与先前数据块共享存储。
+笔记例子：daily snapshot（每日快照），未改变的数据块通常不需重复存储，因此恢复较快。快照可能依赖原存储，不能完全替代独立 backup。</div></article><article data-note-id="s13-0d66db0a1948eb02"><strong>Replication（复制）</strong><div>将单一数据源复制至一个或多个位置；同步复制或异步复制可支持实时或近实时更新，特别适合 hot site。</div></article><article data-note-id="s13-25b2d857e8070de1"><strong>Journaling（日记/日志）</strong><div>先将即将发生的写入或变更记录在日志中，再写入 storage；完成后可清理相应日志，支持中断后的恢复和一致性。</div></article><h3>Power resiliency</h3><article data-note-id="s13-4944058e57198a86"><strong>UPS (Uninterruptible Power Supply) 不间断电源</strong><div>内部通常装有电池或其他储能装置，提供停电时短期供电。</div></article><article data-note-id="s13-350e58531969cdd2"><strong>Offline / Standby UPS</strong><div>主电源发生故障时，从主电源切换到备用电池。</div></article><article data-note-id="s13-b967e57d917ecba1"><strong>Line-interactive UPS</strong><div>可以调节输入电压（例如电压下降时升压），停电时切换到电池。</div></article><article data-note-id="s13-d5ab58bad06b89e3"><strong>Online / Double-conversion UPS</strong><div>正常时持续通过整流器、逆变器为负载供电（双重转换）；停电时电池供电、通常无切换中断，并非一直消耗电池。</div></article><article data-note-id="s13-b72c303803becf6a"><strong>Generators（发电机）</strong><div>提供长期备用电源（long-term power backup）。</div></article><h3>Business Impact Analysis（业务影响分析）</h3><article data-note-id="s13-e419a2b1fdca2d99"><strong>BIA (Business Impact Analysis)</strong><div>识别关键业务流程，评估中断影响、依赖关系与恢复优先级；帮助设定 RTO、RPO 等恢复目标。</div></article><article data-note-id="s13-caff09701c86c9ed"><strong>RTO (Recovery Time Objective) 目标恢复时间</strong><div>多久恢复系统？从业务中断到恢复运行所允许的目标时间；关注 downtime，并非实际耗时。</div></article><article data-note-id="s13-588e9b3a10aa38c3"><strong>RPO (Recovery Point Objective) 目标恢复点</strong><div>最多允许丢失多久的数据？恢复到哪个数据时间点。例如 RPO = 4 hours，意味着可以容忍最多约四小时的数据损失。</div></article><article data-note-id="s13-090a8d6066dc5e80"><strong>MTBF (Mean Time Between Failures) 平均故障间隔</strong><div>可修复系统两次故障之间预计可运行的平均时间。MTBF = total uptime / number of failures；与 MTTR（平均修复时间）区分。</div></article></section><section id="s14"><h2>14 | 安全基线、系统加固与端点防护</h2><h3>Security baseline</h3><article data-note-id="s14-854625f7832e6a77"><strong>Security baseline（安全基线）</strong><div>基础安全策略和配置要求，常由 manufacturer 或组织制定，作为最低安全标准。</div></article><article data-note-id="s14-c9c16188809705ba"><strong>Establish</strong><div>建立 baseline：确定适当的安全配置标准；可参考厂商提供的基线。</div></article><article data-note-id="s14-4c236daafb445f86"><strong>Deploy</strong><div>部署 baseline 到不同组件中，可 automation；先测试后部署。</div></article><article data-note-id="s14-0f011be4a5ebbfff"><strong>Maintain</strong><div>持续更新与审核 baseline。</div></article><article data-note-id="s14-072c2146a0e12ebb"><strong>Hardening targets</strong><div>在 baseline 基础上提供额外安全保护。</div></article><article data-note-id="s14-343933000d209237"><strong>Hardening guide</strong><div>指导 admin 如何安全配置系统、设备等的一套文档。</div></article><h3>Hardening by target</h3><article data-note-id="s14-1777281403ac7592"><strong>Mobile devices</strong><div>Updates are critical；segmentation can protect data，使用 MDM 管理大量移动设备。</div></article><article data-note-id="s14-b9d0a58e17a62bec"><strong>Workstation</strong><div>Desktop / laptop：持续监控和更新，可自动执行每月补丁。</div></article><article data-note-id="s14-2825ce101c14a852"><strong>Network infrastructure devices</strong><div>Switch、router 等通常运行 embedded OS，OS access 受限，需及时更新 firmware、使用安全配置。</div></article><article data-note-id="s14-4bba4ad3c2e5383a"><strong>Cloud infrastructure</strong><div>Secure the cloud management workstation；least privilege；配置 EDR 等端点防护。</div></article><article data-note-id="s14-afcc2a89155d05b5"><strong>EDR (Endpoint Detection and Response)</strong><div>监控端点上的已知或未知潜在攻击，收集活动数据、检测并调查事件、响应威胁，支持 root cause analysis。适用于 server、cloud workload 和其他 endpoint；并非单纯补丁工具。
+与 XDR 区分：EDR 重点是 endpoint；XDR 同时关联多个安全领域的遥测数据。
+笔记强调：检测之后还应确保设备已完成所需修复与更新；EDR 可提供调查和响应能力，并辅助根因分析，补丁管理通常由相应工具执行。</div></article><article data-note-id="s14-6964919037ffe694"><strong>Server hardening</strong><div>确保补丁解决漏洞，禁用不必要服务和端口。</div></article><article data-note-id="s14-f35e01fd417bc13f"><strong>SCADA / ICS hardening</strong><div>大型工业设备，通常在独立、隔离的网络中运行，以减少外部攻击面。</div></article><article data-note-id="s14-51f80f5d2a688bd3"><strong>OS hardening</strong><div>针对 embedded systems、RTOS 和 IoT，优先采用隔离/分段、防火墙和最小服务，及时进行 firmware 更新。</div></article><article data-note-id="s14-d8abb49d00a5b3e3"><strong>FIM (File Integrity Monitoring) 文件完整性监控</strong><div>监控 OS 与 App files，识别意外或未经授权的修改。Windows SFC (System File Checker) 检查受保护系统文件，必要时用正确版本修复；Tripwire 是 Linux 等平台常用的文件完整性检查工具。</div></article><article data-note-id="s14-55c306b452ab18fb"><strong>XDR (Extended Detection and Response)</strong><div>扩展检测与响应：整合 endpoint、network、email、cloud 等多个安全领域的数据，统一监控、关联、检测、调查与响应。相比 EDR 覆盖范围更广，可识别已知威胁及未知异常。</div></article><h3>OS security</h3><article data-note-id="s14-e5dbb962953b8b5f"><strong>Active Directory (AD)</strong><div>Windows 域目录服务；集中存储用户账户、计算机、共享资源等目录信息；管理 authentication 和 centralized access control。</div></article><article data-note-id="s14-1f848524504aea5a"><strong>Group Policy（组策略）</strong><div>通过策略集中配置用户和设备的设置或权限，可针对不同用户、计算机或组织单位应用策略。</div></article><article data-note-id="s14-07a4aab3235b2da7"><strong>SELinux (Security-Enhanced Linux)</strong><div>开源 Linux kernel 安全机制，实施 Mandatory Access Control (MAC)。Linux 默认的文件权限主要为 Discretionary Access Control (DAC)，SELinux 在其基础上增加额外的强制安全策略。</div></article></section><section id="s15"><h2>15 | 移动设备与无线安全</h2><h3>Securing wireless and mobile</h3><article data-note-id="s15-b5c77996f1b61df3"><strong>Site survey（现场勘测）</strong><div>了解 wireless 性能与影响信号的因素；识别 existing access points、了解频率使用并避免干扰。</div></article><article data-note-id="s15-c699e6e144c366cd"><strong>Heat map</strong><div>可视化无线网络信号强度与覆盖范围。</div></article><article data-note-id="s15-83491ae3449d3161"><strong>Wireless survey tools</strong><div>提供区域内不同接入点和 Wi-Fi 状况的信息。</div></article><article data-note-id="s15-f2af4a01ddcf8e05"><strong>MDM (Mobile Device Management)</strong><div>集中管理（centralized management）组织的移动设备；设置不同 App 与使用方式的策略，管理 access control，统一部署配置。</div></article><article data-note-id="s15-db050f9a110da34f"><strong>BYOD (Bring Your Own Device)</strong><div>员工自带个人设备办公，需满足公司的安全要求。</div></article><article data-note-id="s15-cc381ccfcad8fd73"><strong>COPE (Corporate-Owned, Personally Enabled)</strong><div>组织拥有并管理设备，允许个人使用；组织通常保留设备管理控制权。</div></article><article data-note-id="s15-c3c31c5c06407f36"><strong>Cellular networks</strong><div>组织无法完全控制运营商网络；存在流量监控、位置跟踪等风险。</div></article><article data-note-id="s15-337253f2e8d4d14a"><strong>Wi-Fi</strong><div>无线网络可能受到 data capture、on-path attack、DoS；使用 VPN 或加密技术保护通信。</div></article><article data-note-id="s15-8bb29098b369bfcd"><strong>Bluetooth</strong><div>短距离无线通信，连接后可交换数据或设备信息，应管理配对和权限。</div></article><h3>Wireless security settings</h3><article data-note-id="s15-212b909bfe6fe94b"><strong>MIC (Message Integrity Check)</strong><div>用于验证收到的消息内容是否被篡改，以检查完整性（integrity）；不保证所有数据包都必然送达。</div></article><article data-note-id="s15-cf185c5dab3f30e9"><strong>WPA2 (Wi-Fi Protected Access 2)</strong><div>无线安全协议；WPA2-Personal 使用 PSK 和 4-way handshake，弱密码可能面临离线密码猜测。
+考点：WPA2-Personal 的 4-way handshake 用于确认双方持有共享密钥并派生会话密钥；若口令较弱，捕获的握手数据可能被用于离线猜测，并非直接传输密码。</div></article><article data-note-id="s15-88ef31595133d2c9"><strong>WPA3 (Wi-Fi Protected Access 3)</strong><div>相比 WPA2 提供更强认证与安全保护；Personal 使用 SAE，Enterprise 可使用更强的加密套件。</div></article><article data-note-id="s15-81a3d265cddea1aa"><strong>GCMP (Galois/Counter Mode Protocol)</strong><div>基于 AES-GCM 的无线加密与认证模式，提供 confidentiality 和 integrity；可用于 WPA3 等。
+AES-GCM 为数据加密并生成认证标签（MIC）；GMAC 与 GCM 的认证机制相关。GCMP 是无线加密套件，不等于所有 WPA3 都必须用 GCMP。</div></article><article data-note-id="s15-743c83af6bb23a9a"><strong>SAE (Simultaneous Authentication of Equals)</strong><div>使用基于 Diffie–Hellman 思想的密码认证密钥交换，增加身份验证组件，抵御被动抓包后的离线密码猜测。</div></article><article data-note-id="s15-832820258f0c92a1"><strong>PSK (Pre-Shared Key) / shared password</strong><div>预共享密钥或口令，适合家庭及较小私人场景，所有授权设备共享凭据。</div></article><article data-note-id="s15-453ce61cc7f35ab8"><strong>Centralized authentication (802.1X)</strong><div>集中式身份验证，适合企业、机构及大型复杂无线/有线网络。通常结合 EAP 与 RADIUS。</div></article><article data-note-id="s15-2b6317fbca9b5bb7"><strong>RADIUS (Remote Authentication Dial-In User Service)</strong><div>常见 AAA 协议：集中进行 Authentication、Authorization 和 Accounting；用于 router/switch、VPN、802.1X 等。
+常见于网络接入的 authentication server，集中验证账户凭证；也可为服务器或其他支持 RADIUS 的设备提供 AAA。</div></article><article data-note-id="s15-b31a764eaccadd56"><strong>Posture assessment（安全态势评估）</strong><div>在允许设备接入前检查安全状态（如补丁、防护软件、配置），判断是否符合组织要求；可结合 NAC。检查方式见 persistent agent、dissolvable agent 和 agentless NAC（现有 Agent-based / Agentless 卡片）。</div></article></section><section id="s16"><h2>16 | 应用安全与漏洞管理</h2><h3>Application security</h3><article data-note-id="s16-a399eee4bf459217"><strong>Input validation（输入验证）</strong><div>验证输入到 App 的信息，限制格式、类型和允许范围。</div></article><article data-note-id="s16-2e13d35ac25347ae"><strong>Fuzzer / Fuzzing（模糊测试）</strong><div>在运行中的 App 输入随机、异常或边界数据，观察意外响应，属于 dynamic analysis。</div></article><article data-note-id="s16-331241693db7fbc5"><strong>Secure cookie</strong><div>存储在浏览器中的小型数据；设置 Secure attribute 使 cookie 只通过 HTTPS 发送。</div></article><article data-note-id="s16-5049c8b2a0cfa94c"><strong>Static code analyzer</strong><div>检查代码以查找安全漏洞，不运行程序；并非全面或完全准确，需要人工复查。</div></article><article data-note-id="s16-89749fdb23993337"><strong>SAST (Static Application Security Testing)</strong><div>通过静态分析源代码等识别安全缺陷，无需执行 App。</div></article><article data-note-id="s16-9acce4ed3283f5b4"><strong>Code signing（代码签名）</strong><div>使用数字签名验证代码 integrity（完整性）及来源真实性。</div></article><article data-note-id="s16-d430efefd45f01ff"><strong>Sandbox（沙箱）</strong><div>在受隔离的环境中运行应用，仅允许访问规定或必要的资源。</div></article><article data-note-id="s16-e7221ced43e8cdde"><strong>Application security monitoring</strong><div>对 App 进行实时信息收集与安全监控，可使用内置监控功能。</div></article><article data-note-id="s16-20391ab5c17d5f74"><strong>Package monitoring</strong><div>部署前确认 package 合法与安全，并持续关注其依赖关系和已知漏洞。</div></article><h3>Vulnerability identification</h3><article data-note-id="s16-b7307c0ba9f20a3a"><strong>Vulnerability scanning（漏洞扫描）</strong><div>用于检查可能存在的漏洞，通常不以实际利用漏洞为目的；可从 inside / outside 扫描，结果需要人工验证。
+主动扫描（active）：直接与目标交互以识别资产和漏洞，如授权使用 Nmap、Nessus、ping。被动方式（passive）：观察已有网络流量，如 packet capture、network sniffing。扫描结果需人工复核。</div></article><article data-note-id="s16-c4e75b62089eb7cb"><strong>Threat intelligence（威胁情报）</strong><div>收集和分析威胁信息，帮助识别、评估和应对风险。</div></article><article data-note-id="s16-9542a581ad83ab6d"><strong>OSINT (Open-Source Intelligence)</strong><div>公开来源情报；可来自不同公开群体、来源与关注点。
+例如公开社交媒体、公司官网、论坛等；是 passive reconnaissance 的常见信息来源。</div></article><article data-note-id="s16-c3702dc7a29864dc"><strong>Proprietary / third-party intelligence</strong><div>专有或第三方情报，可能需要付费，聚合不同数据来源，可提供持续威胁监控。</div></article><article data-note-id="s16-ed799891ccec7df4"><strong>Information-sharing organization</strong><div>协同合作和共享安全情报的组织。</div></article><article data-note-id="s16-456547bd5ff9dc05"><strong>Dark web intelligence</strong><div>来自暗网相关活动的威胁情报，例如泄露凭证、数据泄漏或恶意活动信息。</div></article><h3>Penetration testing &amp; disclosure</h3><article data-note-id="s16-a4449f32074d03c5"><strong>Penetration testing（渗透测试）</strong><div>在获得授权的情况下模拟攻击自身系统，通过验证漏洞评估安全风险。
+Offensive（Red team）：模拟攻击、发现并验证漏洞。Defensive（Blue team）：实时识别并阻止攻击。测试者信息程度：Known environment / Full disclosure（white-box，提供完整系统信息）；Partially known environment（gray-box，只提供部分信息）；Unknown environment（black-box / blind test，不预先提供内部信息）。</div></article><article data-note-id="s16-38aeeff839c16e5d"><strong>Rules of engagement (RoE)</strong><div>测试前确定的正式规则清单，列出目标、授权范围、允许的测试方式（physical/non-physical、internal/external）及限制。</div></article><article data-note-id="s16-58f7570527af652b"><strong>Exploiting vulnerabilities</strong><div>在明确授权的测试中验证已知漏洞是否可能导致未经授权的系统访问。</div></article><article data-note-id="s16-1a31d20f8e54dab4"><strong>Penetration testing process</strong><div>概念阶段：initial exploitation（初始访问）、lateral movement（横向移动）、persistence（持久化）。仅用于授权范围内验证风险。</div></article><article data-note-id="s16-c9148058308e87a3"><strong>Pivot（跳板）</strong><div>测试中利用已获授权的内部访问点评估其他网络区域的可达性和分段控制。</div></article><article data-note-id="s16-187c855641ed3caf"><strong>Responsible disclosure program</strong><div>负责任披露计划：协调报告漏洞、给厂商合理的修复时间并按计划公开；CVE 可在补丁发布前后分配/公开，并非必须等补丁。</div></article><article data-note-id="s16-8ff5f8e50d5ceac5"><strong>Bug bounty program</strong><div>漏洞赏金计划：按授权范围报告漏洞，符合条件的发现可能获得奖励。</div></article><article data-note-id="s16-6971886e943f4cc1"><strong>Reconnaissance（侦察）</strong><div>在授权渗透测试前收集信息，了解系统并确定评估范围。Passive reconnaissance：利用公开社交媒体、公司网站、论坛等，不直接接触目标网络。Active reconnaissance：直接向授权目标发出查询或探测。</div></article><h3>Vulnerability analysis</h3><article data-note-id="s16-9aa98d5cfc373f9c"><strong>Vulnerability categories</strong><div>原笔记示例：App、Web App、Network。</div></article><article data-note-id="s16-e8e3fc9190798a8f"><strong>False positive（误报）</strong><div>Identified but not existed：检测出漏洞，但实际不存在。</div></article><article data-note-id="s16-4aefce82a6232a92"><strong>False negative（漏报）</strong><div>Not identified but existed：漏洞实际存在，但未被检测出来。</div></article><article data-note-id="s16-398e0c2b8c72344c"><strong>CVSS (Common Vulnerability Scoring System)</strong><div>通用漏洞评分系统：0–10，分数越高代表漏洞严重程度越高；不等于组织实际风险。</div></article><article data-note-id="s16-75494fdbb1fdb484"><strong>CVE (Common Vulnerabilities and Exposures)</strong><div>常见漏洞与暴露，为公开报告的漏洞提供标准化唯一标识。</div></article><article data-note-id="s16-09d46114393c8c42"><strong>Exposure factor (EF) 暴露因子</strong><div>常用百分比表示，表示某一风险事件发生后，预期损失占资产价值的比例。
+定量风险分析：SLE = AV × EF（EF 以小数代入，例如 20% = 0.2）。</div></article><article data-note-id="s16-1571a92611573a82"><strong>Environmental variables</strong><div>环境变量：结合组织的系统环境、资产重要性和现有安全措施评估实际风险。（原笔记仅列术语。）</div></article><article data-note-id="s16-739b78e947d27cd6"><strong>Risk tolerance（风险承受能力）</strong><div>组织愿意承受多大风险，例如判断某些尚未修补的漏洞能否暂时接受。
+更具体地表示一定目标下组织能够接受的风险程度或偏差范围，可视情况调整；Risk appetite 是宏观上愿意承担多少风险。</div></article><h3>Vulnerability remediation</h3><article data-note-id="s16-c1c5bcb3cae688df"><strong>Unscheduled patch（非计划补丁）</strong><div>应对紧急情况，例如可用补丁发布后的 zero-day remediation，不必等待常规补丁周期。</div></article><article data-note-id="s16-6c8c074f5e623649"><strong>Insurance（保险 / 风险转移）</strong><div>通过 cybersecurity insurance 转移部分风险，不能涵盖所有风险。</div></article><article data-note-id="s16-497244adbdca6513"><strong>Compensating controls（补偿性控制）</strong><div>主要安全措施不可用时，用其他控制方式减轻风险；例见安全控制章节。</div></article><article data-note-id="s16-78017eb91f03757d"><strong>Exceptions and exemptions（例外与豁免）</strong><div>由安全委员会、变更控制委员会或授权人员审批哪些系统暂缓或免于修补，并记录风险与替代措施。
+Accept with exception（例外接受）：政策原本适用，但因特殊情况获批暂时或有条件不遵守。Accept with exemption（豁免接受）：正式批准某系统、部门或业务免于特定安全要求；仍需接受、记录并管理相关风险。</div></article><article data-note-id="s16-65d8133a23d48d9d"><strong>Rescanning and audit</strong><div>部署补丁后重新扫描和审核，验证补丁是否解决问题。</div></article><article data-note-id="s16-c663441a57a0decc"><strong>Vulnerability reporting</strong><div>持续报告漏洞总数、解决情况、跟踪信息等。</div></article></section><section id="s17"><h2>17 | 安全监控与安全工具</h2><h3>Security monitoring</h3><article data-note-id="s17-24086a490c8df033"><strong>Security monitoring</strong><div>监控所有 entry points；system：authentication、server；application：availability、data transfers、security notifications；infrastructure：remote access systems、firewall 和 IPS。
+监控数据可包括 firewall logs、endpoint/application/OS security logs、IPS logs、network logs，以及 packet capture。Dashboard 显示选定范围的当前状态；详见日志与数据来源。</div></article><article data-note-id="s17-24337ec8f1c10469"><strong>SIEM (Security Information and Event Management)</strong><div>整合安全日志与事件信息、centralized reporting；通常集中存储、分析和长期保留信息。</div></article><article data-note-id="s17-49e081fdcb53fa1e"><strong>Reporting（报告）</strong><div>分析已收集数据、报告状态并确定后续最佳行动。</div></article><article data-note-id="s17-12f39e4ecf13a324"><strong>Archiving（归档）</strong><div>长期保存日志和历史信息，制定长期备份与保留策略。
+归档可用于审计及历史事件调查。</div></article><article data-note-id="s17-bccbc1f66c11fb15"><strong>Alert tuning（告警调优）</strong><div>调整规则、阈值与过滤，使 alert 更准确反映真实情况，降低误报。</div></article><article data-note-id="s17-e5a69d4cbca015b2"><strong>User behavior analytics (UBA) 用户行为分析</strong><div>通过分析用户活动建立正常行为基线（baseline），识别偏离基线的活动；可与 XDR、SIEM 等关联使用。</div></article><article data-note-id="s17-410129a64c37c7ae"><strong>Anomalous behavior recognition（异常行为识别）</strong><div>识别 risky behavior（有风险的行为）、unexpected behavior（意外/异常行为）及 unintentional behavior（无意行为）；异常不一定等于恶意，需要进一步分析。</div></article><h3>Security tools</h3><article data-note-id="s17-b7a6fcf34b9e56ef"><strong>SCAP (Security Content Automation Protocol)</strong><div>标准化安全内容（漏洞、配置等）的表达，使不同工具能够协同工作，自动化漏洞和合规检查。</div></article><article data-note-id="s17-fcce4cd037eb023c"><strong>Benchmark（基准）</strong><div>将安全 best practices 用于系统配置和评估。</div></article><article data-note-id="s17-fb53e113c5c8b2c3"><strong>Agent-based / Agentless</strong><div>检查设备是否 compliant（合规），两种方式取决于是否在设备部署常驻 agent。
+用于 posture assessment（安全态势评估），在允许设备接入前检查是否符合安全要求。Persistent agent（常驻 agent）持续运行；dissolvable agent（临时 agent）检查后移除；agentless 则无需在终端部署 agent。</div></article><article data-note-id="s17-279b44d2ab4b40c0"><strong>Agents</strong><div>设备上安装的 agent，需要持续维护和更新，可提供持续监控。
+Persistent agent 可持续监控系统 files、apps 等；dissolvable agent 在检查完成后自行移除，不需永久安装。</div></article><article data-note-id="s17-1f0d3f74b7996d90"><strong>Agentless</strong><div>无需安装常驻 agent，通常通过远程查询或临时方式检查；不一定不能持续运行，取决于扫描方案。
+Agentless NAC 可通过网络或目录/远程接口检查设备状态，例如在登录、注销或接入检查等事件触发时运行；并非只能依赖 Active Directory。</div></article><article data-note-id="s17-608017d2e18eea01"><strong>Antivirus and anti-malware</strong><div>用于识别和防御恶意软件，可集成于端点安全平台或 NGFW。</div></article><article data-note-id="s17-c8be9435f692de0a"><strong>DLP (Data Loss Prevention)</strong><div>识别、监控并阻止敏感数据未经授权地传输或泄露，可用于 local、cloud、email 等，部分可实时执行。
+DLP 常结合内容检查与组织策略，部分产品可与 NGFW 等安全设备集成。</div></article><article data-note-id="s17-9a2e384a8ff550c5"><strong>SNMP (Simple Network Management Protocol)</strong><div>用于监控、管理、配置网络设备；通过轮询定期查询运行状态。</div></article><article data-note-id="s17-ac00a40da5dfc544"><strong>SNMP traps（陷阱）</strong><div>用于预警；设备在事件触发后主动向管理站报告，通常使用 UDP 162。</div></article><article data-note-id="s17-2f64f48697d7768e"><strong>NetFlow</strong><div>用于监控流量及查看与应用使用、通信情况相关的流统计信息；网络设备 exporter 或 probe 收集流记录，发送给 collector。通常不保存完整数据包内容。</div></article><h3>Log data（日志与数据来源）</h3><article data-note-id="s17-bdf0764ed65f25b4"><strong>Firewall logs（防火墙日志）</strong><div>记录网络流量相关细节，例如源/目标、端口、协议、允许或拒绝；NGFW 还可能包含正在使用的 App 信息。</div></article><article data-note-id="s17-172aa70899c6691b"><strong>Endpoint logs（端点日志）</strong><div>记录终端上的进程、文件、登录、设备和安全事件等活动，有助于分析受影响的设备。</div></article><article data-note-id="s17-cb4c93491bfa4a42"><strong>Application logs（应用日志）</strong><div>记录应用运行、请求、错误和安全相关事件，有助于识别应用层问题。</div></article><article data-note-id="s17-d42aa330dd19bfd9"><strong>OS-specific security logs（操作系统安全日志）</strong><div>监控操作系统的登录、权限变化和安全相关事件，可为安全事件提供提前预警及调查证据。</div></article><article data-note-id="s17-d9f69225f82c1aa2"><strong>IPS logs（入侵防御系统日志）</strong><div>提供检测到的已知漏洞利用、已知攻击类型或异常流量信息，以及采取的告警/阻断动作。</div></article><article data-note-id="s17-f682d8d42197f8ae"><strong>Network logs（网络日志）</strong><div>记录网络信息，例如路由表变化、网络连接及设备状态，帮助发现网络异常。</div></article><article data-note-id="s17-def3ac8330930949"><strong>Metadata（元数据）</strong><div>Data that describes other data sources（描述其他数据的数据），例如文件创建时间、作者、大小、来源。</div></article><article data-note-id="s17-310900225e912b4c"><strong>Dashboard（仪表板）</strong><div>可视化展示选定范围内的当前状态、告警和关键指标；通常是针对特定用途或监控范围，非完整日志本身。</div></article><article data-note-id="s17-e9e1f0d42951f71e"><strong>Packet capture（数据包捕获）</strong><div>Passive monitoring：观察并记录网络数据包，常见工具 Wireshark、tcpdump。用于授权网络的排查与分析；与 NetFlow 主要收集流统计信息不同。</div></article></section><section id="s18"><h2>18 | 变更管理与事件隔离</h2><h3>Change management</h3><article data-note-id="s18-c3ed853af2fc3232"><strong>Change approval process（变更审批流程）</strong><div>1. 完成 request form；2. 写明 reason；3. 确定 scope；4. 时间安排；5. 确定哪些系统受影响及方式；6. 决策者分析与评估；7. 决定是否变更；8. 变更完成后进行测试。</div></article><article data-note-id="s18-c7d3acc826a80cf2"><strong>Ownership</strong><div>Owner manages the process；负责管理变更过程。</div></article><article data-note-id="s18-2e7140d3338e11be"><strong>Impact analysis</strong><div>确定风险值、评估潜在影响；变更前评估，变更后验证实际影响。
+关键词：evaluate potential impact（评估潜在影响），包括成本、安全风险、服务中断、受影响系统。</div></article><article data-note-id="s18-aa1def12fc468ebf"><strong>Backout / backup plan（回退计划）</strong><div>Always have a way to revert changes。变更失败或产生负面影响时，将系统恢复到之前的 known good state；优先恢复，再调查原因。</div></article><article data-note-id="s18-69899c5555ca044f"><strong>Version control（版本控制）</strong><div>保存修改历史、比较不同版本、恢复旧版本。</div></article><article data-note-id="s18-b2d80ac2725f5c9f"><strong>Change approval（变更审批）</strong><div>实施变更之前获得相关负责人的批准。</div></article><article data-note-id="s18-7eb31f4a937ae69c"><strong>Change management（变更管理）</strong><div>How to make change with detail：规范变更的详细实施过程，以降低成本和风险，包含审批、所有权、影响分析、测试和回退计划。</div></article><h3>Incident containment</h3><article data-note-id="s18-74f44c88f8b89297"><strong>Isolation（隔离）</strong><div>调查和遏制事件期间，切断或限制受损系统的网络连接，避免进一步传播，同时保留必要证据。
+属于事件遏制 containment；根据情境可隔离设备、网段或受影响工作负载，不应无故破坏证据。</div></article></section><section id="s19"><h2>19 | 密码学、证书与密钥保护</h2><h3>Cryptography</h3><article data-note-id="s19-2eebf60c94c9b7b1"><strong>ECC (Elliptic Curve Cryptography)</strong><div>非对称密码学；与某些其他公钥算法相比，相同安全强度可使用更短密钥。</div></article><article data-note-id="s19-f583cf0bd8c64859"><strong>AES (Advanced Encryption Standard)</strong><div>对称加密，适合大量数据快速加密。</div></article><article data-note-id="s19-7f503e6b2a69640c"><strong>Hashing（哈希）</strong><div>将输入转化为固定长度摘要，主要用于完整性验证。</div></article><article data-note-id="s19-5b1ef5227f8a347a"><strong>3DES (Triple DES)</strong><div>已淘汰的旧式对称密码算法，通常比 AES 慢。</div></article><article data-note-id="s19-926d5515d22b636d"><strong>PGP (Pretty Good Privacy)</strong><div>Hybrid cryptography（混合密码学），保护 email、files 等数据；通过加密和数字签名提供 confidentiality、integrity、authentication 与 non-repudiation。</div></article><article data-note-id="s19-44a1796b45ee61c5"><strong>Wildcard certificate（通配符证书）</strong><div>使用 * 表示通配符，通常只覆盖一个级别的子域名，例如 *.example.com 匹配 www.example.com，不匹配 a.b.example.com。</div></article><article data-note-id="s19-bc98dd0afe897b08"><strong>Steganography（隐写术）</strong><div>将信息隐藏在普通文件或数据中的技术。</div></article><h3>Key protection</h3><article data-note-id="s19-c42f941878ab7487"><strong>HSM (Hardware Security Module)</strong><div>企业级或专用密码学硬件服务，保护密钥并执行密码学运算。</div></article><article data-note-id="s19-0925bcf7e488da37"><strong>TPM (Trusted Platform Module)</strong><div>主要用于设备安全，保护设备的密钥并支持平台完整性验证。</div></article></section><section id="s20"><h2>20 | 物理安全</h2><h3>Physical security controls</h3><article data-note-id="s20-6fb548bd06b1d2e3"><strong>Bollards（防撞柱）</strong><div>阻止车辆进入受限区域或撞击建筑物。</div></article><article data-note-id="s20-40521788f972be22"><strong>Pressure sensors（压力传感器）</strong><div>检测重量或压力的变化。</div></article><article data-note-id="s20-e4e567159e9b2873"><strong>Access control vestibules（门禁前室）</strong><div>通过两道互锁门控制人员进入，防止尾随（tailgating）。</div></article><article data-note-id="s20-fbd1b520f5b13214"><strong>Access badge（门禁身份卡）</strong><div>识别人员身份及访问权限。</div></article><article data-note-id="s20-c56dc5968ed5a60c"><strong>Motion detection（运动检测）</strong><div>检测人员或物体的移动。</div></article><article data-note-id="s20-440bd9f52e1af4cc"><strong>Video surveillance（视频监控）</strong><div>监控和记录指定区域内的活动，存在盲区、光线限制等问题。</div></article><article data-note-id="s20-6419d0770988607d"><strong>Infrared（红外线）</strong><div>可在黑暗环境中工作；被动红外传感器检测人体热辐射变化，可能受温度、遮挡等影响。</div></article><article data-note-id="s20-1d60b1f5e3de6ecf"><strong>Ultrasonic sensors（超声波传感器）</strong><div>分析反射超声波变化检测移动；不依赖光线，可检测细微运动，适合室内较小空间；受气流、振动等影响。
+也可能受其他声源干扰。</div></article><article data-note-id="s20-b8acb42dbaa74fcf"><strong>Microwave sensors（微波传感器）</strong><div>分析反射微波信号的变化检测移动；范围较大，可穿透部分障碍物，但可能因外界运动产生误报。</div></article></section><section id="s21"><h2>21 | IAM、身份验证与访问控制</h2><h3>Identity and Access Management (IAM)</h3><article data-note-id="s21-d4af5365c166bf35"><strong>IAM (Identity and Access Management) 身份与访问管理</strong><div>Give the right permissions to the right people at the right time。负责身份管理和访问控制，包括账户生命周期、权限分配、身份核验与认证。</div></article><article data-note-id="s21-4d041605fd8c7601"><strong>Provisioning / De-provisioning user accounts（账户配置与取消配置）</strong><div>IAM 的核心流程：user account creation process and removal process；创建、更新、停用或删除账户，确保分配正确权限。User and resource provisioning（用户与资源配置）：可用脚本自动创建账户、分配正确 group 并配置所需资源访问权。</div></article><article data-note-id="s21-7c3ada44fdf26a78"><strong>Permission assignments（权限分配）</strong><div>Each entity gets only the limited permissions needed；依据 least privilege（最小权限原则）分配权限。</div></article><article data-note-id="s21-bdb438beb194ae68"><strong>Identity proofing（身份核验）</strong><div>验证用户确实是其声称的那个人。Resolution：确定唯一身份；Validation：验证身份信息/证据真实性；Verification：确认提交证据的人就是该身份的本人，可使用可信证明（attestation）等。</div></article><article data-note-id="s21-aad6c6f64c0d496b"><strong>SSO (Single Sign-On) 单点登录</strong><div>一次认证后，可在会话有效期内访问多个已授权系统或资源，无需反复登录；有时间限制。</div></article><article data-note-id="s21-3b728878b07c670a"><strong>LDAP (Lightweight Directory Access Protocol) 轻量目录访问协议</strong><div>用于访问网络中的目录服务，可查询用户、groups 等目录信息，也可进行 LDAP bind 认证；源自较复杂的 DAP，更轻量。常与 Active Directory 配合使用。</div></article><article data-note-id="s21-9f13bca05ed23b2b"><strong>SAML (Security Assertion Markup Language)</strong><div>在不同系统之间交换基于 XML 的身份验证和授权相关断言。IdP（身份提供商）向 SP（服务提供商）证明用户已通过可信认证，常用于企业 SSO；并非专为移动应用设计。</div></article><article data-note-id="s21-87a0b100dddc256e"><strong>OAuth (Open Authorization) 授权框架</strong><div>允许第三方应用经用户授权，在有限范围内访问资源；OAuth 本身是授权框架，不负责证明用户身份，不仅适用于移动端。</div></article><article data-note-id="s21-a0b8c5e374e33355"><strong>OIDC (OpenID Connect) / OpenID</strong><div>OpenID Connect 在 OAuth 2.0 基础上加入身份验证层，配合完成 authentication 与 authorization。例：Zoom 使用 Google 账户登录（具体取决于集成方式）。</div></article><article data-note-id="s21-e5ba1430028a1e7e"><strong>Federation（身份联合）</strong><div>一种身份管理机制：一个系统信任另一个系统的身份验证结果，建立跨组织/系统的信任关系，不必为每个系统单独维护身份。</div></article><article data-note-id="s21-b46b008a80dc2756"><strong>Interoperability（互操作性）</strong><div>确保不同技术、系统和平台可以交换信息并协同工作。</div></article><h3>Access control models（访问控制模型）</h3><article data-note-id="s21-3d7d3cb5b9c11a1d"><strong>MAC (Mandatory Access Control) 强制访问控制</strong><div>由系统或集中管理的安全策略依据 security labels（安全标签）与 clearance（安全许可级别）分配权限，数据所有者不能自行更改规则。</div></article><article data-note-id="s21-e9c43091c421b8ac"><strong>DAC (Discretionary Access Control) 自主访问控制</strong><div>由资源/data owner 决定并管理其他用户的访问权限。</div></article><article data-note-id="s21-4a2e46c6c22c76eb"><strong>RBAC (Role-Based Access Control) 基于角色的访问控制</strong><div>按用户在组织中的角色分配权限，例如管理员、员工。</div></article><article data-note-id="s21-621a73db545efbc6"><strong>Rule-based access control（基于规则的访问控制）</strong><div>由系统管理员定义访问规则并执行，如登录时间、登录方式；按规则匹配条件，而非仅根据角色。</div></article><article data-note-id="s21-4be88b57899aef38"><strong>ABAC (Attribute-Based Access Control) 基于属性的访问控制</strong><div>根据多个属性组合（用户、资源、操作、环境等）作出访问决策。</div></article><article data-note-id="s21-fa589ba5ce9046e4"><strong>Time-of-day restrictions（时间限制）</strong><div>管理员根据时间限制可访问的数据或对象，例如仅在指定工作时间允许登录。</div></article><h3>Authentication &amp; password security（认证与密码）</h3><article data-note-id="s21-0d3ed72b3c2cead5"><strong>MFA (Multi-Factor Authentication) 多因素认证</strong><div>Something you know（知道的）：PIN、password。
+Something you have（拥有的）：卡、USB 安全密钥（hard token）、认证器 App（soft token）。
+Something you are（自身特征）：biometrics 生物识别。
+Somewhere you are（所在位置）：IP address、GPS，通常作为上下文或风险信号。MFA 需要不同类别的认证因素，两个密码仍是同一因素。</div></article><article data-note-id="s21-d881048ac058f9da"><strong>Entropy（熵）</strong><div>密码的不可预测程度；通常熵越高越难猜测，长度和随机性都会影响熵。</div></article><article data-note-id="s21-208485dac6e7aa2a"><strong>Password age（密码使用时长）</strong><div>从上次设置或修改密码到现在的时间（使用多久）。</div></article><article data-note-id="s21-ac258c2dc432caa0"><strong>Password expiration（密码过期）</strong><div>确定密码何时需要更改；达到策略中规定的最大 age 时触发 expiration。</div></article><article data-note-id="s21-0de9e135f675fae7"><strong>Password managers（密码管理器）</strong><div>在受保护的密码库中集中存储、生成和管理密码，通常加密保存。</div></article><article data-note-id="s21-4e255e34dd50429e"><strong>Passwordless authentication（无密码认证）</strong><div>无需输入传统密码即可登录，例如 passkeys 或其他基于密码学的认证方式。</div></article><article data-note-id="s21-b01217462653768b"><strong>Just-in-time (JIT) permission 即时权限</strong><div>在所需的有限时间内获取临时、最小化的管理权限，过期后撤销。Password vaulting：将主要凭证安全存放在密码库，不直接发放；ephemeral credentials：按需生成短期凭证，到期失效或删除。</div></article></section><section id="s22"><h2>22 | 自动化、事件响应与数字取证</h2><h3>Scripting and automation（脚本与自动化）</h3><article data-note-id="s22-a09153700c26e0e0"><strong>Scripting and automation（脚本与自动化）</strong><div>优势：automate and orchestrate（自动化与协调），速度快、减少重复操作、提高一致性。风险：complexity、cost、single point of failure (SPOF)、technical debt（技术债务）、持续维护与支持。</div></article><article data-note-id="s22-bb9341bf2b6f318c"><strong>Guardrails（自动化护栏）</strong><div>预设安全限制、检查条件、自动验证和保护机制，确保自动化操作按预期运行。</div></article><article data-note-id="s22-110151118f110f7d"><strong>Security groups（安全组自动化）</strong><div>自动分配或移除 group 访问权限，并持续检查或审计配置，减少人工参与。</div></article><article data-note-id="s22-419da474b49f889d"><strong>Ticket creation（创建工单）</strong><div>自动识别问题、创建工单并记录信息，方便追踪。</div></article><article data-note-id="s22-cacb7b048fd4d81f"><strong>Escalation（升级）</strong><div>根据严重程度或规则，将问题上报给更高级别的负责人或处理团队。</div></article><article data-note-id="s22-465e029d6e7b3e5d"><strong>Enabling / disabling services and access</strong><div>以自动化方式启用或禁用服务，控制服务及访问权限。</div></article><article data-note-id="s22-6f233087547385bf"><strong>Continuous integration and testing（持续集成与测试）</strong><div>持续合并、构建和测试代码变更，以便及时发现问题并支持持续开发、更新。</div></article><article data-note-id="s22-f07d6a3f53d33b56"><strong>APIs (Application Programming Interfaces)</strong><div>通过编程接口控制设备、系统或服务，在工具之间实现自动化交互。</div></article><h3>Incident response（事件响应）</h3><article data-note-id="s22-72853283f48137ee"><strong>Incident response lifecycle（事件响应生命周期）</strong><div>安全事件处理指南 NIST SP 800-61；Sec+ 记忆顺序：Preparation → Detection → Analysis → Containment → Eradication → Recovery → Lessons learned。下面的卡片解释每个阶段。</div></article><article data-note-id="s22-41c693061fdccbf3"><strong>Preparation（准备）</strong><div>准备 communication methods 联系清单、incident go bag（硬件和软件）、incident analysis resources、mitigation tools / clean images，以及供人员遵循的事件处理 policies。</div></article><article data-note-id="s22-2a907b9aa289e996"><strong>Detection（检测）</strong><div>制定适当政策与流程，及时识别可能的安全事件，并明确发现事件时需采取的行动。</div></article><article data-note-id="s22-0a75145fa5d4355d"><strong>Analysis（分析）</strong><div>利用 logs、IPS 和 antivirus 等报告收集证据，确定事件范围、严重程度、原因和影响。</div></article><article data-note-id="s22-f5dae26210bc7b53"><strong>Containment（遏制）</strong><div>事件发生时限制影响并防止扩散，例如 isolation 隔离受影响系统或在 sandbox 中分析恶意内容。</div></article><article data-note-id="s22-3fa91aef52ebd657"><strong>Eradication（根除）</strong><div>清除恶意软件、恶意账户、持久化机制等威胁，并处理导致事件的漏洞或配置问题，为恢复做好准备。</div></article><article data-note-id="s22-84beb2da2ef72f56"><strong>Recovery（恢复）</strong><div>确保威胁已清除后，使用干净镜像或备份等恢复系统、验证正常运行，并持续观察是否复发。</div></article><article data-note-id="s22-918973722f23d06a"><strong>Lessons learned（经验教训）</strong><div>事件结束后回顾处理过程、记录发现，更新安全策略、流程和防护措施。</div></article><article data-note-id="s22-f665c639ef489bf7"><strong>Incident response training（事件响应培训）</strong><div>测试事件处理文档与流程，确保每个人知道自己应该怎么做；定期演练。</div></article><article data-note-id="s22-fb7effd1262c1286"><strong>Root cause analysis (RCA) 根因分析</strong><div>深入了解哪些流程或程序未按预期运行、被绕过或忽略，找到真正原因以防止再次发生。</div></article><article data-note-id="s22-06dc5af5aae520bb"><strong>Threat hunting（威胁搜寻）</strong><div>主动寻找现有防护尚未识别的潜在威胁，结合持续监控、情报和数据分析不断更新调查。</div></article><h3>Digital forensics（数字取证）</h3><article data-note-id="s22-73112a53af1229c5"><strong>Digital forensics（数字取证）</strong><div>收集、保存、分析并报告数字证据。RFC 3227 是证据收集与归档的指导文档。</div></article><article data-note-id="s22-072ec2497dc4cb56"><strong>Legal hold（法律保留）</strong><div>通常由律师或相关法律机构发起，要求保存与法律事项相关的资料，暂停常规删除或销毁；不等于仅提出数据获取请求。ESI (Electronically Stored Information) 指电子存储信息本身，可单独保存在受控区域。</div></article><article data-note-id="s22-1f342afbc8f56aed"><strong>Chain of custody（证据保管链）</strong><div>记录证据由谁、何时、在何处收集、接触、移交及保存，保持原始或未修改形式；hash、digital signature 可支持完整性验证，配合访问/移交记录。</div></article><article data-note-id="s22-c78bed4deb1c8163"><strong>Acquisition（证据获取）</strong><div>从不同且可能不明显的来源收集证据，例如 VM snapshot、磁盘镜像等；保留证据完整性。</div></article><article data-note-id="s22-1f73f6f473399f9a"><strong>Forensic reporting（取证报告）</strong><div>记录数据采集过程、事件总结、数据分析和结论，确保调查过程可追溯。</div></article><article data-note-id="s22-c1146fbbcbc1b0c9"><strong>Preservation（证据保全）</strong><div>Work from copies：在副本上进行分析，创建备份，保存原始证据并验证完整性。</div></article><article data-note-id="s22-036f1db423a0f0a5"><strong>E-discovery（电子证据开示）</strong><div>收集、保存、准备、审查、解释及按要求提供相关电子存储信息（ESI）的过程。</div></article></section><section id="s23"><h2>23 | 安全政策与治理</h2><h3>Security policies（安全政策）</h3><article data-note-id="s23-5c5517c2f2e8292d"><strong>Security policy（安全政策）</strong><div>说明组织应该做什么以及为什么这样做；通常是强制性要求。Guideline（指南）提供建议做法；procedure 说明如何执行。</div></article><article data-note-id="s23-cd78f77556ca5c34"><strong>Information security policies（信息安全政策）</strong><div>维护网络正常运行时间、可用性、安全性和数据保护的一系列策略，帮助确定基础设施安全要求，列出安全人员角色与职责。</div></article><article data-note-id="s23-95606a9248cddc53"><strong>AUP (Acceptable Use Policy) 可接受使用政策</strong><div>定义用户可以如何使用组织提供的技术、设备和网络，以及哪些行为不被允许。</div></article><article data-note-id="s23-c2abe756095d3b4d"><strong>BCP (Business Continuity Plan) 业务连续性计划</strong><div>确保商业事务或关键业务遇到中断时有相关措施，以维持或恢复关键业务。</div></article><article data-note-id="s23-9c5ae9b88ddea5e5"><strong>DRP (Disaster Recovery Plan) 灾难恢复计划</strong><div>为灾后恢复 IT 系统、数据和服务提供具体指引；BCP 关注业务持续，DRP 侧重技术恢复。</div></article><article data-note-id="s23-71c29725ad27583d"><strong>Security incident response roles（安全事件响应角色）</strong><div>Incident response team：应对事件；IT security management：协调人员和资源；compliance officers：确保数据和系统合规；technical staff：解决技术问题；user community：报告异常及提供信息。</div></article><article data-note-id="s23-a5b4f21412f245d9"><strong>SDLC (Software Development Lifecycle) 软件开发生命周期</strong><div>Requirement → Design → Develop → Test → Deploy → Maintain。Agile（敏捷）：多个短周期迭代开发；Waterfall（瀑布）：按阶段从头到尾完成生命周期。</div></article><h3>Security procedures &amp; governance（安全程序与治理）</h3><article data-note-id="s23-f8aa49658e92df3b"><strong>Onboarding（入职/接入）</strong><div>将人员引入组织的过程，包括签署协议、分发设备、创建账户、授予必要权限及安全培训。</div></article><article data-note-id="s23-687385076c2b9acf"><strong>Offboarding（离职/退出）</strong><div>将人员移出组织的预先计划流程，包括撤销访问权限、回收设备和妥善移交数据。</div></article><article data-note-id="s23-ed87cbc9dfaabff9"><strong>Playbooks（响应手册）</strong><div>定义特定事件发生时应遵循的一系列步骤；常集成到 SOAR 平台，支持自动化或协调响应。</div></article><article data-note-id="s23-5860fe38dbb6613d"><strong>Governance structure（治理结构）</strong><div>通常由 board（董事会）设置组织目标、任务和要求；committee（委员会）由相关领域专家组成，负责落实目标、制定措施及监督执行。</div></article><article data-note-id="s23-e24717d57f13cb17"><strong>Phishing campaigns（钓鱼演练）</strong><div>经授权的自动化安全意识培训活动，统计员工打开、点击及与模拟钓鱼邮件的交互，集中汇报给报告控制台；对需要的员工进行额外培训。</div></article></section><section id="s24"><h2>24 | 风险评估与管理</h2><h3>Risk assessments（风险评估）</h3><article data-note-id="s24-bf32953a7ecdb38b"><strong>One-time assessment（一次性评估）</strong><div>针对某特定项目或任务进行一次评估，用于识别与处理该项目可能存在的风险。</div></article><article data-note-id="s24-74c8942bc6f6cbef"><strong>Continuous assessment（持续评估）</strong><div>持续了解现有系统或项目及实施变更可能存在的风险，随状态与风险变化更新。</div></article><article data-note-id="s24-dc7b217d78e8df7b"><strong>Ad hoc assessment（临时评估）</strong><div>因某特定目的、需求或事件触发的针对性评估，不按固定计划开展。</div></article><article data-note-id="s24-942bb47fe9c1bd6a"><strong>Recurring assessment（定期评估）</strong><div>按照固定时间表重复进行风险评估，例如组织定期内部检查；也可由外部执行。</div></article><article data-note-id="s24-5ab90311583f77cf"><strong>Qualitative risk assessment（定性风险评估）</strong><div>Identify significant risk factors：识别重要风险因素，考虑不同标准，以 high / medium / low 等等级表达风险。</div></article><article data-note-id="s24-75e8158b8df3ca30"><strong>Quantitative risk assessment（定量风险评估）</strong><div>通过具体数值评估风险，常用 AV、EF、ARO、SLE、ALE；示例：AV=$10,000，EF=20%，ARO=2，则 SLE=$2,000，ALE=$4,000/year。</div></article><article data-note-id="s24-eade4df2f8bc19a6"><strong>ARO (Annualized Rate of Occurrence) 年发生率</strong><div>确定某风险事件预计一年内发生的频率（次/年），例如每两年一次 = 0.5。</div></article><article data-note-id="s24-fb33ea6684381d8a"><strong>AV (Asset Value) 资产价值</strong><div>资产的货币价值，用于估算风险造成的损失。</div></article><article data-note-id="s24-4c849f4e3252a8fb"><strong>SLE (Single Loss Expectancy) 单次损失预期</strong><div>某风险事件发生一次时预计遭受的价值损失。SLE = AV × EF（货币单位）。</div></article><article data-note-id="s24-c642020f3fa74e57"><strong>ALE (Annualized Loss Expectancy) 年化损失预期</strong><div>预计一年的损失金额。ALE = ARO × SLE（货币/年）。</div></article><h3>Risk appetite &amp; tracking（风险偏好与跟踪）</h3><article data-note-id="s24-f614034dcaaeeb91"><strong>Risk appetite（风险偏好）</strong><div>组织在实现目标过程中宏观上愿意承担一定程度风险的意愿；与 risk tolerance（具体可接受程度）区分。Risk appetite posture：Expansionary（扩张型，愿承担较高风险）；Conservative（保守型，尽量避免或降低风险）；Neutral（中立型，权衡风险与收益）。</div></article><article data-note-id="s24-2397d59b9fee3bf6"><strong>Risk register（风险登记册）</strong><div>详细记录每个风险、可能影响、责任人、状态及应对方案，帮助相关人员理解项目风险，并提供降低或避免风险的选项。</div></article><article data-note-id="s24-b84fd1b19e90712e"><strong>Risk indicators（风险指标）</strong><div>识别和衡量风险程度及其对组织的影响；关键风险指标（KRI）可帮助提前发现风险变化。</div></article><article data-note-id="s24-1570c7672e4c482d"><strong>Risk owners（风险责任人）</strong><div>负责特定风险的管理、跟踪和应对，确保有明确的责任归属。</div></article><article data-note-id="s24-a6d7628739d3771d"><strong>Risk threshold（风险阈值）</strong><div>风险达到什么程度需要采取行动或升级处理。</div></article><h3>Risk management strategies（风险管理策略）</h3><article data-note-id="s24-e36a669221745c39"><strong>Risk acceptance（风险接受）</strong><div>组织了解风险后决定承担剩余风险；应正式记录、审批并监控。Accept with exception / exemption 的区别见现有 Exceptions and exemptions 卡片。</div></article><article data-note-id="s24-8b68e5fdd3f9dcd2"><strong>Risk avoidance（风险规避）</strong><div>通过停止、不开展或改变产生风险的活动，消除该特定风险，而非仅降低发生概率。</div></article><article data-note-id="s24-ad88d9416f74c379"><strong>Risk mitigation（风险缓解）</strong><div>采取控制措施降低风险发生的可能性或影响，例如加固、加密、监控等。与 risk avoidance（移除风险活动）不同。</div></article></section><section id="s25"><h2>25 | 第三方管理、合规与审计</h2><h3>Vendor management（供应商管理）</h3><article data-note-id="s25-f61e93f7d4b5c4fb"><strong>Vendor assessment（供应商评估）</strong><div>可包含 penetration test（经授权）、right-to-audit clause、内部审计证据、独立评估及 supply chain analysis，以了解第三方的安全风险。</div></article><article data-note-id="s25-4a0b0c6c15b3b750"><strong>Right-to-audit clause（审计权条款）</strong><div>与第三方合作时在合同中写明客户或指定审计方有权按约定范围和条件审核供应商。</div></article><article data-note-id="s25-ee7a4e0b2fa9c3c8"><strong>Vendor selection（供应商选择）</strong><div>注意 due diligence（尽职调查）及 conflict of interest（利益冲突），评估供应商能力和风险。</div></article><article data-note-id="s25-6798788b0cb5f4fd"><strong>SLA (Service Level Agreement) 服务级别协议</strong><div>规定第三方所需提供的最低服务标准，例：可用性、响应时间、支持要求。</div></article><article data-note-id="s25-974bbf7eb0fdb966"><strong>MOU (Memorandum of Understanding) 谅解备忘录</strong><div>组织之间达成的书面共识，明确目标、合作意向与基本合作框架；通常偏意向性，是否有约束力取决于文本和适用规则。</div></article><article data-note-id="s25-9ef1f5c3fddbd00e"><strong>MOA (Memorandum of Agreement) 协议备忘录</strong><div>比 MOU 更具体地描述组织之间如何合作、职责及承诺；可能具有约束力，取决于具体条款。</div></article><article data-note-id="s25-45dde399062a92aa"><strong>MSA (Master Service Agreement) 主服务协议</strong><div>规定服务提供商与客户之间总体服务条款的基础合同，通常适用于后续多项具体服务。</div></article><article data-note-id="s25-4f18afbb62cb7f27"><strong>WO (Work Order) / SOW (Statement of Work)</strong><div>详细列出具体工作范围、交付物、提供的服务、时间安排等；通常与 MSA 配合，明确实际工作内容。</div></article><article data-note-id="s25-5dbf8e34510a399a"><strong>BPA (Business Partners Agreement) 商业伙伴协议</strong><div>侧重商业伙伴之间的合作关系、共同利益、财务安排及股权/权利义务等约定。</div></article><h3>Compliance &amp; privacy（合规与隐私）</h3><article data-note-id="s25-6445adabac15139f"><strong>Regulation（法规）</strong><div>外部合规考虑中的强制性规则或要求；与组织自行制定的内部政策区分。</div></article><article data-note-id="s25-224330f0bb5d4568"><strong>SOX (Sarbanes-Oxley Act)</strong><div>萨班斯-奥克斯利法案；Sec+ 记忆关键词：财务报告的可靠性、相关内部控制与审计。</div></article><article data-note-id="s25-0b3152666e89dbb9"><strong>GDPR (General Data Protection Regulation) 通用数据保护条例</strong><div>欧盟数据保护法规，强调个人数据保护及 data subject（数据主体）的权利。</div></article><article data-note-id="s25-74bee84dce31c6d9"><strong>Data subject（数据主体）</strong><div>个人数据所涉及的自然人，即数据描述的是谁。</div></article><article data-note-id="s25-e195eb871664d319"><strong>Right to be forgotten（被遗忘权）</strong><div>Data subject 在满足规定条件时可请求 data controller 删除其个人数据；并非无条件、绝对的删除权。</div></article><article data-note-id="s25-fadf2c7a3883355d"><strong>Internal compliance（内部合规）</strong><div>组织内部确保遵守适用的地方、州、联邦及其他要求，监控并通报合规状态。</div></article><article data-note-id="s25-72c2159855c2fa75"><strong>External compliance（外部合规）</strong><div>关注组织是否符合外部监管、第三方合作或合同要求；可由独立第三方验证。</div></article><article data-note-id="s25-d5501e664b7fe573"><strong>Due diligence / Due care（尽职调查 / 应有注意）</strong><div>Due diligence：进行合理调查、识别和评估风险（供应商选择时常见）。Due care：实施与维护合理保护措施。两者均可适用于内部及第三方管理，不仅限于某一方。</div></article><h3>Data roles and responsibilities（数据角色与职责）</h3><article data-note-id="s25-ad0af679134502ab"><strong>Data owner（数据所有者/负责人）</strong><div>对所负责数据承担总体责任，例如定义数据分类、保护要求和访问授权原则。</div></article><article data-note-id="s25-3fc5b2b789ac7093"><strong>Data controller（数据控制者）</strong><div>决定为何以及如何处理个人数据，并向 data processor 提供处理指令。关键词：决策、目的与方式。</div></article><article data-note-id="s25-62671a2126905c9c"><strong>Data processor（数据处理者）</strong><div>代表 controller 实际处理或使用个人数据，按授权与指令执行。关键词：执行。</div></article><article data-note-id="s25-b4e6eb0c6aac523c"><strong>Data custodian / steward（数据保管者 / 管理者）</strong><div>负责特定数据的日常管理、保障安全与隐私、准确性及适当访问。Custodian 偏技术保管和执行控制；steward 偏数据质量及治理。</div></article><h3>Audits &amp; assessments（审计和评估）</h3><article data-note-id="s25-d4c3cd8144b10161"><strong>Attestation（鉴证）</strong><div>对特定声明、控制有效性或审计结果的真实性/可靠性作出正式证明或意见；不同于日常内部自我检查。</div></article><article data-note-id="s25-274c44a161546390"><strong>Audit committee（审计委员会）</strong><div>负责监督审计、风险管理与内部控制，按组织治理安排监督或批准内部审计的开展。</div></article><article data-note-id="s25-29232165d9fca08e"><strong>Self-assessments（自我评估）</strong><div>组织自行审视其内部流程和程序，了解与组织要求的匹配程度；通常可作为审计或正式评估前的准备步骤。</div></article><article data-note-id="s25-40a553bbeb880984"><strong>External audit（外部审计）</strong><div>由独立第三方进行审计（independent third-party audits）；某些合规要求规定必须审计，类型及频率取决于相关要求。</div></article></section></main><a class="top" href="#top">↑ 顶部</a>
+<aside id="studyAudio" aria-label="语音复习播放器" hidden>
+ <div class="audio-head"><h2>语音复习</h2><button id="audioClose" class="audio-close" type="button" aria-label="隐藏播放器（暂停播放）">收起</button></div>
+ <div id="audioQueueCount" class="audio-queue">当前筛选</div>
+ <strong id="audioTitle">尚未开始朗读</strong>
+ <progress id="audioProgress" value="0" max="1" aria-label="连续复习进度"></progress>
+ <div id="audioStatus" role="status" aria-live="polite">点击播放开始。</div>
+ <div class="audio-actions"><button type="button" id="audioStart" class="audio-primary">▶ 播放当前筛选</button><button type="button" id="audioResume" hidden>继续上次</button></div>
+ <div class="audio-transport"><button type="button" id="audioPrev" disabled>上一条</button><button type="button" id="audioPause" disabled>暂停</button><button type="button" id="audioNext" disabled>下一条</button><button type="button" id="audioStop" disabled>停止</button></div>
+ <div class="audio-settings"><label for="audioSpeed">语速</label><select id="audioSpeed"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></div>
+ <div class="audio-settings audio-mode-row"><label for="audioStyle">模式</label><select id="audioStyle"><option value="preview" selected>清晰讲解（推荐）</option><option value="inline">双语精读（逐段切换）</option><option value="flow">连贯讲解（原模式）</option><option value="term">英文标题 + 整段解释</option></select></div>
+ <div class="audio-settings audio-mode-row"><label for="audioVoice">中文声音</label><select id="audioVoice"><option value="">自动选择中文声音</option></select></div>
+ <div class="audio-settings audio-mode-row"><label for="audioEnglishVoice">英文声音</label><select id="audioEnglishVoice"><option value="">自动选择美式英语</option></select></div>
+ <div class="audio-settings audio-mode-row"><label for="audioEnglishRate">英文语速</label><select id="audioEnglishRate"><option value="0.75">整体语速 × 0.75</option><option value="0.85" selected>整体语速 × 0.85（推荐）</option><option value="1">与整体语速相同</option><option value="1.15">整体语速 × 1.15</option></select></div>
+ <div id="audioVoiceStatus" class="audio-queue">先用英文读术语，再连贯讲解中文内容。</div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const q=$('q'), jump=$('jump'), order=$('order'), levelFilter=$('levelFilter');
+const count=$('count'), empty=$('empty'), directory=$('directory'), progress=$('progress');
+const masteryResults=$('masteryResults'), sections=[...document.querySelectorAll('section[id^="s"]')];
+const norm=v=>v.normalize('NFKC').toLowerCase().trim().replace(/[‐‑–—]/g,'-');
+const labels=['未评级','不熟','不太熟','一般','熟悉','已掌握'];
+// Unknown is not a familiarity score: review explicitly weak cards first,
+// then assess unknown cards before spending time on familiar ones.
+const ranks=[1,2,3,0,4,5];
+const EMBEDDED_STATE={ratings:{},edits:{},customNotes:{}};
+const MAX_TITLE=180,MAX_CUSTOM=5000;
+const sectionMap=new Map(sections.map(s=>[s.id,s]));
+const builtinIds=new Set(sections.flatMap(s=>[...s.children].filter(e=>e.tagName==='ARTICLE').map(e=>e.dataset.noteId)));
+const MAX_TEXT=20000;
+let ratings=Object.create(null), edits=Object.create(null), customNotes=Object.create(null), storageAvailable=true;
+const noteKey=key=>/^s\d+-[a-f0-9]{16}(?:-\d+)?$/.test(key);
+const owns=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+const hasEdit=n=>owns(edits,n.id);
+const validRating=v=>Number.isInteger(v)&&v>=1&&v<=5;
+function clean(data){
+ const result=Object.create(null);
+ if(data&&typeof data==='object'&&!Array.isArray(data))
+  for(const [key,value] of Object.entries(data)) {
+   if(noteKey(key)&&validRating(value))result[key]=value;
+  }
+ return result;
+}
+function cleanEdits(data,strict=false){
+ const result=Object.create(null);
+ if(!data||typeof data!=='object'||Array.isArray(data)){
+  if(strict)throw Error('invalid edits');return result;
+ }
+ for(const [key,value] of Object.entries(data)){
+  const ok=noteKey(key)&&value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length>0&&
+   Object.keys(value).every(k=>(k==='body'||k==='extra')&&typeof value[k]==='string'&&value[k].length<=MAX_TEXT);
+  if(!ok){if(strict)throw Error('invalid edit');continue;}
+  const item={};if(owns(value,'body'))item.body=value.body;if(owns(value,'extra'))item.extra=value.extra;
+  if(owns(item,'body')||item.extra)result[key]=item;
+ }
+ return result;
+}
+function cleanCustom(data,strict=false){
+ const result=Object.create(null);
+ if(!data||typeof data!=='object'||Array.isArray(data)){
+  if(strict)throw Error('invalid custom notes');return result;
+ }
+ const entries=Object.entries(data);
+ if(strict&&entries.length>MAX_CUSTOM)throw Error('too many custom notes');
+ for(const [key,value] of entries.slice(0,MAX_CUSTOM)){
+  const ok=noteKey(key)&&!builtinIds.has(key)&&value&&typeof value==='object'&&!Array.isArray(value)&&
+   typeof value.chapter==='string'&&sectionMap.has(value.chapter)&&key.startsWith(value.chapter+'-')&&
+   typeof value.title==='string'&&value.title.trim().length>0&&value.title.length<=MAX_TITLE&&
+   typeof value.body==='string'&&value.body.trim().length>0&&value.body.length<=MAX_TEXT;
+  if(!ok){if(strict)throw Error('invalid custom note');continue;}
+  result[key]={chapter:value.chapter,title:value.title.trim(),body:value.body};
+ }
+ return result;
+}
+// The uploaded backup travels with this HTML, even in a fresh or storage-blocked browser.
+function loadState(data){
+ const nextCustom=cleanCustom(data.customNotes,true),nextRatings=clean(data.ratings),nextEdits=cleanEdits(data.edits,true);
+ customNotes=nextCustom;ratings=nextRatings;edits=nextEdits;
+}
+// Account-scoped working copy + last acknowledged server state.
+// Personal data is never bundled in this public HTML.
+const PROJECT_URL='https://jzurwacuwwfwvbhbkerj.supabase.co';
+const PUBLISHABLE_KEY='sb_publishable_SCxOVfVNeX1ZzJE8gQpwqg_bwuAEj18';
+const clone=x=>JSON.parse(JSON.stringify(x));
+const stateNow=()=>clone({ratings,edits,customNotes});
+const stateKeys=['ratings','edits','customNotes'];
+function equal(a,b){
+ if(a===b)return true;
+ if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;
+ const ak=Object.keys(a),bk=Object.keys(b);
+ return ak.length===bk.length&&ak.every(k=>owns(b,k)&&equal(a[k],b[k]));
+}
+function mergeChanges(base,local,remote){
+ const out=clone(remote);
+ for(const type of stateKeys){
+  for(const id of new Set([...Object.keys(base[type]),...Object.keys(local[type])])){
+   const before=base[type][id],after=local[type][id];
+   if(equal(before,after))continue;
+   if(after===undefined){delete out[type][id];continue;}
+   if(type==='ratings'||before===undefined||out[type][id]===undefined){out[type][id]=clone(after);continue;}
+   const target=out[type][id];
+   for(const field of new Set([...Object.keys(before),...Object.keys(after)])){
+    if(equal(before[field],after[field]))continue;
+    if(after[field]===undefined)delete target[field];else target[field]=after[field];
+   }
+   if(!Object.keys(target).length)delete out[type][id];
+  }
+ }
+ for(const type of ['ratings','edits'])
+  for(const id of Object.keys(out[type]))if(!builtinIds.has(id)&&!owns(out.customNotes,id))delete out[type][id];
+ return out;
+}
+function validateState(data){
+ if(!data||stateKeys.some(k=>!data[k]||typeof data[k]!=='object'||Array.isArray(data[k])))throw Error('云端数据格式异常，请先导出备份');
+ const ratings=clean(data.ratings),edits=cleanEdits(data.edits,true),customNotes=cleanCustom(data.customNotes,true);
+ if(Object.keys(ratings).length!==Object.keys(data.ratings).length)throw Error('评级数据格式异常');
+ return clone({ratings,edits,customNotes});
+}
+function validateRow(row){
+ if(!row)return {state:clone(EMBEDDED_STATE),version:0};
+ if(!Number.isSafeInteger(row.version)||row.version<1)throw Error('版本数据异常');
+ return {state:validateState(row.state),version:row.version};
+}
+let client=null,ownerId=null,cloudBase=clone(EMBEDDED_STATE),cloudVersion=0,cloudBusy=false,cloudTimer=null,cloudReady=false,cloudActive=null,signingOut=false;
+const cloudKey=()=>ownerId?'secplus.github.v1.'+ownerId:null;
+loadState(EMBEDDED_STATE);
+function persistCloud(){
+ if(!ownerId)return false;
+ try{localStorage.setItem(cloudKey(),JSON.stringify({base:cloudBase,version:cloudVersion,snapshot:stateNow()}));storageAvailable=true;}
+ catch(e){storageAvailable=false;}
+ return storageAvailable;
+}
+function cloudStatus(message){
+ const el=$('cloudStatus');el.textContent=message+(storageAvailable?'':' · 本机缓存不可用，离开前请导出备份');
+ el.dataset.state=message.startsWith('已同步')?'ok':message.includes('失败')||message.includes('离线')?'error':'pending';
+}
+function status(message=''){
+ $('newStorageWarning').hidden=storageAvailable;
+ $('storageStatus').textContent=message||'同一账号自动同步熟练度、编辑、补充及新增知识点。语音设置和播放位置保存在当前设备。';
+}
+function scheduleCloud(ms=400){
+ if(!cloudReady||signingOut)return;
+ clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,ms);
+}
+function save(){
+ const ok=persistCloud();status();
+ cloudStatus(ok?'本机已保存 · 等待云端同步':'等待云端保存');
+ scheduleCloud();return ok;
+}
+function showCloudState(state){
+ loadState(state);
+ for(const [id,n] of customCards){
+  if(owns(customNotes,id))continue;
+  n.el.remove();n.placeholder.remove();noteMap.delete(n.el);customCards.delete(id);notes.splice(notes.indexOf(n),1);
+  if(![...customCards.values()].some(x=>x.section===n.section)){
+   customGroups.get(n.section.id)?.remove();customGroups.delete(n.section.id);
+  }
+ }
+ for(const [id,item] of Object.entries(customNotes)){
+  const n=customCards.get(id);
+  if(n)n.originalBody=item.body;
+  else addCustomCard(id,item);
+ }
+ lastMode='';notes.forEach(updateCard);render();
+}
+const hasDraft=()=>notes.some(n=>n.draft)||!addPanel.hidden;
+async function readCloud(uid){
+ const {data,error}=await client.from('study_state').select('state,version').eq('user_id',uid).maybeSingle();
+ if(error)throw Error(error.message);
+ return validateRow(data);
+}
+async function writeCloud(uid,latest,combined){
+ const table=client.from('study_state');
+ const values={state:combined,version:latest.version+1,updated_at:new Date().toISOString()};
+ const result=latest.version===0
+  ?await table.insert({user_id:uid,...values}).select('state,version').single()
+  :await table.update(values).eq('user_id',uid).eq('version',latest.version).select('state,version').maybeSingle();
+ if(result.error){
+  if(result.error.code==='23505'&&latest.version===0)return null;
+  throw Error(result.error.message);
+ }
+ return result.data?validateRow(result.data):null;
+}
+async function doSync(){
+ if(!cloudReady||!ownerId)return false;
+ if(hasDraft()){cloudStatus('编辑中 · 保存或取消后自动同步');return false;}
+ const uid=ownerId;
+ cloudBusy=true;cloudStatus('云端同步中…');
+ try{
+  let latest=await readCloud(uid);
+  if(uid!==ownerId||!cloudReady)return false;
+  if(hasDraft()){cloudStatus('编辑中 · 保存或取消后自动同步');return false;}
+  const captured=stateNow();let committed;
+  for(let attempt=0;attempt<5;attempt++){
+   if(uid!==ownerId||!cloudReady)return false;
+   const combined=mergeChanges(cloudBase,captured,latest.state);
+   if(equal(combined,latest.state)&&latest.version>0){committed=latest;break;}
+   committed=await writeCloud(uid,latest,combined);
+   if(committed)break;
+   latest=await readCloud(uid);
+  }
+  if(!committed)throw Error('同步冲突，请重试');
+  if(uid!==ownerId||!cloudReady)return false;
+  // No remote render may replace an open draft.
+  if(hasDraft()){cloudStatus('编辑中 · 保存或取消后自动同步');return false;}
+  const current=stateNow(),next=mergeChanges(captured,current,committed.state);
+  cloudBase=clone(committed.state);cloudVersion=committed.version;
+  if(!equal(current,next))showCloudState(next);
+  persistCloud();
+  if(equal(next,cloudBase)){
+   cloudStatus('已同步 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));return true;
+  }
+  cloudStatus('有新修改 · 等待同步');scheduleCloud();return false;
+ }catch(error){
+  if(uid===ownerId)cloudStatus((navigator.onLine===false?'离线 · 暂存本机':'同步失败 · '+error.message)+(storageAvailable?' · 本机修改保留':' · 请立即导出备份'));
+  return false;
+ }finally{cloudBusy=false;}
+}
+function syncCloud(){
+ if(cloudActive)return cloudActive;
+ if(!cloudReady)return Promise.resolve(false);
+ cloudActive=doSync().finally(()=>{cloudActive=null;});
+ return cloudActive;
+}
+function activate(session){
+ const uid=session?.user?.id;
+ if(!uid){if(ownerId){persistCloud();cloudReady=false;ownerId=null;$('top').hidden=true;location.reload();}return;}
+ if(ownerId===uid)return;
+ if(ownerId){persistCloud();cloudReady=false;ownerId=null;$('top').hidden=true;location.reload();return;}
+ ownerId=uid;cloudBase=clone(EMBEDDED_STATE);cloudVersion=0;let snapshot=clone(EMBEDDED_STATE);
+ try{
+  const local=JSON.parse(localStorage.getItem(cloudKey())||'null');
+  if(local){cloudBase=validateState(local.base);snapshot=validateState(local.snapshot);cloudVersion=Number.isSafeInteger(local.version)?local.version:0;}
+ }catch(e){cloudBase=clone(EMBEDDED_STATE);snapshot=clone(EMBEDDED_STATE);storageAvailable=false;}
+ showCloudState(snapshot);
+ $('accountEmail').textContent=session.user.email||'已登录';
+ $('loginPanel').hidden=true;$('top').hidden=false;
+ cloudReady=true;status();cloudStatus('正在连接云端…');syncCloud();
+}
+function loginMessage(message){$('loginMessage').textContent=message;}
+async function initCloud(){
+ const form=$('loginForm'),submit=$('loginSubmit');
+ if(!window.supabase?.createClient){loginMessage('无法加载登录组件，请检查网络并刷新。');return;}
+ try{
+  client=window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'secplus.github.auth.v1'}});
+ }catch(e){loginMessage('登录组件初始化失败，请检查项目配置。');return;}
+ submit.disabled=false;
+ form.addEventListener('submit',async ev=>{
+  ev.preventDefault();submit.disabled=true;loginMessage('登录中…');
+  try{
+   const {data,error}=await client.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+   if(error)throw Error(error.message);
+   if(!data.session)throw Error('没有取得登录会话');
+   $('loginPassword').value='';activate(data.session);
+  }catch(e){loginMessage('登录失败：'+e.message);}
+  finally{submit.disabled=false;}
+ });
+ client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>activate(session),0);});
+ $('syncNow').addEventListener('click',()=>syncCloud());
+ $('logout').addEventListener('click',async ()=>{
+  if(signingOut)return;
+  if(hasDraft()){alert('请先保存或取消正在编辑的知识点。');return;}
+  signingOut=true;$('logout').disabled=true;$('top').inert=true;
+  try{
+   if(cloudActive)await cloudActive;
+   const synced=await syncCloud();
+   if(!synced&&!equal(stateNow(),cloudBase)){
+    if(!storageAvailable){alert('还有未同步且未缓存的修改，请先导出备份。');return;}
+    if(!confirm('还有未同步的修改，已保存在本机。确认退出？'))return;
+   }
+   persistCloud();const {error}=await client.auth.signOut({scope:'local'});
+   if(error)throw Error(error.message);
+   cloudReady=false;ownerId=null;$('top').hidden=true;location.reload();
+  }catch(e){cloudStatus('退出失败 · '+e.message);}
+  finally{signingOut=false;$('logout').disabled=false;$('top').inert=false;}
+ });
+ window.addEventListener('online',()=>syncCloud());
+ window.addEventListener('focus',()=>syncCloud());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCloud();});
+ window.addEventListener('pagehide',()=>{if(ownerId&&!equal(stateNow(),cloudBase))persistCloud();});
+ setInterval(()=>{if(!document.hidden&&!signingOut)syncCloud();},12000);
+ try{
+  const {data,error}=await client.auth.getSession();
+  if(error)throw Error(error.message);
+  if(data.session)activate(data.session);else if(!ownerId)loginMessage('使用你在 Supabase 创建的邮箱和密码登录。');
+ }catch(e){loginMessage('读取登录会话失败，请重新登录。');}
+}
+
+function make(tag,cls,text){
+ const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;
+}
+const notes=[], noteMap=new Map(), customCards=new Map(), customGroups=new Map();
+// Speech player: uses the current, edited card data and the displayed sort/filter order.
+const audioPanel=$('studyAudio'), audioToggle=$('audioToggle'), audioStart=$('audioStart');
+const audioResume=$('audioResume'), audioPause=$('audioPause'), audioStop=$('audioStop');
+const audioPrev=$('audioPrev'), audioNext=$('audioNext'), audioClose=$('audioClose');
+const audioStyle=$('audioStyle'), audioVoice=$('audioVoice'), audioEnglishVoice=$('audioEnglishVoice'), audioEnglishRate=$('audioEnglishRate');
+const audioSpeed=$('audioSpeed'), audioStatus=$('audioStatus'), audioTitle=$('audioTitle');
+const audioProgress=$('audioProgress'), audioQueueCount=$('audioQueueCount'), audioVoiceStatus=$('audioVoiceStatus');
+const audioSupported=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+const synth=audioSupported?window.speechSynthesis:null;
+const AUDIO_KEY='secplus.notes.audio.1';
+let audioQueue=[], audioIndex=0, audioChunk=0, audioParts=[], audioState='idle', audioEpoch=0;
+let playingUtterance=null, bookmark=null, speed=1, audioMode='连续朗读', audioMessage='';
+let voiceList=[], speechStyle='preview', selectedVoice='', selectedEnglishVoice='', englishRate=0.85;
+const SCRIPT_REV=3;
+function loadAudioSettings(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(AUDIO_KEY)||'null');
+  if(!saved||typeof saved!=='object')return;
+  if([0.75,0.9,1,1.15,1.3,1.5].includes(saved.speed))speed=saved.speed;
+  if(saved.styleVersion===SCRIPT_REV&&['preview','inline','flow','term'].includes(saved.style))speechStyle=saved.style;
+  if(typeof saved.englishVoice==='string')selectedEnglishVoice=saved.englishVoice;
+  if([0.75,0.85,1,1.15].includes(saved.englishRate))englishRate=saved.englishRate;
+  if(typeof saved.voice==='string')selectedVoice=saved.voice;
+  const b=saved.bookmark;
+  if(b&&Array.isArray(b.ids)&&b.ids.length>0&&b.ids.length<=6000&&b.ids.every(id=>typeof id==='string')&&Number.isInteger(b.index)&&b.index>=0&&b.index<b.ids.length&&Number.isInteger(b.chunk)&&b.chunk>=0){
+   bookmark={ids:b.ids,index:b.index,chunk:b.revision===SCRIPT_REV&&b.style===speechStyle?b.chunk:0,style:speechStyle,revision:SCRIPT_REV,mode:b.mode==='单条朗读'?'单条朗读':'连续朗读'};
+  }
+ }catch(e){}
+}
+function writeAudioSettings(){
+ try{localStorage.setItem(AUDIO_KEY,JSON.stringify({speed,bookmark,style:speechStyle,styleVersion:SCRIPT_REV,voice:selectedVoice,englishVoice:selectedEnglishVoice,englishRate}));}catch(e){}
+}
+function saveAudioBookmark(){
+ if(audioQueue.length&&audioIndex>=0&&audioIndex<audioQueue.length){
+  bookmark={ids:audioQueue.map(n=>n.id),index:audioIndex,chunk:audioChunk,mode:audioMode,style:speechStyle,revision:SCRIPT_REV};
+  writeAudioSettings();
+ }
+}
+function voiceKey(v){return v.voiceURI||v.name+'|'+v.lang;}
+function voiceLang(v){return (v.lang||'').toLowerCase().replace('_','-');}
+function rankVoice(v,lang){
+ const l=voiceLang(v), name=v.name||'';
+ return (l===lang.toLowerCase()?16:0)+(/multilingual|多语|premium|enhanced|neural|natural|在线|增强|优质/i.test(name)?9:0)+(v.default?2:0)+(v.localService?1:0);
+}
+function voiceCandidates(lang){
+ return voiceList.filter(v=>voiceLang(v).startsWith(lang.slice(0,2))).sort((a,b)=>rankVoice(b,lang)-rankVoice(a,lang));
+}
+function readVoices(){
+ if(!audioSupported)return;
+ try{voiceList=synth.getVoices()||[];}catch(e){voiceList=[];}
+ const option=(value,label)=>{const e=document.createElement('option');e.value=value;e.textContent=label;return e;};
+ const zh=voiceCandidates('zh-CN'), en=voiceCandidates('en-US');
+ // Restrict manual choices to the matching language so the wrong voice cannot read a whole explanation.
+ function populate(select,choices,value,auto){
+  select.replaceChildren(option('',auto),...choices.map(v=>option(voiceKey(v),v.name+' · '+v.lang)));
+  select.value=choices.some(v=>voiceKey(v)===value)?value:'';
+  select.disabled=!choices.length;
+ }
+ populate(audioVoice,zh,selectedVoice,'自动选择中文声音');
+ populate(audioEnglishVoice,en,selectedEnglishVoice,'自动选择美式英语');
+ updateVoiceStatus();
+}
+function pickVoice(lang,main=false){
+ const candidates=voiceCandidates(lang);
+ const choice=lang.startsWith('en')?selectedEnglishVoice:selectedVoice;
+ return candidates.find(v=>voiceKey(v)===choice)||candidates[0]||null;
+}
+function updateVoiceStatus(){
+ const modes={preview:'先用英文预读术语，再完整朗读原解释，避免在中文句子中频繁切换。',inline:'英文短语使用英文声音，中文使用中文声音；音色切换可能产生短暂停顿。',flow:'中英文混合句子完整朗读，最连贯；英文发音取决于中文声音。',term:'英文标题使用英文声音，解释连续朗读。'};
+ const en=pickVoice('en-US'),zh=pickVoice('zh-CN');
+ let hint=!voiceList.length?'正在等待系统语音；可稍后选择声音。':!(en&&zh)?'部分语言缺少可选声音，浏览器将尝试使用默认语音。':'英文：'+en.name+'；中文：'+zh.name+'。';
+ audioVoiceStatus.textContent=modes[speechStyle]+' '+hint;
+}
+function visibleAudioNotes(){
+ // DOM order reflects the actual mastery or chapter order, including custom cards.
+ return [...document.querySelectorAll('article[data-note-id]')].filter(el=>!el.hidden&&el.getClientRects().length>0).map(el=>noteMap.get(el)).filter(Boolean);
+}
+function configureAudioCard(n,button){
+ button.setAttribute('aria-label','朗读 '+n.title);
+ button.disabled=!audioSupported;
+ if(!audioSupported)button.title='该浏览器不支持语音朗读';
+}
+function audioOpen(){
+ audioPanel.hidden=false;audioToggle.setAttribute('aria-expanded','true');document.body.classList?.add('audio-open');
+}
+function audioHide(){
+ audioPanel.hidden=true;audioToggle.setAttribute('aria-expanded','false');document.body.classList?.remove('audio-open');
+}
+function updateAudioUI(){
+ const note=audioQueue[audioIndex], isPlaying=audioState==='playing', paused=audioState==='paused';
+ const active=!!note&&(isPlaying||paused||audioState==='error');
+ const visible=visibleAudioNotes();
+ audioStart.disabled=!audioSupported||!visible.length;
+ audioQueueCount.textContent='当前筛选：'+visible.length+' 条';
+ audioResume.disabled=!audioSupported||!bookmark||isPlaying;
+ audioResume.hidden=!bookmark;
+ audioPause.disabled=!audioSupported||!active;
+ audioPause.textContent=isPlaying?'暂停':audioState==='error'?'重试':'继续';
+ audioPrev.disabled=!audioSupported||!active||audioIndex<=0;
+ audioNext.disabled=!audioSupported||!active||audioIndex>=audioQueue.length-1;
+ audioStop.disabled=!audioSupported||!active;
+ audioTitle.textContent=note?note.title:'尚未开始朗读';
+ audioProgress.max=Math.max(1,audioQueue.length);audioProgress.value=audioState==='done'?audioQueue.length:Math.min(audioQueue.length,audioIndex+(audioParts.length?audioChunk/audioParts.length:0));
+ const position=note?' · '+(audioIndex+1)+' / '+audioQueue.length+' 条':'';
+ audioStatus.textContent=audioMessage||(!audioSupported?'当前浏览器不支持语音朗读，请下载 HTML 后使用 Chrome 或 Safari。':audioState==='done'?'已播放完毕'+position:isPlaying?audioMode+'中'+position:paused?'已暂停'+position:'选择播放当前筛选结果，或点任意卡片的朗读按钮。');
+ for(const n of notes){
+  if(!n.audioButton)continue;
+  const now=n===note&&active;
+  n.audioButton.textContent=now&&isPlaying?'Ⅱ 暂停':now&&paused?'▶ 继续':'▶ 朗读';
+  n.audioButton.setAttribute('aria-pressed',String(now&&isPlaying));
+  n.el.classList?.toggle('audio-current',now);
+ }
+}
+// Pronunciation-only normalization; all note text and study storage remain unchanged.
+const SPOKEN_TERMS=Object.freeze({
+ 'DoS':'D O S','DDoS':'D D O S','IoT':'I O T','IIoT':'I I O T',
+ 'IaC':'I A C','IaaS':'I A A S','PaaS':'P A A S','SaaS':'S A A S','FaaS':'F A A S',
+ 'IPsec':'I P sec','OAuth':'O Auth','OpenID':'Open I D','NetFlow':'Net Flow',
+ 'Wi-Fi':'Wi Fi','WiFi':'Wi Fi','802.1X':'eight oh two point one X',
+ '802.11':'eight oh two point eleven','802.3':'eight oh two point three',
+ '802.11ac':'eight oh two point eleven A C','3DES':'Triple D E S',
+ 'WPA2':'W P A two','WPA3':'W P A three','IPv4':'I P version four','IPv6':'I P version six',
+ 'iOS':'i O S','macOS':'Mac O S','SIEM':'S I E M','DMARC':'D M A R C',
+ 'NGFW':'N G F W','SLE':'S L E','ARO':'A R O','ALE':'A L E',
+ 'SASE':'sassy','SOAR':'soar','NIST':'nist','SCADA':'scada','RADIUS':'radius',
+ 'SAML':'S A M L','NAT':'nat','LAN':'lan','WAN':'wan','OSINT':'O S int',
+ 'RAID':'raid','ASCII':'ask ee','PIN':'pin','CAPTCHA':'captcha'
+});
+const ACRONYM_WORDS=new Set(['OK','AND','OR','NOT','ALL','NONE','TRUE','FALSE','YES','NO','STOP','GET','POST','PUT','DELETE','NULL','SELECT','FROM','WHERE','UPDATE','INSERT']);
+function englishPronunciation(t){
+ return t.replace(/\b(?:802\.(?:11ac|11|1X|3)|3DES|[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z]+)?)\b/g,w=>{
+  if(Object.prototype.hasOwnProperty.call(SPOKEN_TERMS,w))return SPOKEN_TERMS[w];
+  if(/^[A-Z]{2,9}$/.test(w)&&!ACRONYM_WORDS.has(w))return w.split('').join(' ');
+  if(/^[A-Z]{2,9}\d+$/.test(w)){const m=w.match(/^([A-Z]+)(\d+)$/);return m[1].split('').join(' ')+' '+m[2];}
+  return w;
+ }).replace(/\s*\/\s*/g,', ').replace(/\s*\+\s*/g,' plus ').replace(/\s*&\s*/g,' and ');
+}
+// Keep complete English phrases together. This avoids calling the speech engine for each word or acronym letter.
+function englishSpans(t){
+ const pattern=/[A-Za-z0-9]+(?:[.'’_-][A-Za-z0-9]+)*(?:(?:[ \t]+|[ \t]*[\/&+\-][ \t]*)[A-Za-z0-9]+(?:[.'’_-][A-Za-z0-9]+)*)*/g;
+ return [...t.matchAll(pattern)].filter(m=>/[A-Za-z]/.test(m[0]));
+}
+function termKey(t){return t.toLowerCase().replace(/[^a-z0-9]/g,'');}
+// Narrate complete semantic sentences. Never split a mixed-language phrase by script change.
+function speechParts(n){
+ const clean=t=>String(t||'').replace(/\r/g,'').replace(/[\t ]+/g,' ').replace(/\n+/g,'。 ').replace(/([。！？；.!?])。/g,'$1').replace(/。+/g,'。').trim();
+ const heading=clean(n.heading?(n.heading.textContent||n.title):'');
+ const body=clean(n.bodyEl.textContent);
+ const extra=clean(n.extraEl.textContent);
+ const parts=[];
+ const hasZH=t=>/[\p{Script=Han}]/u.test(t);
+ const finish=t=>/[。！？.!?；;]$/.test(t)?t:t+'。';
+ function append(t,lang,main){
+  t=t.trim();if(!t)return;
+  // Aim for natural pauses at sentence boundaries. Only subdivide very long sentences at clause boundaries.
+  const sentences=t.match(/[^。！？；!?]+[。！？；!?]*|[。！？；!?]+/gu)||[t];
+  let pending='';
+  function push(x){if(x.trim())parts.push({text:x.trim(),lang,main});}
+  for(let sentence of sentences){
+   if(pending&&pending.length+sentence.length>175){push(pending);pending='';}
+   while(sentence.length>225){
+    const prefix=sentence.slice(0,225);
+    const boundaries=[...prefix.matchAll(/[，、,:：;；]|\.(?=\s)|\s+/g)];
+    // Prefer a full clause, then a word boundary. Do not break an English word or Chinese phrase solely for length.
+    let cut=boundaries.filter(m=>m.index>=75&&/[，、,:：;；.]/.test(m[0])).pop();
+    if(!cut)cut=boundaries.filter(m=>m.index>=125).pop();
+    if(!cut)break;
+    if(pending){push(pending);pending='';}
+    push(sentence.slice(0,cut.index+cut[0].length));sentence=sentence.slice(cut.index+cut[0].length);
+   }
+   pending+=(pending?' ':'')+sentence;
+  }
+  if(pending)push(pending);
+ }
+ const content=[body,extra?'补充说明。'+extra:''].filter(Boolean).map(finish).join(' ');
+ if(speechStyle==='preview'||speechStyle==='inline'){
+  const seen=new Set();
+  function speakEnglish(t){
+   const x=t.trim();if(x)append(englishPronunciation(x),'en-US',false);
+  }
+  function speakChinese(t){
+   const x=t.trim().replace(/×/g,' 乘以 ').replace(/÷/g,' 除以 ').replace(/=/g,' 等于 ').replace(/≥/g,' 大于等于 ').replace(/≤/g,' 小于等于 ').replace(/→/g,' 到 ').replace(/\$/g,' 美元 ');
+   if(x&&/[\p{L}\p{N}]/u.test(x))append(x,'zh-CN',true);
+  }
+  function speakPreview(t){
+   if(!hasZH(t)){for(const m of englishSpans(t))seen.add(termKey(m[0]));speakEnglish(t);return;}
+   const terms=[];
+   for(const m of englishSpans(t)){
+    const term=m[0].trim(),key=termKey(term);
+    if(key&&!seen.has(key)){seen.add(key);terms.push(term);}
+   }
+   // Speak new terms in a single English block, followed by the entire Chinese sentence.
+   if(terms.length)speakEnglish(terms.join('; ')+'.');
+   speakChinese(t);
+  }
+  function speakInline(t){
+   if(!hasZH(t)){speakEnglish(t);return;}
+   let last=0;
+   for(const m of englishSpans(t)){
+    speakChinese(t.slice(last,m.index));
+    speakEnglish(m[0]);
+    last=m.index+m[0].length;
+   }
+   speakChinese(t.slice(last));
+  }
+  const speak=speechStyle==='preview'?speakPreview:speakInline;
+  if(heading)speak(finish(heading));
+  // Handle complete sentences/paragraphs individually, never mid-word.
+  for(const unit of content.match(/[^。！？；!?]+[。！？；!?]*|[。！？；!?]+/gu)||[]){
+   if(unit.trim()&&/[\p{L}\p{N}]/u.test(unit))speak(unit);
+  }
+ }else if(speechStyle==='term'&&heading){
+  // Say the English term as a single utterance and transition to its full explanation.
+  const bilingual=heading.match(/^([^\p{Script=Han}]+?)\s*[（(]([^）)]*[\p{Script=Han}][^）)]*)[）)]\s*$/u);
+  if(bilingual&&/[A-Za-z]/.test(bilingual[1])){
+   append(bilingual[1].trim()+'.','en-US',false);
+   append('中文名称是，'+finish(bilingual[2])+ ' '+content,'zh-CN',true);
+  }else if(!hasZH(heading)&&/[A-Za-z]/.test(heading)){
+   append(heading+'.','en-US',false);
+   append(content,hasZH(content)?'zh-CN':'en-US',hasZH(content));
+  }else{
+   append(finish('接下来，复习 '+heading)+' '+content,'zh-CN',true);
+  }
+ }else{
+  const combined=[heading?finish(heading):'',content].filter(Boolean).join(' ');
+  const language=hasZH(combined)?'zh-CN':'en-US';
+  append((heading&&language==='zh-CN'?'接下来复习，':'')+combined,language,language==='zh-CN');
+ }
+ return parts;
+}
+function stopSynth(){
+ audioEpoch++;
+ playingUtterance=null;
+ if(synth){try{synth.cancel();}catch(e){}}
+}
+function finishAudio(){
+ stopSynth();audioState='done';audioMessage='已完成 '+audioQueue.length+' 条知识点的朗读。';
+ bookmark=null;writeAudioSettings();updateAudioUI();
+}
+function speakCurrent(){
+ if(audioState!=='playing')return;
+ // Deleted user cards never get read again.
+ while(audioIndex<audioQueue.length&&!notes.includes(audioQueue[audioIndex])){audioIndex++;audioChunk=0;audioParts=[];}
+ if(audioIndex>=audioQueue.length){finishAudio();return;}
+ if(!audioParts.length)audioParts=speechParts(audioQueue[audioIndex]);
+ if(audioChunk>=audioParts.length){
+  audioIndex++;audioChunk=0;audioParts=[];speakCurrent();return;
+ }
+ const part=audioParts[audioChunk], epoch=audioEpoch;
+ saveAudioBookmark();updateAudioUI();
+ try{
+  const isEnglish=part.lang.startsWith('en');
+  const spoken=isEnglish&&speechStyle!=='preview'&&speechStyle!=='inline'?englishPronunciation(part.text):part.text;
+  const u=new window.SpeechSynthesisUtterance(spoken);
+  u.lang=part.lang;u.rate=isEnglish?Math.max(0.5,Math.min(2,speed*englishRate)):speed;
+  const voice=pickVoice(part.lang,part.main);if(voice){u.voice=voice;u.lang=voice.lang||part.lang;}
+  playingUtterance=u;
+  u.onend=()=>{
+   if(epoch!==audioEpoch||audioState!=='playing'||playingUtterance!==u)return;
+   playingUtterance=null;audioChunk++;speakCurrent();
+  };
+  u.onerror=e=>{
+   if(epoch!==audioEpoch||playingUtterance!==u)return;
+   playingUtterance=null;audioState='error';
+   audioMessage='语音播放中断'+(e.error==='not-allowed'?'（浏览器限制）':'')+'。请点击重试，或检查系统语音及音量。';
+   saveAudioBookmark();updateAudioUI();
+  };
+  synth.speak(u);
+ }catch(e){
+  audioState='error';audioMessage='无法启动语音，请检查系统语音功能并重试。';saveAudioBookmark();updateAudioUI();
+ }
+}
+function startAudio(queue,mode,index=0,chunk=0){
+ if(!audioSupported){audioOpen();updateAudioUI();return;}
+ if(!queue.length){audioOpen();audioMessage='当前筛选没有可朗读的知识点。';updateAudioUI();return;}
+ stopSynth();audioQueue=queue;audioIndex=index;audioMode=mode;audioParts=speechParts(audioQueue[audioIndex]);
+ audioChunk=Math.min(Math.max(0,chunk),Math.max(0,audioParts.length-1));
+ audioState='playing';audioMessage='';audioOpen();speakCurrent();
+}
+function pauseAudio(){
+ if(audioState!=='playing')return;
+ stopSynth();audioState='paused';audioMessage='';saveAudioBookmark();updateAudioUI();
+}
+function continueAudio(){
+ if(audioState!=='paused'&&audioState!=='error')return;
+ stopSynth();audioParts=speechParts(audioQueue[audioIndex]);audioChunk=Math.min(audioChunk,Math.max(0,audioParts.length-1));
+ audioState='playing';audioMessage='';speakCurrent();
+}
+function stopAudio(){
+ if(audioState==='playing'||audioState==='paused'||audioState==='error')saveAudioBookmark();
+ stopSynth();audioState='idle';audioMessage='已停止。可点击「继续上次」从当前语音片段重新开始。';audioQueue=[];audioIndex=0;audioChunk=0;audioParts=[];updateAudioUI();
+}
+function moveAudio(delta){
+ const target=audioIndex+delta;
+ if(target<0||target>=audioQueue.length)return;
+ const keepPlaying=audioState==='playing';
+ stopSynth();audioIndex=target;audioChunk=0;audioParts=speechParts(audioQueue[target]);audioState=keepPlaying?'playing':'paused';audioMessage='';saveAudioBookmark();
+ if(keepPlaying)speakCurrent();else updateAudioUI();
+}
+function resumeBookmark(){
+ if(!bookmark)return;
+ const b=bookmark, byId=new Map(notes.map(n=>[n.id,n]));
+ const planned=b.ids.slice(b.index).map(id=>byId.get(id)).filter(Boolean);
+ if(!planned.length){bookmark=null;writeAudioSettings();audioMessage='上次的知识点已不可用，请重新开始。';updateAudioUI();return;}
+ const queue=b.ids.map(id=>byId.get(id)).filter(Boolean);
+ const index=queue.indexOf(planned[0]);
+ startAudio(queue,b.mode,index, b.ids[b.index]===planned[0].id?b.chunk:0);
+}
+function playNote(n){
+ if(audioQueue[audioIndex]===n&&audioState==='playing'){pauseAudio();return;}
+ if(audioQueue[audioIndex]===n&&(audioState==='paused'||audioState==='error')){continueAudio();return;}
+ startAudio([n],'单条朗读');
+}
+function initAudio(){
+ loadAudioSettings();audioSpeed.value=String(speed);audioStyle.value=speechStyle;audioEnglishRate.value=String(englishRate);
+ audioToggle.hidden=false;audioToggle.addEventListener('click',()=>{if(audioPanel.hidden){audioOpen();updateAudioUI();}else{if(audioState==='playing')pauseAudio();audioHide();}});
+ audioStart.addEventListener('click',()=>startAudio(visibleAudioNotes(),'连续朗读'));
+ audioResume.addEventListener('click',resumeBookmark);
+ audioPause.addEventListener('click',()=>audioState==='playing'?pauseAudio():continueAudio());
+ audioPrev.addEventListener('click',()=>moveAudio(-1));
+ audioNext.addEventListener('click',()=>moveAudio(1));
+ audioStop.addEventListener('click',stopAudio);
+ audioClose.addEventListener('click',()=>{if(audioState==='playing')pauseAudio();audioHide();});
+ audioSpeed.addEventListener('change',()=>{
+  const v=Number(audioSpeed.value);if(![0.75,0.9,1,1.15,1.3,1.5].includes(v))return;
+  speed=v;writeAudioSettings();
+  if(audioState==='playing'){stopSynth();speakCurrent();}
+ });
+ function resetForStyle(){
+  if(bookmark){bookmark.chunk=0;bookmark.style=speechStyle;bookmark.revision=SCRIPT_REV;}
+  if(audioQueue.length&&audioQueue[audioIndex]){const playing=audioState==='playing';stopSynth();audioChunk=0;audioParts=speechParts(audioQueue[audioIndex]);saveAudioBookmark();if(playing)speakCurrent();else updateAudioUI();}
+  writeAudioSettings();
+ }
+ audioStyle.addEventListener('change',()=>{speechStyle=['preview','inline','flow','term'].includes(audioStyle.value)?audioStyle.value:'preview';updateVoiceStatus();resetForStyle();});
+ audioVoice.addEventListener('change',()=>{selectedVoice=audioVoice.value;updateVoiceStatus();resetForStyle();});
+ audioEnglishVoice.addEventListener('change',()=>{selectedEnglishVoice=audioEnglishVoice.value;updateVoiceStatus();resetForStyle();});
+ audioEnglishRate.addEventListener('change',()=>{
+  const rate=Number(audioEnglishRate.value);if(![0.75,0.85,1,1.15].includes(rate))return;
+  englishRate=rate;writeAudioSettings();
+  if(audioState==='playing'){stopSynth();speakCurrent();}
+ });
+ if(audioSupported){readVoices();try{synth.addEventListener('voiceschanged',readVoices);}catch(e){synth.onvoiceschanged=readVoices;}}
+ else audioVoiceStatus.textContent='本设备没有可用的网页语音接口。';
+ // Persist before navigating away; paused/closed state resumes only on explicit click.
+ window.addEventListener?.('pagehide',()=>{if(audioState==='playing')pauseAudio();else if(audioState==='paused'||audioState==='error')saveAudioBookmark();stopSynth();});
+ updateAudioUI();
+}
+
+function registerCard(child,section,group,isCustom=false){
+  const originalHeading=child.querySelector('strong');
+  const title=originalHeading?.textContent||child.textContent.slice(0,100);
+  const rawBody=originalHeading?[...child.children].find(e=>e.tagName==='DIV'):null;
+  const bodyEl=rawBody||make('div','note-body',child.textContent);
+  if(!rawBody){child.replaceChildren(...(originalHeading?[originalHeading,bodyEl]:[bodyEl]));}
+  bodyEl.className='note-body';
+  const note={id:child.dataset.noteId,el:child,section,group,title,heading:originalHeading,index:notes.length,bodyEl,custom:isCustom,
+   originalBody:bodyEl.textContent,baseSearch:section.querySelector('h2').textContent+' '+group+' '+(originalHeading?.textContent||'')};
+  const supplement=make('div','supplement'), supplementLabel=make('div','supplement-label','我的补充');
+  const extra=make('div','supplement-text','');supplement.append(supplementLabel,extra);supplement.hidden=true;child.append(supplement);
+  note.supplement=supplement;note.extraEl=extra;
+  const editTools=make('div','note-editor-tools'), editedLabel=make('span','note-edited-label','');
+  const editButton=make('button','note-edit-button','编辑 / 补充');editButton.type='button';
+  editButton.setAttribute('aria-label','编辑或补充 '+title);editButton.setAttribute('aria-expanded','false');
+  editButton.addEventListener('click',()=>openEditor(note));
+  const audioButton=make('button','audio-card-button','▶ 朗读');audioButton.type='button';
+  audioButton.addEventListener('click',()=>playNote(note));note.audioButton=audioButton;configureAudioCard(note,audioButton);
+  editTools.append(editedLabel,audioButton,editButton);child.append(editTools);
+  const editStatus=make('div','note-edit-status','');editStatus.setAttribute('role','status');editStatus.hidden=true;child.append(editStatus);
+  note.editButton=editButton;note.editedLabel=editedLabel;note.editStatus=editStatus;
+  const placeholder=document.createComment('note '+note.id);
+  section.insertBefore(placeholder,child);note.placeholder=placeholder;
+  const context=make('div','note-context',section.querySelector('h2').textContent+(group?' · '+group:''));
+  context.hidden=true;child.prepend(context);note.context=context;
+  const panel=make('div','rating-panel');
+  const label=make('div','rating-label'), state=make('strong','','');
+  label.append(state);
+  const reset=make('button','reset-rating','清除评级');reset.type='button';reset.setAttribute('aria-label','清除 '+title+' 的熟练度评级');
+  reset.addEventListener('click',()=>setRating(note,0));label.append(reset);
+  const opts=make('div','rating-options');opts.setAttribute('role','group');opts.setAttribute('aria-label',title+' 熟练度评级');
+  note.buttons=[];
+  for(let i=1;i<=5;i++){
+   const b=make('button','rating-button');b.type='button';b.dataset.level=String(i);
+   b.append(make('span','',String(i)),document.createTextNode(labels[i]));
+   b.setAttribute('aria-label',i+'级 '+labels[i]);b.setAttribute('aria-pressed','false');
+   b.addEventListener('click',()=>setRating(note,i));opts.append(b);note.buttons.push(b);
+  }
+  panel.append(label,opts);child.append(panel);
+  note.state=state;note.reset=reset;note.ratingOptions=opts;notes.push(note);noteMap.set(child,note);
+  if(isCustom){
+   const tag=make('div','custom-note-label','我的知识点');child.insertBefore(tag,originalHeading);customCards.set(note.id,note);
+  }
+  return note;
+}
+for(const section of sections){
+ let group='';
+ for(const child of [...section.children]){
+  if(child.tagName==='H3'){group=child.textContent;continue;}
+  if(child.tagName==='ARTICLE')registerCard(child,section,group);
+ }
+}
+function addCustomCard(id,item){
+ const section=sectionMap.get(item.chapter);
+ if(!customGroups.has(section.id)){
+  const h=make('h3','','我的知识点');section.append(h);customGroups.set(section.id,h);
+ }
+ const article=make('article','');article.dataset.noteId=id;
+ article.append(make('strong','',item.title),make('div','',item.body));section.append(article);
+ return registerCard(article,section,'我的知识点',true);
+}
+for(const [id,item] of Object.entries(customNotes))addCustomCard(id,item);
+const current=n=>ratings[n.id]||0;
+function updateContent(n){
+ const e=edits[n.id]||{};
+ const body=owns(e,'body')?e.body:n.originalBody;
+ const extra=e.extra||'';
+ n.bodyEl.textContent=body;
+ n.extraEl.textContent=extra;n.supplement.hidden=!extra;
+ if(n.custom){
+  n.title=customNotes[n.id].title;n.heading.textContent=n.title;
+  n.baseSearch=n.section.querySelector('h2').textContent+' '+n.group+' '+n.title;
+  n.editButton.setAttribute('aria-label','编辑或补充 '+n.title);
+  n.reset.setAttribute('aria-label','清除 '+n.title+' 的熟练度评级');
+  n.ratingOptions.setAttribute('aria-label',n.title+' 熟练度评级');
+ }
+ configureAudioCard(n,n.audioButton);
+ n.editedLabel.textContent=hasEdit(n)?'已编辑 / 补充':'';
+ n.search=norm(n.baseSearch+' '+body+' '+extra);
+}
+function openEditor(n){
+ if(n.editor&&!n.editor.hidden){
+  n.editor.hidden=true;n.editButton.setAttribute('aria-expanded','false');n.editButton.textContent='编辑 / 补充';return;
+ }
+ if(!n.editor){
+  const editor=make('div','note-editor');
+  let titleInput=null;
+  if(n.custom){
+   const titleLabel=make('label','','知识点名称');titleLabel.htmlFor='title-'+n.id;
+   titleInput=make('input','custom-title-input');titleInput.type='text';titleInput.id=titleLabel.htmlFor;titleInput.maxLength=MAX_TITLE;
+   editor.append(titleLabel,titleInput);n.editorTitle=titleInput;
+  }
+  const bodyLabel=make('label','','原笔记内容（可修改）');bodyLabel.htmlFor='body-'+n.id;
+  const body=make('textarea','body-input');body.id=bodyLabel.htmlFor;body.maxLength=MAX_TEXT;body.rows=4;
+  const extraLabel=make('label','','补充细节（可添加例子、易错点等）');extraLabel.htmlFor='extra-'+n.id;
+  const extra=make('textarea','supplement-input');extra.id=extraLabel.htmlFor;extra.maxLength=MAX_TEXT;extra.rows=4;
+  extra.placeholder='在这里记录你想补充的内容…';
+  const actions=make('div','note-edit-actions');
+  const saveBtn=make('button','save-edit','保存修改'), cancel=make('button','','取消'), restore=make('button','','恢复原文');
+  [saveBtn,cancel,restore].forEach(b=>b.type='button');
+  saveBtn.addEventListener('click',()=>commitEdit(n,body.value,extra.value,titleInput?.value));
+  cancel.addEventListener('click',()=>closeEditor(n,true));
+  restore.addEventListener('click',()=>{body.value=n.originalBody;body.focus();});
+  actions.append(saveBtn,cancel,restore);
+  if(n.custom){
+   const del=make('button','delete-custom','删除知识点');del.type='button';
+   del.addEventListener('click',()=>{if(window.confirm('确定删除“'+n.title+'”？该知识点的评级和补充也会删除。'))removeCustom(n);});
+   actions.append(del);
+  }
+  editor.append(bodyLabel,body,extraLabel,extra,actions);
+  n.el.insertBefore(editor,n.editStatus);n.editor=editor;n.editorBody=body;n.editorExtra=extra;
+ }
+ const e=edits[n.id]||{};
+ // Reopening a collapsed editor preserves its draft; Cancel explicitly discards it.
+ if(!n.draft){n.editorBody.value=owns(e,'body')?e.body:n.originalBody;n.editorExtra.value=e.extra||'';if(n.editorTitle)n.editorTitle.value=n.title;}
+ n.draft=true;n.editor.hidden=false;n.editButton.setAttribute('aria-expanded','true');n.editButton.textContent='收起编辑';
+ n.editStatus.hidden=true;n.editorExtra.focus();
+}
+function closeEditor(n,returnFocus=false){
+ if(n.editor)n.editor.hidden=true;
+ n.draft=false;n.editButton.setAttribute('aria-expanded','false');n.editButton.textContent='编辑 / 补充';
+ if(returnFocus)n.editButton.focus();scheduleCloud(50);
+}
+function commitEdit(n,body,extra,title){
+ if(n.custom&&(!title?.trim()||title.length>MAX_TITLE||!body.trim())){
+  n.editStatus.hidden=false;n.editStatus.textContent='请填写知识点名称及正文。';return;
+ }
+ if(body.length>MAX_TEXT||extra.length>MAX_TEXT){n.editStatus.hidden=false;n.editStatus.textContent='内容过长，请缩短后再保存。';return;}
+ const value={};
+ if(n.custom)customNotes[n.id].title=title.trim();
+ if(body!==n.originalBody)value.body=body;
+ if(extra.trim())value.extra=extra.trim();
+ if(owns(value,'body')||value.extra)edits[n.id]=value;else delete edits[n.id];
+ closeEditor(n);updateContent(n);
+ const ok=save();n.editStatus.hidden=false;
+ n.editStatus.textContent=ok?'修改已保存本机，等待云端同步。':'修改暂时保留在本页，请立即导出备份以免丢失。';
+ render();
+}
+function updateCard(n){
+ updateContent(n);
+ const value=current(n);
+ n.state.textContent='熟练度：'+(value?value+' · ':'')+labels[value];
+ n.reset.hidden=!value;
+ n.buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(value===i+1)));
+}
+const hint=make('p','sort-hint','排序：1–3级 → 未评级 → 4–5级。相同评级按原笔记顺序排列。');
+masteryResults.append(hint);
+const buckets=new Map();
+for(const r of ranks){
+ const section=make('div','mastery-group');const h2=make('h2','',r? r+' · '+labels[r]:labels[r]);
+ const total=make('span','group-count','');h2.append(total);section.append(h2);
+ const body=make('div','');section.append(body);masteryResults.append(section);
+ buckets.set(r,{section,body,total});
+}
+function matching(n,tokens){
+ if(jump.value&&n.section.id!==jump.value)return false;
+ const v=current(n),f=levelFilter.value;
+ if(f==='review'&&!(v>=1&&v<=3))return false;
+ if(f==='edited'&&!hasEdit(n))return false;
+ if(f==='custom'&&!n.custom)return false;
+ if(!['all','review','edited','custom'].includes(f)&&v!==Number(f))return false;
+ return tokens.every(t=>n.search.includes(t));
+}
+let lastMode='';
+function render(){
+ const tokens=norm(q.value).split(/\s+/).filter(Boolean);
+ const sorted=order.value==='mastery', mode=sorted?'mastery':'chapter';
+ const matchingNotes=notes.filter(n=>matching(n,tokens)), matchSet=new Set(matchingNotes);
+ count.textContent=(tokens.length?'搜索：':'显示 ')+matchingNotes.length+' / '+notes.length+' 条';
+ // Preserving actual article nodes keeps rating listeners and original note text consistent.
+ if(sorted){
+  const byLevel=new Map(ranks.map(r=>[r,[]]));
+  notes.forEach(n=>byLevel.get(current(n)).push(n));
+  for(const r of ranks){
+   const b=buckets.get(r);let shown=0;
+   for(const n of byLevel.get(r)){
+    n.context.hidden=false;n.el.hidden=!matchSet.has(n);if(!n.el.hidden)shown++;
+    b.body.append(n.el);
+   }
+   b.section.hidden=shown===0;b.total.textContent=shown+' 条';
+  }
+  sections.forEach(s=>s.hidden=true);masteryResults.hidden=matchingNotes.length===0;
+ }else{
+  masteryResults.hidden=true;
+  if(lastMode!=='chapter'){
+   for(const n of notes){n.section.insertBefore(n.el,n.placeholder.nextSibling);n.context.hidden=true;}
+  }
+  for(const s of sections){
+   let found=0,group=null;
+   for(const el of s.children){
+    if(el.tagName==='H3'){group=el;el.hidden=true;continue;}
+    if(el.tagName!=='ARTICLE')continue;
+    const n=noteMap.get(el);el.hidden=!matchSet.has(n);
+    if(!el.hidden){found++;if(group)group.hidden=false;}
+   }
+   s.hidden=!found;
+  }
+ }
+ lastMode=mode;
+ empty.hidden=matchingNotes.length!==0;
+ $('emptyTerm').textContent=tokens.length?'没有与“'+q.value.trim()+'”匹配的知识点。':'当前章节与熟练度条件下没有知识点。';
+ directory.hidden=!!tokens.length;
+ const tally=Array(6).fill(0);notes.forEach(n=>tally[current(n)]++);
+ $('progressTitle').textContent='学习进度：已评级 '+(notes.length-tally[0])+' / '+notes.length+' · 待复习 '+(tally[1]+tally[2]+tally[3]);
+ $('editCount').textContent='已编辑或补充 '+notes.filter(hasEdit).length+' 条';
+ $('customCount').textContent='我的知识点 '+customCards.size+' 条';
+ $('noteTotal').textContent='SY0-701 · 云端版 · '+sections.length+' 章 · '+notes.length+' 条知识点';
+ const breakdown=$('rateBreakdown');breakdown.replaceChildren(...[0,1,2,3,4,5].map(i=>make('span','',labels[i]+' '+tally[i])));
+ updateAudioUI();
+}
+
+function setRating(n,v){
+ if(current(n)===v)return;
+ // Keep the next visible card approximately in place as a rated card moves.
+ const visible=[...document.querySelectorAll('article[data-note-id]')].filter(e=>!e.hidden&&e.getClientRects().length>0);
+ const next=visible[visible.indexOf(n.el)+1];
+ const oldTop=next?.getBoundingClientRect().top;
+ if(v)ratings[n.id]=v;else delete ratings[n.id];
+ updateCard(n);save();render();
+ if(order.value==='mastery'&&next&&next.getClientRects().length&&Number.isFinite(oldTop)){
+  const delta=next.getBoundingClientRect().top-oldTop;
+  if(Math.abs(delta)>2)window.scrollBy({top:delta,behavior:'instant'});
+ }
+}
+function feedback(message){
+ const el=$('addFeedback');el.textContent=message;el.hidden=false;
+}
+function removeCustom(n){
+ if(!n.custom||!customCards.has(n.id))return;
+ delete customNotes[n.id];delete ratings[n.id];delete edits[n.id];
+ n.el.remove();n.placeholder.remove();noteMap.delete(n.el);customCards.delete(n.id);notes.splice(notes.indexOf(n),1);
+ if(![...customCards.values()].some(x=>x.section===n.section)){
+  customGroups.get(n.section.id)?.remove();customGroups.delete(n.section.id);
+ }
+ const ok=save();render();feedback(ok?'已删除知识点。':'已从本页删除；浏览器无法自动保存，请导出备份。');
+}
+function createId(chapter){
+ let id;
+ do{
+  let hex;
+  try{if(typeof crypto!=='undefined'&&crypto.getRandomValues)hex=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');}catch(e){}
+  if(!hex)hex=Array.from({length:16},()=>Math.floor(Math.random()*16).toString(16)).join('');
+  id=chapter+'-'+hex;
+ }while(builtinIds.has(id)||owns(customNotes,id)||owns(ratings,id)||owns(edits,id));
+ return id;
+}
+const addPanel=$('addPanel'), newChapter=$('newChapter'), newTitle=$('newTitle'), newBody=$('newBody'), newError=$('newError');
+for(const section of sections){
+ const opt=make('option','',section.querySelector('h2').textContent);opt.value=section.id;newChapter.append(opt);
+}
+newChapter.value=sections[0].id;
+function closeNew(clear=true){
+ addPanel.hidden=true;$('addNote').setAttribute('aria-expanded','false');newError.hidden=true;
+ if(clear){newTitle.value='';newBody.value='';}scheduleCloud(50);
+}
+$('addNote').hidden=false;
+$('addNote').addEventListener('click',()=>{
+ if(!addPanel.hidden){closeNew(false);return;}
+ if(jump.value)newChapter.value=jump.value;
+ addPanel.hidden=false;$('addNote').setAttribute('aria-expanded','true');$('addFeedback').hidden=true;
+ newTitle.focus();
+});
+$('cancelNew').addEventListener('click',()=>{closeNew();$('addNote').focus();});
+$('saveNewNote').addEventListener('click',()=>{
+ newError.hidden=true;
+ const title=newTitle.value.trim(),body=newBody.value.trim(),chapter=newChapter.value;
+ if(!title||!body||title.length>MAX_TITLE||body.length>MAX_TEXT||!sectionMap.has(chapter)||customCards.size>=MAX_CUSTOM){
+  newError.textContent='请填写有效的名称、正文及章节（最多 '+MAX_CUSTOM+' 条自建知识点）。';newError.hidden=false;return;
+ }
+ try{
+  const id=createId(chapter),item={chapter,title,body};customNotes[id]=item;
+  const n=addCustomCard(id,item);updateCard(n);
+  const ok=save();
+  q.value='';jump.value=chapter;levelFilter.value='custom';render();
+  closeNew();
+  const message=ok?'已新增：'+title+'。':'已新增到本页，但当前预览无法长期保存，请立即导出备份。';
+  feedback(message);
+  n.editStatus.hidden=false;n.editStatus.textContent=ok?'新知识点已保存本机，等待云端同步。':'新知识点已添加到本页；请导出备份。';
+  // Scroll is optional; it should never prevent a note from being created.
+  try{n.el.scrollIntoView({block:'start'});}catch(e){}
+ }catch(e){
+  newError.textContent='添加时发生错误。你的输入仍保留，请重试或复制内容备份。';newError.hidden=false;
+ }
+});
+function resetView(){q.value='';jump.value='';levelFilter.value='all';render();}
+q.addEventListener('input',render);q.addEventListener('search',render);
+order.addEventListener('change',()=>{render();$('resultsStart').scrollIntoView({block:'start'});});
+levelFilter.addEventListener('change',()=>{render();$('resultsStart').scrollIntoView({block:'start'});});
+jump.addEventListener('change',()=>{render();$('resultsStart').scrollIntoView({block:'start'});});
+$('clearSearch').addEventListener('click',()=>{resetView();q.focus();});
+directory.addEventListener('click',ev=>{
+ const link=ev.target.closest('a[href^="#s"]');if(!link)return;
+ ev.preventDefault();q.value='';jump.value=link.getAttribute('href').slice(1);
+ directory.open=false;render();$('resultsStart').scrollIntoView({block:'start'});
+});
+$('exportRatings').addEventListener('click',()=>{
+ const payload={format:'SecurityPlusMastery',version:3,exportedAt:new Date().toISOString(),ratings,edits,customNotes};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=make('a','');a.href=url;a.download='SecurityPlus_Study_Backup.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ status('已发起学习备份下载（包含自建知识点、评级和修改内容）。');
+});
+$('importRatings').addEventListener('click',()=>$('ratingFile').click());
+$('ratingFile').addEventListener('change',async ev=>{
+ const input=ev.target,file=input.files?.[0],importOwner=ownerId;if(!file||!importOwner)return;
+ try{
+  if(file.size>40*1024*1024)throw Error('too large');
+  const parsed=JSON.parse(await file.text());if(importOwner!==ownerId||!cloudReady||signingOut)return;
+  if(!parsed||parsed.format!=='SecurityPlusMastery'||![1,2,3].includes(parsed.version)||!parsed.ratings||typeof parsed.ratings!=='object'||Array.isArray(parsed.ratings))throw Error('invalid');
+  const incoming=clean(parsed.ratings);
+  if(Object.keys(incoming).length!==Object.keys(parsed.ratings).length)throw Error('invalid rating');
+  const incomingEdits=parsed.version>=2?cleanEdits(parsed.edits,true):Object.create(null);
+  const incomingCustom=parsed.version===3?cleanCustom(parsed.customNotes,true):Object.create(null);
+  const mergedCustom=Object.assign(Object.create(null),customNotes,incomingCustom);
+  if(Object.keys(mergedCustom).length>MAX_CUSTOM)throw Error('too many custom notes');
+  // Validate all parts before changing anything. Older v1 and v2 backups remain supported.
+  customNotes=mergedCustom;
+  for(const [id,item] of Object.entries(incomingCustom)){
+   const existing=customCards.get(id);
+   if(existing){existing.originalBody=item.body;closeEditor(existing);}
+   else addCustomCard(id,item);
+  }
+  ratings=Object.assign(Object.create(null),ratings,incoming);
+  edits=Object.assign(Object.create(null),edits,incomingEdits);
+  notes.forEach(n=>{if(owns(incomingEdits,n.id))closeEditor(n);updateCard(n);});save();render();
+  const matches=notes.filter(n=>owns(incoming,n.id)).length;
+  const modified=notes.filter(n=>owns(incomingEdits,n.id)).length;
+  status('已合并 '+Object.keys(incomingCustom).length+' 条自建知识点、'+matches+' 条评级和 '+modified+' 条编辑记录。'+(storageAvailable?'':' 当前浏览器无法自动保存，请再次导出。'));
+ }catch(e){status('导入失败：请选择有效的 SecurityPlus 备份 JSON 文件。原有数据未改变。');}
+ finally{input.value='';}
+});
+notes.forEach(updateCard);status();render();initAudio();initCloud();
+})();
+
+</script></body></html>
