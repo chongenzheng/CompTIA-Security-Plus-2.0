@@ -88,6 +88,17 @@ body.audio-open main{padding-bottom:min(525px,65vh)}
 body.audio-open .top{visibility:hidden}
 @media(max-width:420px){.audio-toggle{font-size:12px;padding:8px 6px}.audio-card-button{min-height:40px}.summary-actions{gap:4px}#studyAudio{padding:10px 10px max(10px,env(safe-area-inset-bottom))}.audio-actions button,.audio-transport button{font-size:12px;padding:7px 5px}body.audio-open main{padding-bottom:65vh}}
 [hidden]{display:none!important}.login-panel{max-width:420px;margin:8vh auto;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text)}.login-panel h1{margin:0 0 8px}.login-panel form{display:grid;gap:9px;margin:22px 0 12px}.login-panel input{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:8px;font-size:16px}.login-panel button{margin-top:10px;background:#1759a5;color:white;padding:12px;border:0;border-radius:9px;font-size:16px;font-weight:600;cursor:pointer}.login-panel button:disabled{opacity:.5}.login-panel #loginMessage{color:var(--muted);font-size:14px;overflow-wrap:anywhere}.account-bar,.cloud-sync{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;margin:5px 0 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px}.account-bar span,.cloud-sync span{flex:1;overflow-wrap:anywhere}.cloud-sync [data-state="ok"]{color:#25834e}.cloud-sync [data-state="error"]{color:#dc6c39}.account-bar button,.cloud-sync button{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font-size:13px}
+
+/* Inline bold stays inline; note title styling must not affect body emphasis. */
+.note-body .note-inline-bold,.supplement-text .note-inline-bold,.format-preview-text .note-inline-bold{display:inline;color:inherit;font-size:inherit;margin:0;font-weight:750}
+.format-tools{margin:5px 0 11px}.format-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.format-bold{font:inherit;font-size:13px;font-weight:750;min-height:38px;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 11px;background:var(--card);color:var(--accent);touch-action:manipulation}
+.format-bold:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.format-hint,.format-message,.format-preview-label{font-size:12px;color:var(--muted)}
+.format-message:not(:empty){display:block;color:var(--accent);padding-top:4px}
+.format-preview{margin:6px 0 0;padding:8px 10px;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.format-preview-label{margin-bottom:3px}.format-preview-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+@media(max-width:420px){.format-bold{min-height:44px}}
 </style></head><body><div id="loginPanel" class="login-panel"><h1>Security+ 复习笔记</h1><p class="sub">跨设备同步 · 个人学习账号</p>
 <form id="loginForm"><label for="loginEmail">邮箱</label><input id="loginEmail" type="email" autocomplete="username" required>
 <label for="loginPassword">密码</label><input id="loginPassword" type="password" autocomplete="current-password" required>
@@ -876,12 +887,73 @@ function addCustomCard(id,item){
 }
 for(const [id,item] of Object.entries(customNotes))addCustomCard(id,item);
 const current=n=>ratings[n.id]||0;
+
+// Small, safe bold-only formatter. Marker strings remain ordinary text in
+// the existing synced body/extra fields. Never interpret user text as HTML.
+function formatBoldText(container,value){
+ const text=String(value??'');
+ const nodes=[];let index=0;
+ for(const m of text.matchAll(/\*\*([^\r\n]+?)\*\*/g)){
+  if(m.index>index)nodes.push(document.createTextNode(text.slice(index,m.index)));
+  const bold=make('strong','note-inline-bold',m[1]);nodes.push(bold);
+  index=m.index+m[0].length;
+ }
+ if(index<text.length)nodes.push(document.createTextNode(text.slice(index)));
+ container.replaceChildren(...nodes);
+}
+function boldSelection(input){
+ const start=input.selectionStart,end=input.selectionEnd,text=input.value;
+ if(!Number.isInteger(start)||!Number.isInteger(end)||start===end)return '请先选中需要加粗的文字。';
+ // Selecting either the existing markers or the text between them removes bold.
+ const selected=text.slice(start,end);
+ let editStart=start,editEnd=end,replacement,selectStart,selectEnd;
+ if(/^\*\*[^\r\n]+?\*\*$/.test(selected)&&!selected.slice(2,-2).includes('**')){
+  replacement=selected.slice(2,-2);selectStart=start;selectEnd=start+replacement.length;
+ }else if(text.slice(Math.max(0,start-2),start)==='**'&&text.slice(end,end+2)==='**'&&!selected.includes('**')){
+  editStart=start-2;editEnd=end+2;replacement=selected;selectStart=editStart;selectEnd=editStart+replacement.length;
+ }else{
+  // Prevent nested markers: formatting already-bold text must not corrupt it.
+  const overlaps=[...text.matchAll(/\*\*([^\r\n]+?)\*\*/g)].filter(m=>m.index<end&&m.index+m[0].length>start);
+  if(overlaps.length)return '已有加粗格式。请完整选中加粗文字（不含星号）以取消，或选中未加粗的文字。';
+  if(selected.includes('**'))return '选中文字含有格式符号，请分段加粗。';
+  if(!selected.trim())return '请选中非空白文字。';
+  replacement=selected.split(/(\r\n|\r|\n)/).map(line=>line.trim()?'**'+line+'**':line).join('');
+  selectStart=start+2;selectEnd=start+replacement.length-2;
+ }
+ if(text.length-(editEnd-editStart)+replacement.length>MAX_TEXT)return '内容达到长度上限，请先缩短笔记。';
+ input.setRangeText(replacement,editStart,editEnd,'end');
+ input.focus({preventScroll:true});input.setSelectionRange(selectStart,selectEnd);
+ return '';
+}
+function makeBoldTools(input){
+ const area=make('div','format-tools'),button=make('button','format-bold','B  加粗 / 取消');
+ button.type='button';button.setAttribute('aria-label','加粗或取消所选文字');
+ const hint=make('span','format-hint','选中文字后点击加粗');
+ const row=make('div','format-row');row.append(button,hint);
+ const preview=make('div','format-preview'),label=make('div','format-preview-label','格式预览'),body=make('div','format-preview-text');
+ preview.append(label,body);preview.hidden=true;
+ const msg=make('span','format-message');msg.setAttribute('role','status');
+ area.append(row,msg,preview);
+ function refresh(){
+  const hasBold=/\*\*[^\r\n]+?\*\*/.test(input.value);
+  preview.hidden=!hasBold;
+  if(hasBold)formatBoldText(body,input.value);else body.replaceChildren();
+ }
+ function toggle(){msg.textContent=boldSelection(input);refresh();}
+ // Preserve the textarea selection when the mouse or touch taps the toolbar.
+ button.addEventListener('pointerdown',ev=>ev.preventDefault());
+ button.addEventListener('click',toggle);
+ input.addEventListener('input',()=>{msg.textContent='';refresh();});
+ input.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='b'){ev.preventDefault();toggle();}});
+ return {area,refresh:()=>{msg.textContent='';refresh();}};
+}
+
 function updateContent(n){
  const e=edits[n.id]||{};
  const body=owns(e,'body')?e.body:n.originalBody;
  const extra=e.extra||'';
- n.bodyEl.textContent=body;
- n.extraEl.textContent=extra;n.supplement.hidden=!extra;
+ formatBoldText(n.bodyEl,body);
+ formatBoldText(n.extraEl,extra);n.supplement.hidden=!extra;
  if(n.custom){
   n.title=customNotes[n.id].title;n.heading.textContent=n.title;
   n.baseSearch=n.section.querySelector('h2').textContent+' '+n.group+' '+n.title;
@@ -891,7 +963,7 @@ function updateContent(n){
  }
  configureAudioCard(n,n.audioButton);
  n.editedLabel.textContent=hasEdit(n)?'已编辑 / 补充':'';
- n.search=norm(n.baseSearch+' '+body+' '+extra);
+ n.search=norm(n.baseSearch+' '+n.bodyEl.textContent+' '+n.extraEl.textContent);
 }
 function openEditor(n){
  if(n.editor&&!n.editor.hidden){
@@ -910,24 +982,27 @@ function openEditor(n){
   const extraLabel=make('label','','补充细节（可添加例子、易错点等）');extraLabel.htmlFor='extra-'+n.id;
   const extra=make('textarea','supplement-input');extra.id=extraLabel.htmlFor;extra.maxLength=MAX_TEXT;extra.rows=4;
   extra.placeholder='在这里记录你想补充的内容…';
+  const bodyFormat=makeBoldTools(body),extraFormat=makeBoldTools(extra);
+  n.refreshFormats=()=>{bodyFormat.refresh();extraFormat.refresh();};
   const actions=make('div','note-edit-actions');
   const saveBtn=make('button','save-edit','保存修改'), cancel=make('button','','取消'), restore=make('button','','恢复原文');
   [saveBtn,cancel,restore].forEach(b=>b.type='button');
   saveBtn.addEventListener('click',()=>commitEdit(n,body.value,extra.value,titleInput?.value));
   cancel.addEventListener('click',()=>closeEditor(n,true));
-  restore.addEventListener('click',()=>{body.value=n.originalBody;body.focus();});
+  restore.addEventListener('click',()=>{body.value=n.originalBody;bodyFormat.refresh();body.focus();});
   actions.append(saveBtn,cancel,restore);
   if(n.custom){
    const del=make('button','delete-custom','删除知识点');del.type='button';
    del.addEventListener('click',()=>{if(window.confirm('确定删除“'+n.title+'”？该知识点的评级和补充也会删除。'))removeCustom(n);});
    actions.append(del);
   }
-  editor.append(bodyLabel,body,extraLabel,extra,actions);
+  editor.append(bodyLabel,body,bodyFormat.area,extraLabel,extra,extraFormat.area,actions);
   n.el.insertBefore(editor,n.editStatus);n.editor=editor;n.editorBody=body;n.editorExtra=extra;
  }
  const e=edits[n.id]||{};
  // Reopening a collapsed editor preserves its draft; Cancel explicitly discards it.
  if(!n.draft){n.editorBody.value=owns(e,'body')?e.body:n.originalBody;n.editorExtra.value=e.extra||'';if(n.editorTitle)n.editorTitle.value=n.title;}
+ n.refreshFormats();
  n.draft=true;n.editor.hidden=false;n.editButton.setAttribute('aria-expanded','true');n.editButton.textContent='收起编辑';
  n.editStatus.hidden=true;n.editorExtra.focus();
 }
@@ -1060,19 +1135,20 @@ function createId(chapter){
  return id;
 }
 const addPanel=$('addPanel'), newChapter=$('newChapter'), newTitle=$('newTitle'), newBody=$('newBody'), newError=$('newError');
+const newFormat=makeBoldTools(newBody);newBody.parentNode.insertBefore(newFormat.area,newBody.nextSibling);
 for(const section of sections){
  const opt=make('option','',section.querySelector('h2').textContent);opt.value=section.id;newChapter.append(opt);
 }
 newChapter.value=sections[0].id;
 function closeNew(clear=true){
  addPanel.hidden=true;$('addNote').setAttribute('aria-expanded','false');newError.hidden=true;
- if(clear){newTitle.value='';newBody.value='';}scheduleCloud(50);
+ if(clear){newTitle.value='';newBody.value='';newFormat.refresh();}scheduleCloud(50);
 }
 $('addNote').hidden=false;
 $('addNote').addEventListener('click',()=>{
  if(!addPanel.hidden){closeNew(false);return;}
  if(jump.value)newChapter.value=jump.value;
- addPanel.hidden=false;$('addNote').setAttribute('aria-expanded','true');$('addFeedback').hidden=true;
+ addPanel.hidden=false;$('addNote').setAttribute('aria-expanded','true');$('addFeedback').hidden=true;newFormat.refresh();
  newTitle.focus();
 });
 $('cancelNew').addEventListener('click',()=>{closeNew();$('addNote').focus();});
