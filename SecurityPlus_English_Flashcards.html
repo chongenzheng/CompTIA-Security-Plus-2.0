@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security+ 英文翻卡</title><style> :root{color-scheme:light dark;--bg:#f4f6fa;--card:#fff;--text:#182338;--muted:#52647b;--line:#dce3ed;--accent:#1759a5} @media(prefers-color-scheme:dark){:root{--bg:#10151e;--card:#1c2533;--text:#e6edf8;--muted:#a9b8cb;--line:#354153;--accent:#8bbcff}} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} main{max-width:730px;margin:auto;padding:22px 14px 60px} h1{font-size:25px;margin:0 0 10px} input,select{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px} details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px} summary{cursor:pointer;font-weight:600}.save-actions{display:flex;flex-wrap:wrap;gap:8px}.save-actions button{font:inherit;font-size:13px;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer}[hidden]{display:none!important}/* Vocabulary review module, isolated from the existing note and cloud controls. */
+.voc-nav{display:flex;gap:7px;margin:14px 0 10px}
+.voc-nav button,.voc-btn,.voc-flip{font:inherit;cursor:pointer;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;touch-action:manipulation}
+.voc-nav button{flex:1;font-weight:700}.voc-nav button[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.voc-panel{margin:12px 0 24px}.voc-panel h2{margin:8px 0 4px;font-size:22px}.voc-panel p{margin:6px 0}.voc-intro,.voc-caption{font-size:13px;color:var(--muted)}
+.voc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0 8px}
+.voc-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 5px;text-align:center;font-size:12px;color:var(--muted)}
+.voc-stat b{display:block;font-size:23px;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.25}
+.voc-bar{height:7px;display:flex;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 16px}
+.voc-bar span{height:100%;transition:width .15s}.voc-bar-known{background:#218557}.voc-bar-review{background:#dc9c3d}
+.voc-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.voc-filters label{font-size:12px;color:var(--muted)}.voc-filters select{display:block;width:100%;padding:8px;font-size:14px}
+.voc-topline,.voc-bottomline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0;font-size:13px;color:var(--muted)}
+.voc-btn{font-size:14px;color:var(--accent);font-weight:650}.voc-btn:disabled{opacity:.42;cursor:not-allowed}.voc-btn:focus-visible,.voc-flip:focus-visible,.voc-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.voc-flip{width:100%;min-height:285px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px 18px;position:relative;box-shadow:0 6px 20px #0000000a;border:1px solid var(--line);transition:background .15s;overflow-wrap:anywhere}
+.voc-flip[data-side=back]{background:color-mix(in srgb,var(--accent) 5%,var(--card));border-color:var(--accent)}.voc-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;width:100%}
+.voc-term{font-size:clamp(22px,5.4vw,32px);font-weight:800;line-height:1.25;color:var(--accent)}.voc-back-term{font-size:14px;color:var(--muted);font-weight:650}.voc-meaning{font-size:23px;font-weight:750;line-height:1.4}
+.voc-example{font-size:15px;line-height:1.55;max-width:560px;padding:12px;border-radius:9px;background:var(--bg);color:var(--text);text-align:left}.voc-hint{font-size:12px;color:var(--muted)}.voc-badge{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.voc-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.voc-again{color:#9b5310;background:#fff7e6;border-color:#d8b16d}.voc-known{color:#156846;background:#e6f7ee;border-color:#8ac3a6}
+.voc-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.voc-empty{border:1px solid var(--line);background:var(--card);border-radius:12px;text-align:center;padding:24px}.voc-plan{margin-top:18px}.voc-plan li{margin:8px 0;font-size:14px}.voc-plan summary{color:var(--accent)}
+.voc-backup{margin:16px 0}.voc-backup .save-actions{margin-top:10px}.voc-storage{font-size:12px;color:var(--muted)}
+@media(prefers-color-scheme:dark){.voc-again{background:#453522;color:#f9d18e;border-color:#866b40}.voc-known{background:#214134;color:#a9e6c6;border-color:#3c7f61}}
+@media(max-width:420px){.voc-flip{min-height:276px;padding:18px 12px}.voc-meaning{font-size:21px}.voc-example{font-size:14px}.voc-filters select{font-size:13px}.voc-nav button{font-size:14px}}
+
+.voc-custom{margin:14px 0}.voc-custom form{display:grid;gap:10px;margin-top:12px}.voc-custom label{display:grid;gap:4px;font-size:14px;font-weight:600}.voc-custom input,.voc-custom textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;resize:vertical}.voc-custom-actions{display:flex;flex-wrap:wrap;gap:8px}.voc-custom-actions .voc-btn{flex:1}.voc-custom-status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.voc-danger{color:#b23b36}.voc-manage{display:flex;gap:8px;margin-top:8px}.voc-manage button{flex:1}
+@media(prefers-color-scheme:dark){.voc-danger{color:#ffaaa5}}
+</style></head><body><main><div id="vocabPanel" class="voc-panel" aria-label="英文专项词库" hidden>
+<a href="./index.html"
+   style="display:block;padding:10px 0;color:var(--accent);text-decoration:none;font-weight:600;">
+    ← 返回主词库
+</a><h2>Security+ 英文翻卡</h2><p class="voc-intro"><span id="vocTotal">100</span> 个单词与短语 · 英文正面 / 中文释义 + 可选例句</p>
+<div class="voc-stats" aria-live="polite">
+ <div class="voc-stat"><b id="vocCountNew">100</b>未学习</div><div class="voc-stat"><b id="vocCountReview">0</b>需要复习</div><div class="voc-stat"><b id="vocCountKnown">0</b>已记住</div>
+</div><div class="voc-bar" role="img" id="vocBar" aria-label="词汇学习进度"><span id="vocKnownBar" class="voc-bar-known" style="width:0%"></span><span id="vocReviewBar" class="voc-bar-review" style="width:0%"></span></div>
+<details class="voc-custom" id="vocCustomPanel"><summary id="vocCustomHeading">＋ 添加单词</summary>
+<form id="vocCustomForm">
+<label>英文单词或短语<input id="vocCustomWord" required maxlength="200" placeholder="例如：certificate pinning" autocomplete="off"></label>
+<label>中文释义<textarea id="vocCustomMeaning" required maxlength="1000" rows="2" placeholder="例如：证书固定"></textarea></label>
+<label>英文例句（选填）<textarea id="vocCustomExample" maxlength="2000" rows="2" placeholder="例如：Certificate pinning helps verify the expected certificate."></textarea></label>
+<div class="voc-custom-actions"><button class="voc-btn voc-known" id="vocCustomSave" type="submit">添加并复习</button><button id="vocCustomCancel" class="voc-btn" type="button" hidden>取消编辑</button></div>
+<p class="voc-custom-status" id="vocCustomStatus" role="status">新增单词自动标为「需要复习」，仅保存在当前浏览器。</p>
+</form></details>
+<div class="voc-filters"><label>词组范围<select id="vocDeck"><option value="core">核心前 50 张</option><option value="extra">补充后 50 张</option><option value="custom" id="vocCustomOption">自定义单词（0）</option><option value="all" id="vocAllOption">全部 100 张</option></select></label><label>复习范围<select id="vocFilter"><option value="all">全部状态</option><option value="pending">未学 + 需要复习</option><option value="new">未学习</option><option value="review">需要复习</option><option value="known">已记住</option></select></label></div>
+<div class="voc-topline"><span id="vocPosition" aria-live="polite">1 / 50</span><button type="button" class="voc-btn" id="vocShuffle">随机排序</button></div>
+<div id="vocStudy">
+<button type="button" class="voc-flip" id="vocFlip" aria-label="翻卡查看中文和例句" data-side="front">
+ <span class="voc-face" id="vocFront"><span class="voc-term" id="vocTerm"></span><span class="voc-hint">先在心里回忆中文，再点击翻面</span></span>
+ <span class="voc-face" id="vocBack" hidden><span class="voc-back-term" id="vocBackTerm"></span><span class="voc-meaning" id="vocMeaning"></span><span class="voc-example" id="vocExample"></span><span class="voc-hint">点击回到英文正面</span></span>
+</button>
+<div class="voc-bottomline"><span id="vocCategory"></span><span class="voc-badge" id="vocCurrentStatus"></span></div>
+<div class="voc-actions"><button class="voc-btn voc-again" id="vocAgain" type="button">还不熟 · 再练</button><button class="voc-btn voc-known" id="vocRemember" type="button">已记住 · 下一张</button></div>
+<div class="voc-controls"><button class="voc-btn" id="vocPrev" type="button">← 上一张</button><button class="voc-btn" id="vocNext" type="button">下一张 →</button></div>
+<div class="voc-manage" id="vocManage" hidden><button class="voc-btn" id="vocEdit" type="button">编辑本词</button><button class="voc-btn voc-danger" id="vocDelete" type="button">删除本词</button></div>
+</div><div class="voc-empty" id="vocEmpty" hidden><p>当前范围没有待学卡片。</p><button class="voc-btn" type="button" id="vocShowAll">查看全部</button></div>
+<details class="voc-plan"><summary>考前五天复习安排</summary><ul><li><b>12/30 今晚：</b>核心词汇 + Exam A 错题巩固。</li><li><b>12/31：</b>Exam B 限时测试 + 词汇记忆 + 错题复盘。</li><li><b>01/01：</b>Exam C 限时测试 + 词汇记忆 + 错题复盘。</li><li><b>01/02：</b>停止整套模拟，优先 Domain 4（28%）、Domain 2（22%）和反复出错的知识点。</li><li><b>01/03：</b>集中复习待复习词汇、薄弱概念、常用端口和 PBQ 填写规则，轻量巩固。</li></ul></details>
+<details class="voc-backup"><summary>单词进度备份</summary><div class="save-actions"><button type="button" id="vocExport">导出单词进度</button><button type="button" id="vocImport">导入单词进度</button><input type="file" accept=".json,application/json" id="vocFile" hidden></div><p class="voc-storage" id="vocStorage" role="status">单词评级和自定义词库保存在本设备；跨设备请导出并导入备份。</p></details>
+</div>
+</main><script>(() => {
+'use strict';
+const originalCards=[{"id": "v001", "word": "Disposition", "meaning": "处置方式；处理结果", "example": "The email policy determines the disposition of rejected messages.", "group": "core"}, {"id": "v002", "word": "Attempts", "meaning": "尝试次数", "example": "Limit failed login attempts to reduce password guessing.", "group": "core"}, {"id": "v003", "word": "Login banner", "meaning": "登录警告横幅", "example": "A login banner warns visitors about unauthorized access.", "group": "core"}, {"id": "v004", "word": "Cautious", "meaning": "谨慎的", "example": "The company is cautious about accepting financial risk.", "group": "core"}, {"id": "v005", "word": "Enumeration", "meaning": "枚举；详细列举", "example": "The technician performs enumeration of installed hardware.", "group": "core"}, {"id": "v006", "word": "Posture assessment", "meaning": "终端安全状态评估", "example": "A posture assessment checks whether a laptop meets the admission policy.", "group": "core"}, {"id": "v007", "word": "Configuration enforcement", "meaning": "强制执行配置标准", "example": "Configuration enforcement prevents noncompliant devices from joining the network.", "group": "core"}, {"id": "v008", "word": "Escalation", "meaning": "升级上报；转交更高级别", "example": "An unresolved security alert triggers escalation to the SOC.", "group": "core"}, {"id": "v009", "word": "Intermittent", "meaning": "间歇性的", "example": "The analyst notices intermittent connections to an unfamiliar server.", "group": "core"}, {"id": "v010", "word": "Mismatch", "meaning": "不一致；不匹配", "example": "A firewall policy mismatch allows traffic in one environment but not another.", "group": "core"}, {"id": "v011", "word": "Justification", "meaning": "理由；依据", "example": "The security manager documents the justification for additional controls.", "group": "core"}, {"id": "v012", "word": "Attestation", "meaning": "正式证明；声明", "example": "The vendor provides an attestation of compliance.", "group": "core"}, {"id": "v013", "word": "Acknowledgment", "meaning": "确认已知悉", "example": "Employees provide acknowledgment of the updated policy.", "group": "core"}, {"id": "v014", "word": "Remediation", "meaning": "整改；修复", "example": "The team begins remediation after discovering outdated software.", "group": "core"}, {"id": "v015", "word": "Mitigation", "meaning": "缓解；降低风险", "example": "Network segmentation provides mitigation for lateral movement.", "group": "core"}, {"id": "v016", "word": "Risk appetite", "meaning": "风险偏好", "example": "The board defines how much uncertainty the organization is willing to accept.", "group": "core"}, {"id": "v017", "word": "Decommissioning", "meaning": "设备或服务退役", "example": "Decommissioning includes securely handling retired assets.", "group": "core"}, {"id": "v018", "word": "Sanitization", "meaning": "数据清除；介质净化", "example": "Storage media undergo sanitization before reuse.", "group": "core"}, {"id": "v019", "word": "Provisioning", "meaning": "创建和分配资源、账号或权限", "example": "Automated provisioning creates approved accounts for new employees.", "group": "core"}, {"id": "v020", "word": "Revocation", "meaning": "撤销（证书或权限）", "example": "Certificate revocation prevents further reliance on a compromised certificate.", "group": "core"}, {"id": "v021", "word": "Compromised", "meaning": "已遭入侵；已失陷", "example": "A compromised account may be used to access restricted files.", "group": "core"}, {"id": "v022", "word": "Unauthorized", "meaning": "未经授权的", "example": "Access controls prevent unauthorized changes to the database.", "group": "core"}, {"id": "v023", "word": "Plaintext", "meaning": "明文", "example": "The documentation is stored as plaintext because it is approved for public release.", "group": "core"}, {"id": "v024", "word": "Publicly accessible", "meaning": "公众可以访问的", "example": "The administrator verifies that backups are not publicly accessible.", "group": "core"}, {"id": "v025", "word": "Secure terminal", "meaning": "安全远程终端（常指 SSH）", "example": "Administrators use a secure terminal to manage the server.", "group": "core"}, {"id": "v026", "word": "Credential", "meaning": "身份凭据", "example": "A password or certificate may serve as a credential.", "group": "core"}, {"id": "v027", "word": "Interception", "meaning": "拦截通信", "example": "Encryption reduces exposure to unauthorized interception.", "group": "core"}, {"id": "v028", "word": "Containment", "meaning": "遏制；限制影响范围", "example": "The response team isolates the affected endpoint for containment.", "group": "core"}, {"id": "v029", "word": "Eradication", "meaning": "根除威胁及其根因", "example": "Eradication removes identified malicious components.", "group": "core"}, {"id": "v030", "word": "Recovery", "meaning": "恢复系统和业务", "example": "After validating the clean system, the team begins recovery.", "group": "core"}, {"id": "v031", "word": "Continuity of operations", "meaning": "维持业务持续运行", "example": "The branch uses an alternative ordering process during an outage.", "group": "core"}, {"id": "v032", "word": "False negative", "meaning": "漏报；存在问题却未发现", "example": "A scanner misses a vulnerability that is present, producing a false negative.", "group": "core"}, {"id": "v033", "word": "False positive", "meaning": "误报；不存在问题却报告", "example": "A legitimate connection is incorrectly flagged as malicious.", "group": "core"}, {"id": "v034", "word": "Federation", "meaning": "跨身份系统的信任与身份认证", "example": "Federation lets employees use their organization's identity at a partner service.", "group": "core"}, {"id": "v035", "word": "Single sign-on", "meaning": "单点登录（一次认证访问多个应用）", "example": "The employee signs in once and opens several authorized applications.", "group": "core"}, {"id": "v036", "word": "Keylogger", "meaning": "键盘记录器", "example": "A keylogger captures input entered by a user.", "group": "core"}, {"id": "v037", "word": "Replay attack", "meaning": "重放攻击", "example": "A replay attack reuses previously captured authentication data.", "group": "core"}, {"id": "v038", "word": "Exploitable", "meaning": "可以被利用的", "example": "The assessment determines whether a reported flaw is exploitable.", "group": "core"}, {"id": "v039", "word": "Exploit", "meaning": "利用漏洞；漏洞利用", "example": "An authorized penetration test verifies whether a flaw can be exploited.", "group": "core"}, {"id": "v040", "word": "Can be exploited", "meaning": "能够被实际利用", "example": "The team tests whether the weakness can be exploited in a controlled environment.", "group": "core"}, {"id": "v041", "word": "Exploited in the wild", "meaning": "已在真实环境中被利用", "example": "The advisory states that the vulnerability is being exploited in the wild.", "group": "core"}, {"id": "v042", "word": "Previously", "meaning": "此前；之前", "example": "The system receives a request containing previously recorded data.", "group": "core"}, {"id": "v043", "word": "Subsequently", "meaning": "随后", "example": "The account is disabled; subsequently, the sessions are revoked.", "group": "core"}, {"id": "v044", "word": "None of ... yet", "meaning": "到目前为止没有任何……", "example": "None of the endpoints have received the required update yet.", "group": "core"}, {"id": "v045", "word": "Without human intervention", "meaning": "无需人工干预", "example": "The workflow creates an alert without human intervention.", "group": "core"}, {"id": "v046", "word": "Without issuing certificates", "meaning": "无需签发证书", "example": "The design must support the requirement without issuing client certificates.", "group": "core"}, {"id": "v047", "word": "MOST likely", "meaning": "最有可能（选择证据最支持的项）", "example": "Which cause is MOST likely based on the observed symptoms?", "group": "core"}, {"id": "v048", "word": "BEST describes", "meaning": "最准确地描述（识别行为）", "example": "Which term BEST describes the administrator's action?", "group": "core"}, {"id": "v049", "word": "Should be performed FIRST", "meaning": "首先应执行什么（注意顺序）", "example": "Which action should be performed FIRST after confirming a malicious process?", "group": "core"}, {"id": "v050", "word": "Can be observed", "meaning": "可以从现有证据观察得到", "example": "Which conclusion can be observed from the audit log?", "group": "core"}, {"id": "v051", "word": "Disruption", "meaning": "中断；干扰", "example": "A secondary link reduces disruption during maintenance.", "group": "extra"}, {"id": "v052", "word": "Outage", "meaning": "服务中断", "example": "The recovery procedure addresses a regional outage.", "group": "extra"}, {"id": "v053", "word": "Availability", "meaning": "可用性", "example": "Redundant systems improve service availability.", "group": "extra"}, {"id": "v054", "word": "Integrity", "meaning": "完整性", "example": "Hash verification helps detect loss of integrity.", "group": "extra"}, {"id": "v055", "word": "Confidentiality", "meaning": "保密性", "example": "Encryption protects the confidentiality of sensitive data.", "group": "extra"}, {"id": "v056", "word": "Resilience", "meaning": "韧性；承受故障并恢复的能力", "example": "The design improves resilience by removing single points of failure.", "group": "extra"}, {"id": "v057", "word": "Redundancy", "meaning": "冗余", "example": "A redundant power supply supports continuous operation.", "group": "extra"}, {"id": "v058", "word": "Failover", "meaning": "故障切换", "example": "If the primary server fails, failover directs traffic to the standby server.", "group": "extra"}, {"id": "v059", "word": "Fallback", "meaning": "备用方式；回退方案", "example": "The team maintains a fallback method for processing requests.", "group": "extra"}, {"id": "v060", "word": "Restoration", "meaning": "恢复（数据或服务）", "example": "The administrator verifies data integrity after restoration.", "group": "extra"}, {"id": "v061", "word": "Retain", "meaning": "保留", "example": "Logs must be retained for the approved period.", "group": "extra"}, {"id": "v062", "word": "Retention", "meaning": "保留期限或保留策略", "example": "The policy specifies the retention of archived records.", "group": "extra"}, {"id": "v063", "word": "Disclose", "meaning": "披露", "example": "Only authorized personnel may disclose confidential records.", "group": "extra"}, {"id": "v064", "word": "Retrieve", "meaning": "取回；检索", "example": "The operator retrieves a backup from protected storage.", "group": "extra"}, {"id": "v065", "word": "Exfiltration", "meaning": "未经授权的数据外传", "example": "The alert suggests possible data exfiltration from an endpoint.", "group": "extra"}, {"id": "v066", "word": "Inadvertently", "meaning": "无意中", "example": "A user inadvertently shares a document outside the organization.", "group": "extra"}, {"id": "v067", "word": "Circumvent", "meaning": "绕过", "example": "The attempted connection tries to circumvent the access policy.", "group": "extra"}, {"id": "v068", "word": "Impersonate", "meaning": "冒充", "example": "A fraudulent message attempts to impersonate a trusted department.", "group": "extra"}, {"id": "v069", "word": "Simultaneously", "meaning": "同时", "example": "The applications must run simultaneously without conflicting.", "group": "extra"}, {"id": "v070", "word": "Adjacent", "meaning": "相邻的", "example": "The engineer separates adjacent network segments with appropriate controls.", "group": "extra"}, {"id": "v071", "word": "Unintentionally", "meaning": "非故意地", "example": "An employee unintentionally changes a shared permission.", "group": "extra"}, {"id": "v072", "word": "Misconfiguration", "meaning": "配置错误", "example": "A cloud storage misconfiguration exposes restricted data.", "group": "extra"}, {"id": "v073", "word": "Default credentials", "meaning": "默认身份凭据", "example": "Administrators replace default credentials before deployment.", "group": "extra"}, {"id": "v074", "word": "Mandatory", "meaning": "强制性的", "example": "The organization makes multifactor authentication mandatory.", "group": "extra"}, {"id": "v075", "word": "Explicitly", "meaning": "明确地", "example": "Only explicitly permitted traffic can enter the protected segment.", "group": "extra"}, {"id": "v076", "word": "Implicitly", "meaning": "隐含地；未明确说明地", "example": "Services should not implicitly trust internal requests.", "group": "extra"}, {"id": "v077", "word": "Least privilege", "meaning": "最小权限", "example": "The employee receives only the permissions required for assigned tasks.", "group": "extra"}, {"id": "v078", "word": "Segmentation", "meaning": "网络分段", "example": "Segmentation limits communication between sensitive systems.", "group": "extra"}, {"id": "v079", "word": "Quarantine", "meaning": "隔离待检查或整改", "example": "The NAC service moves a noncompliant endpoint into quarantine.", "group": "extra"}, {"id": "v080", "word": "Restricted", "meaning": "受限制的", "example": "Restricted records require approved access.", "group": "extra"}, {"id": "v081", "word": "Regulated", "meaning": "受法规或监管约束的", "example": "The organization applies controls to regulated data.", "group": "extra"}, {"id": "v082", "word": "Substitute", "meaning": "替代物；替换", "example": "A temporary safeguard can substitute for an unavailable control.", "group": "extra"}, {"id": "v083", "word": "Compensating control", "meaning": "补偿性控制", "example": "The team uses a compensating control while awaiting a patch.", "group": "extra"}, {"id": "v084", "word": "Validate", "meaning": "验证是否符合要求", "example": "The analyst validates the scanner's finding before reporting it.", "group": "extra"}, {"id": "v085", "word": "Verify", "meaning": "核实；确认", "example": "The engineer verifies the publisher's digital signature.", "group": "extra"}, {"id": "v086", "word": "Assess", "meaning": "评估", "example": "The security team assesses the impact of the proposed change.", "group": "extra"}, {"id": "v087", "word": "Determine", "meaning": "判定；确定", "example": "The auditor examines evidence to determine whether requirements are met.", "group": "extra"}, {"id": "v088", "word": "Detect", "meaning": "检测；发现", "example": "The monitoring system detects unusual authentication activity.", "group": "extra"}, {"id": "v089", "word": "Prevent", "meaning": "预防；阻止", "example": "A preventive control attempts to stop unauthorized access.", "group": "extra"}, {"id": "v090", "word": "Deter", "meaning": "震慑；劝阻", "example": "A visible warning may deter prohibited activity.", "group": "extra"}, {"id": "v091", "word": "Recover", "meaning": "恢复", "example": "The team uses a tested backup to recover critical records.", "group": "extra"}, {"id": "v092", "word": "Revoke", "meaning": "撤销", "example": "The administrator revokes an employee's access after departure.", "group": "extra"}, {"id": "v093", "word": "Prior to deployment", "meaning": "部署之前", "example": "The system is hardened prior to deployment.", "group": "extra"}, {"id": "v094", "word": "At regular intervals", "meaning": "以固定间隔；定期", "example": "The service checks configuration settings at regular intervals.", "group": "extra"}, {"id": "v095", "word": "On an as-needed basis", "meaning": "按实际需要", "example": "Temporary permissions are granted on an as-needed basis.", "group": "extra"}, {"id": "v096", "word": "Disconnected from the network", "meaning": "与网络断开连接", "example": "The backup copy remains disconnected from the network.", "group": "extra"}, {"id": "v097", "word": "In the event of a failure", "meaning": "如果发生故障", "example": "In the event of a failure, users follow the documented continuity procedure.", "group": "extra"}, {"id": "v098", "word": "Meet these requirements", "meaning": "满足全部这些要求", "example": "Which design would meet these requirements for access and logging?", "group": "extra"}, {"id": "v099", "word": "Reduce the likelihood", "meaning": "降低发生概率", "example": "The control is intended to reduce the likelihood of unauthorized access.", "group": "extra"}, {"id": "v100", "word": "Restore normal operations", "meaning": "恢复正常运营", "example": "The team verifies functionality before restoring normal operations.", "group": "extra"}];
+const $=id=>document.getElementById(id);
+const deck=$('vocDeck'),filter=$('vocFilter'),panel=$('vocabPanel');
+const validIds=new Set(originalCards.map(c=>c.id));
+let customCards=[],cards=[...originalCards],editingId=null;
+const wordKey=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+function refreshCards(){cards=[...originalCards,...customCards];}
+function validateCustom(input){
+ if(!Array.isArray(input)||input.length>3000)throw Error('自定义词库格式错误');
+ const ids=new Set(),words=new Set(originalCards.map(c=>wordKey(c.word)));
+ return input.map(c=>{
+  if(!c||typeof c.id!=='string'||!/^custom-[a-zA-Z0-9-]{8,100}$/.test(c.id)||ids.has(c.id))throw Error('单词编号无效');
+  if(typeof c.word!=='string'||typeof c.meaning!=='string'||typeof c.example!=='string')throw Error('单词格式错误');
+  const word=c.word.trim(),meaning=c.meaning.trim(),example=c.example.trim(),key=wordKey(word);
+  if(!word||!meaning||word.length>200||meaning.length>1000||example.length>2000||words.has(key))throw Error('空白、重复或超长单词');
+  ids.add(c.id);words.add(key);return {id:c.id,word,meaning,example,group:'custom'};
+ });
+}
+const labels={new:'未学习',review:'需要复习',known:'已记住'};
+let account='offline', progress={}, sequence=[], index=0, flipped=false, available=true;
+const storageKey=()=> 'secplus.english.v1.'+account;
+const customKey=()=> 'secplus.english.custom.v1.'+account;
+function validate(input,ids=validIds){
+ const result={};
+ if(!input||typeof input!=='object'||Array.isArray(input))throw Error('记录格式错误');
+ for(const [id,status] of Object.entries(input)){
+  if(!ids.has(id)||!['review','known'].includes(status))throw Error('无效的单词记录');
+  result[id]=status;
+ }
+ return result;
+}
+function setStorage(message=''){
+ $('vocStorage').textContent=message||(available?'单词评级和自定义词库保存在本设备；跨设备请导出并导入备份。':'当前浏览器无法保存，请离开前导出单词进度。');
+}
+function load(){
+ available=true;progress={};customCards=[];
+ try{progress=validate(JSON.parse(localStorage.getItem(storageKey())||'{}'));}catch(e){available=false;}
+ try{
+  const stored=JSON.parse(localStorage.getItem(customKey())||'{"cards":[],"progress":{}}');
+  const loaded=validateCustom(stored.cards);
+  const ratings=validate(stored.progress,new Set(loaded.map(c=>c.id)));
+  customCards=loaded;progress={...progress,...ratings};
+ }catch(e){available=false;}
+ refreshCards();resetEditor();setStorage();build();
+}
+function save(){
+ try{
+  const builtIn={},custom={};
+  for(const [id,status] of Object.entries(progress)){if(validIds.has(id))builtIn[id]=status;else if(customCards.some(c=>c.id===id))custom[id]=status;}
+  localStorage.setItem(customKey(),JSON.stringify({cards:customCards,progress:custom}));
+  localStorage.setItem(storageKey(),JSON.stringify(builtIn));available=true;
+ }catch(e){available=false;}
+ setStorage();
+}
+const getStatus=c=>progress[c.id]||'new';
+function matches(c){
+ const st=getStatus(c);
+ return (deck.value==='all'||deck.value===c.group)&&
+ (filter.value==='all'||(filter.value==='pending'?st!=='known':st===filter.value));
+}
+function build(shuffle=false,keep=null){
+ sequence=cards.filter(matches);
+ if(shuffle){
+  for(let i=sequence.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]];}
+ }
+ index=keep?Math.max(0,sequence.findIndex(c=>c.id===keep)):0;flipped=false;render();
+}
+function render(){
+ const total=cards.length,known=cards.filter(c=>getStatus(c)==='known').length,review=cards.filter(c=>getStatus(c)==='review').length;
+ $('vocTotal').textContent=total;$('vocCustomOption').textContent='自定义单词（'+customCards.length+'）';$('vocAllOption').textContent='全部 '+total+' 张';
+ $('vocCountNew').textContent=total-known-review;$('vocCountKnown').textContent=known;$('vocCountReview').textContent=review;
+ $('vocKnownBar').style.width=(known/total*100)+'%';$('vocReviewBar').style.width=(review/total*100)+'%';
+ $('vocBar').setAttribute('aria-label','已记住 '+known+' 张，需要复习 '+review+' 张，共 '+total+' 张');
+ const card=sequence[index];
+ $('vocPosition').textContent=card?(index+1)+' / '+sequence.length:'0 / 0';
+ $('vocStudy').hidden=!card;$('vocEmpty').hidden=!!card;$('vocShuffle').disabled=sequence.length<2;
+ $('vocManage').hidden=!card||card.group!=='custom';
+ if(!card)return;
+ $('vocTerm').textContent=card.word;$('vocBackTerm').textContent=card.word;$('vocMeaning').textContent=card.meaning;$('vocExample').textContent=card.example;$('vocExample').hidden=!card.example;
+ $('vocCategory').textContent=card.group==='custom'?'自定义单词':card.group==='core'?'核心 · 高频表达':'补充 · 场景表达';
+ $('vocCurrentStatus').textContent=labels[getStatus(card)];
+ $('vocFront').hidden=flipped;$('vocBack').hidden=!flipped;$('vocFlip').dataset.side=flipped?'back':'front';
+ $('vocFlip').setAttribute('aria-label',flipped?'中文释义：'+card.meaning+'。点击返回英文':'英文：'+card.word+'。点击查看中文释义和例句');
+ $('vocAgain').disabled=!flipped;$('vocRemember').disabled=!flipped;
+ $('vocPrev').disabled=index===0;$('vocNext').disabled=index>=sequence.length-1;
+}
+function move(delta){
+ if(index+delta<0||index+delta>=sequence.length)return;
+ index+=delta;flipped=false;render();
+}
+function rate(status){
+ const card=sequence[index];if(!card||!flipped)return;
+ progress[card.id]=status;save();flipped=false;
+ if(!matches(card)){
+  sequence.splice(index,1);if(index>=sequence.length)index=Math.max(0,sequence.length-1);
+ }else if(index<sequence.length-1){index++;}
+ render();
+}
+$('vocFlip').addEventListener('click',()=>{flipped=!flipped;render();});
+$('vocAgain').addEventListener('click',()=>rate('review'));
+$('vocRemember').addEventListener('click',()=>rate('known'));
+$('vocPrev').addEventListener('click',()=>move(-1));$('vocNext').addEventListener('click',()=>move(1));
+deck.addEventListener('change',()=>build());filter.addEventListener('change',()=>build());$('vocShuffle').addEventListener('click',()=>build(true));
+$('vocShowAll').addEventListener('click',()=>{deck.value='all';filter.value='all';build();});
+function resetEditor(){
+ editingId=null;$('vocCustomForm').reset();$('vocCustomHeading').textContent='＋ 添加单词';$('vocCustomSave').textContent='添加并复习';$('vocCustomCancel').hidden=true;
+ $('vocCustomStatus').textContent='新增单词自动标为「需要复习」，仅保存在当前浏览器。';
+}
+$('vocCustomForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const word=$('vocCustomWord').value.trim(),meaning=$('vocCustomMeaning').value.trim(),example=$('vocCustomExample').value.trim();
+ const message=$('vocCustomStatus');
+ if(!word||!meaning){message.textContent='请输入英文和中文释义。';return;}
+ if(cards.some(c=>c.id!==editingId&&wordKey(c.word)===wordKey(word))){message.textContent='该英文词汇已存在，无需重复添加。';return;}
+ if(!editingId&&customCards.length>=3000){message.textContent='自定义词库已达到 3000 张上限。';return;}
+ const isEdit=!!editingId;
+ const id=editingId||'custom-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+ const entry={id,word,meaning,example,group:'custom'};
+ if(isEdit)customCards=customCards.map(c=>c.id===id?entry:c);
+ else{customCards.push(entry);progress[id]='review';}
+ refreshCards();save();resetEditor();deck.value='custom';filter.value='all';build(false,id);
+ message.textContent=(isEdit?'已更新：':'已添加：')+word+(available?'':'（当前无法保存，请立即导出备份）');
+});
+$('vocCustomCancel').addEventListener('click',resetEditor);
+$('vocEdit').addEventListener('click',()=>{
+ const c=sequence[index];if(!c||c.group!=='custom')return;
+ editingId=c.id;$('vocCustomWord').value=c.word;$('vocCustomMeaning').value=c.meaning;$('vocCustomExample').value=c.example;
+ $('vocCustomHeading').textContent='编辑单词';$('vocCustomSave').textContent='保存修改';$('vocCustomCancel').hidden=false;
+ $('vocCustomStatus').textContent='编辑不会改变原有学习状态。';$('vocCustomPanel').open=true;$('vocCustomWord').focus();
+});
+$('vocDelete').addEventListener('click',()=>{
+ const c=sequence[index];if(!c||c.group!=='custom'||!confirm('确定删除「'+c.word+'」及其学习进度？'))return;
+ customCards=customCards.filter(x=>x.id!==c.id);delete progress[c.id];if(editingId===c.id)resetEditor();
+ refreshCards();save();build();$('vocCustomPanel').open=true;$('vocCustomStatus').textContent='已删除：'+c.word+(available?'':'（当前无法保存，请导出备份）');
+});
+$('vocExport').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({format:'SecurityPlusEnglish',version:2,progress,customCards},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SecurityPlus_English_Progress.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ setStorage('已发起单词进度备份下载。');
+});
+$('vocImport').addEventListener('click',()=>$('vocFile').click());
+$('vocFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0],startAccount=account;if(!file)return;
+ try{
+  if(file.size>20000000)throw Error('文件过大');
+  const parsed=JSON.parse(await file.text());
+  if(startAccount!==account)return;
+  if(parsed.format!=='SecurityPlusEnglish'||![1,2].includes(parsed.version))throw Error('不是单词备份');
+  const incomingCards=parsed.version===2?validateCustom(parsed.customCards):[];
+  const incoming=validate(parsed.progress,new Set([...validIds,...incomingCards.map(c=>c.id)]));
+  const merged=[...customCards],mapped={};
+  for(const c of incomingCards){
+   const sameId=merged.find(x=>x.id===c.id),sameWord=merged.find(x=>wordKey(x.word)===wordKey(c.word));
+   if(sameId){mapped[c.id]=sameId.id;}
+   else if(sameWord){mapped[c.id]=sameWord.id;}
+   else{merged.push(c);mapped[c.id]=c.id;}
+  }
+  const checked=validateCustom(merged),next={...progress};
+  for(const [id,status] of Object.entries(incoming)){next[mapped[id]||id]=status;}
+  customCards=checked;progress=next;refreshCards();save();build();setStorage('已合并 '+Object.keys(incoming).length+' 张单词的进度，含自定义词汇 '+incomingCards.length+' 张。'+(available?'':' 当前无法保存，请再次导出。'));
+ }catch(err){setStorage('导入失败，原有单词记录未改变。请选择单词进度 JSON。');}
+ finally{e.target.value='';}
+});
+const notesTab=$('vocNotesTab'),wordsTab=$('vocWordsTab'),notesView=$('vocNotesView');
+function showWords(words){
+ if(!notesTab)return;notesTab.setAttribute('aria-pressed',String(!words));wordsTab.setAttribute('aria-pressed',String(words));
+ notesView.hidden=words;panel.hidden=!words;
+ if(words){const audio=$('studyAudio');if(audio&&!audio.hidden)$('audioClose')?.click();render();}
+}
+if(notesTab){notesTab.addEventListener('click',()=>showWords(false));wordsTab.addEventListener('click',()=>showWords(true));}
+else panel.hidden=false;
+window.secplusEnglish={setAccount(uid){if(typeof uid==='string'&&uid!==account){account=uid;load();}}};
+load();
+})();
+</script></body></html>
